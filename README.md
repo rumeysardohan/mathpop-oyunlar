@@ -28,6 +28,8 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | Deniz Altı Eş Avı | `deniz-alti-es-avi/` | Kesir, ondalık ve yüzde |
 | Kesir Kitabım | `kesir-kitabim/` | Kesir modelleri, denk kesirler, karşılaştırma |
 | Kesir Sayı Doğrusu | `kesir-sayi-dogrusu/` | Kesirleri sayı doğrusunda gösterme, denk kesirler |
+| Bölük Evleri | `boluk-evleri/` | Çok basamaklı sayıları okuma ve yazma |
+| Sayı Dedektifleri | `sayi-dedektifleri/` | Bölükler, çok basamaklı sayılar (takım oyunu) |
 
 **Çalışma kağıtları**
 
@@ -60,6 +62,9 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | Olasılık Keşif Adası | `olasilik-kesif-adasi/` | Olasılık |
 | Tümler ve Bütünler Şovu | `tumler-ve-butunler-sovu/` | Tümler ve bütünler açılar |
 | 6. Sınıf Ortak Yazılı Provası | `6-sinif-ortak-yazili-provasi/` | Çarpan-kat, bölünebilme, asal çarpanlar, ortak kat-bölen, deneysel olasılık, ondalık gösterim |
+| Kesir = Bölme! | `kesir-bolme/` | Kesir ile bölme ilişkisi, simülasyon |
+| Uzunluk Merdiveni Macerası | `uzunluk-merdiveni/` | Uzunluk ölçü birimlerini dönüştürme |
+| Matematik Şehri | `matematik-sehri/` | Yüzde, alan-çevre ve bütçe (6–7. sınıf) |
 
 **Çalışma kağıtları**
 
@@ -99,6 +104,7 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | Küp Görünüm Avı | `kup-gorunum-avi/` | Yapıların farklı yönlerden görünümleri |
 | Blok Görünüm Avı | `blok-gorunum-avi/` | Yapıların görünümleri (blok temalı) |
 | Rasyonel Uzaylılar | `rasyonel-uzaylilar/` | Rasyonel sayılarla dört işlem |
+| Sayı Galaksisi | `sayi-galaksisi/` | Tam sayılar ve rasyonel sayılar, 17 görevli etkinlik kitabı |
 
 **Çalışma kağıtları**
 
@@ -123,6 +129,7 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | Kök Ormanı Macerası | `kok-ormani-macerasi/` | a√b biçiminde yazma, katsayıyı kök içine alma |
 | Kök Ormanı Kart Oyunu | `kok-ormani-kart-oyunu/` | a√b eşini bul (hafıza kartları) |
 | Dino Kök Macerası | `dino-kok-macerasi/` | Tam kareler ve karekök tahmini |
+| Kök Kaçış — Çöken Boyut | `kok-kacis/` | Kareköklü ifadelerde çarpma ve bölme |
 
 **Çalışma kağıtları**
 
@@ -145,7 +152,7 @@ mathpop-oyunlar/
 ├── kesir-duellosu/
 │   ├── index.html
 │   └── simge.png
-├── … (92 klasör)
+├── … (99 klasör)
 ├── assets/
 │   ├── simge.png            ← logo (sol üst köşe)
 │   ├── deniz-arka-plan.jpg
