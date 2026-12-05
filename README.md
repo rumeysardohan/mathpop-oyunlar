@@ -43,6 +43,11 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | Kesişen Çemberlerle Üçgen İnşa Ediyorum (MAT.5.3.7) | `kesisen-cemberlerle-ucgen/` | Kesişen çemberlerle üçgen inşası (MAT.5.3.7) |
 | Çokgen Kasabası Çalışma Kağıdı | `cokgen-kasabasi-calisma-kagidi/` | Çokgenler (MAT.5.3.5) |
 | Büyüteçle Eş Avı Çalışma Kağıdı | `buyutecle-es-avi-calisma-kagidi/` | Kesir, ondalık gösterim ve yüzde |
+| Çok Basamaklı Sayılar 5. Sınıf | `cok-basamakli-sayilar-5/` | Konu anlatımı + çalışma kâğıdı: bölükler, okuma-yazma, örüntüler |
+| Çok Basamaklı Sayılar Çalışma Kâğıdı (Bölük Evleri) | `cok-basamakli-sayilar-calisma-kagidi/` | Sayıları okuma ve yazma (MAT.5.1.1) |
+| Üçgenler Konu Anlatımı 5. Sınıf | `ucgenler-konu-anlatimi-5/` | Üçgen ve elemanları, üçgen çeşitleri, pergelle inşa |
+| Çokgen Ağacı – Kes Yapıştır Etkinliği | `cokgen-agaci-kes-yapistir/` | Çokgenler: boya, kes, yapıştır (öğretmen sayfasıyla) |
+| Ara Tatil Ödevi · 5. Sınıf | `ara-tatil-odevi-5/` | Açılar ve üçgenler |
 
 ### 6. sınıf
 
@@ -77,6 +82,7 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | 6. Sınıf Matematik Ortak Sınav Hazırlık Kağıdı | `6-sinif-ortak-sinav-kagidi/` | Çarpan-kat, bölünebilme, asal sayılar, ortak kat-bölen, deneysel olasılık, ondalık gösterim |
 | Deneysel Olasılık Çalışma Kağıdı | `olasilik-kesif-adasi-calisma-kagidi/` | Deneysel olasılık |
 | 6. Sınıf Ortak Sınav – 5 Deneme Yazılısı (yazılı sınav) | `6-sinif-5-deneme-yazilisi/` | 1. ortak sınav konuları, cevap anahtarı ve puanlama |
+| Ara Tatil Ödevi · 6. Sınıf | `ara-tatil-odevi-6/` | Çarpanlar, katlar ve asal sayılar |
 
 ### 7. sınıf
 
@@ -116,6 +122,12 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | Üslü İfadeler 7. Sınıf | `uslu-ifadeler-7/` | Üslü ifadeler |
 | Kesir Kaşifleri Çalışma Kâğıdı | `kesir-kasifleri-calisma-kagidi/` | Rasyonel sayılarla dört işlem |
 | 7. Sınıf Matematik – 1. Dönem 1. Ortak Yazılı Çalışma Kağıdı | `7-sinif-1-yazili-calisma-kagidi/` | Rasyonel sayılar, dikdörtgenler prizması, istatistik; senaryo deneme sınavları |
+| 7. Sınıf Rasyonel Sayılarla Çok Adımlı İşlemler – Kazanım Soruları | `7-sinif-rasyonel-cok-adimli-islemler/` | İşlem önceliği ve gerçek yaşam problemleri (MAT.7.1.4), 21 soru |
+| Sayı Galaksisi Etkinlik Kitabı (yazdırılabilir A4) | `sayi-galaksisi-etkinlik-kitabi/` | Tam sayılar ve rasyonel sayılar, 17 görev, öğretmen sayfası |
+| Ara Tatil Ödev Paketi · 7. Sınıf | `ara-tatil-odevi-7/` | 5 gün: rasyonel sayılar, ondalık gösterim, sıralama, dört işlem |
+| Lego Mimarları · Çalışma Kağıdı 1 | `lego-mimarlari-7/` | Yapıların farklı yönlerden görünümleri |
+| Lego Görünüm Avı · Çalışma Kağıdı 2 | `lego-gorunum-avi-7/` | Yapıların görünümleri ve kat planı |
+| Lego Renk Dedektifi · Çalışma Kağıdı 3 | `lego-renk-dedektifi-7/` | Renkli legolarla yapıların görünümleri |
 
 ### 8. sınıf
 
@@ -141,6 +153,7 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | 8. Sınıf Senaryo 6 – Ayrıntılı Cevap Anahtarı | `8-sinif-senaryo-6-cevap-anahtari/` | 48 sorunun adım adım çözümü |
 | BEP Matematik Yazılısı (4. Sınıf Düzeyi) | `bep-yazili-4-sinif-duzeyi/` | Çarpma, katlar, basamak değeri |
 | BEP Matematik Yazılısı (6. Sınıf Düzeyi) | `bep-yazili-6-sinif-duzeyi/` | Üslü ifadeler, bölünebilme, EBOB-EKOK, ondalık |
+| Ara Tatil Ödevi · 8. Sınıf | `ara-tatil-odevi-8/` | EBOB-EKOK, üslü ifadeler, bilimsel gösterim |
 
 ## Klasör yapısı
 
@@ -152,7 +165,7 @@ mathpop-oyunlar/
 ├── kesir-duellosu/
 │   ├── index.html
 │   └── simge.png
-├── … (99 klasör)
+├── … (112 klasör)
 ├── assets/
 │   ├── simge.png            ← logo (sol üst köşe)
 │   ├── deniz-arka-plan.jpg

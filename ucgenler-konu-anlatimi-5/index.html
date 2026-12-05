@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Üçgenler Konu Anlatımı 5. Sınıf</title>
+<meta name="description" content="5. sınıf matematik konu anlatım kâğıdı: Üçgen ve elemanları, üçgen çeşitleri, pergelle üçgen inşası ve alıştırmalar. Yazdırılabilir A4.">
+<link rel="icon" href="../assets/simge.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap">
+
+<style>
+:root{--indigo:#2B17B0;--lav:#EEE8FF;--turq:#1CC8D8;--coral:#F47A5E;--ink:#1E1B3A;--s:1;
+  --display:"Baloo 2","Nunito",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lav);color:var(--ink);font-family:var(--body);overflow-x:hidden}
+.mp-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:10px max(16px,env(safe-area-inset-left,0px));background:var(--indigo);color:#fff;box-shadow:0 2px 12px rgba(43,23,176,.25)}
+.mp-bar img{width:48px;height:48px;border-radius:50%;background:#fff;flex:none;object-fit:cover}
+.mp-bar h1{flex:1 1 200px;min-width:0;margin:0;font-family:var(--display);font-weight:800;font-size:clamp(18px,3.4vw,26px);line-height:1.15}
+.mp-back,.mp-print{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;
+  font-family:var(--body);font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;border:2px solid #fff}
+.mp-back{color:#fff;background:transparent}
+.mp-back:hover,.mp-back:focus-visible{background:rgba(255,255,255,.15)}
+.mp-print{color:var(--indigo);background:#fff}
+.mp-print:hover,.mp-print:focus-visible{background:var(--lav)}
+@media (max-width:600px){.mp-bar{gap:8px 10px}.mp-bar img{order:-1;width:44px;height:44px}.mp-print{margin-left:auto}.mp-bar h1{order:5;flex-basis:100%}}
+.mp-main{padding:24px 16px 8px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.mp-sheet{width:calc(794px * var(--s));height:calc(1123px * var(--s));flex:none;background:#fff;
+  box-shadow:0 10px 30px rgba(43,23,176,.18),0 2px 6px rgba(43,23,176,.12);border-radius:4px;overflow:hidden;position:relative}
+.mp-page{width:794px;height:1123px;transform:scale(var(--s));transform-origin:0 0;position:absolute;left:0;top:0}
+.mp-answers{display:flex;flex-direction:column;align-items:center;gap:24px;padding:8px 16px 40px}
+.mp-toggle{min-height:56px;padding:12px 28px;border:0;border-radius:999px;background:var(--coral);color:var(--ink);
+  font-family:var(--display);font-weight:800;font-size:clamp(18px,4vw,22px);cursor:pointer;box-shadow:0 6px 18px rgba(244,122,94,.35)}
+.mp-toggle[aria-expanded="true"]{background:var(--turq)}
+.mp-toggle:focus-visible,.mp-back:focus-visible,.mp-print:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+.mp-answer-pages{display:flex;flex-direction:column;align-items:center;gap:24px;width:100%}
+.mp-answer-pages[hidden]{display:none}
+.mp-note{max-width:794px;text-align:center;color:#4A4470;font-weight:700;margin:0}
+.mp-foot{text-align:center;padding:0 16px 32px;color:#4A4470;font-weight:700;font-size:14px}
+.mp-foot a{color:var(--indigo)}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff!important}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mp-bar,.mp-toggle,.mp-note,.mp-foot,.mp-noprint{display:none!important}
+  .mp-main,.mp-answers,.mp-answer-pages{display:block;padding:0;margin:0;gap:0}
+  .mp-answers:not(.mp-open){display:none!important}
+  .mp-sheet{--s:1;width:210mm;height:296.5mm;box-shadow:none;border-radius:0;margin:0;break-inside:avoid;break-after:page;page-break-after:always}
+  .mp-sheet.mp-last{break-after:auto;page-break-after:auto}
+  .mp-page{transform:none}
+}
+@media print{.mp-answers.mp-open ~ * {display:none}.mp-main .mp-sheet.mp-last{break-after:auto}.mp-answers.mp-open .mp-sheet:first-child{break-before:page}}
+/* tasarım kartları tarayıcı varsayılanıyla (content-box) çizildi */
+.mp-page *{box-sizing:content-box}
+
+/* çalışma kâğıdı stilleri */
+[data-b="s1"] a{color:#2B17B0}
+[data-b="s1"] a:hover{color:#1A0D78}
+[data-b="s2"] a{color:#2B17B0}
+[data-b="s2"] a:hover{color:#1A0D78}
+[data-b="s3"] a{color:#2B17B0}
+[data-b="s3"] a:hover{color:#1A0D78}
+</style>
+</head>
+<body>
+<header class="mp-bar">
+<a class="mp-back" href="../">← Tüm oyunlar</a>
+<h1>Üçgenler Konu Anlatımı 5. Sınıf</h1>
+<button class="mp-print" type="button" onclick="window.print()">Yazdır</button>
+<img src="../assets/simge.png" alt="MathPop simgesi" width="48" height="48">
+</header>
+<main class="mp-main" id="mp-sheets">
+<div class="mp-sheet" aria-label="Sayfa 1 · Üçgen ve elemanları"><div class="mp-page" data-b="s1">
+<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 36px 44px 28px; background: #FFFFFF; font-family: 'Nunito', sans-serif; color: #1E1650; display: flex; flex-direction: column; gap: 16px">
+
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px">
+<img src="../assets/simge.png" alt="MathPopWithRu simgesi" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: block">
+<span style="font-weight: 800; font-size: 14px; color: #2B17B0">@mathpopwithru</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; color: #2B17B0">
+<span>Adı Soyadı: ...............................................</span>
+<span>Sınıfı / No: ................   Tarih: ....../....../......</span>
+</div>
+</header>
+
+<div style="background: #2B17B0; border-radius: 22px; padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 46px; line-height: 1.05; color: #FFFFFF">ÜÇGENLER</h1>
+<p style="margin: 0; font-size: 16px; font-weight: 700; color: #EEE8FF">Konu Anlatım Kâğıdı · 5. Sınıf Matematik · Tema 3: Geometrik Şekiller</p>
+</div>
+<svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><polygon points="48,6 90,74 6,74" fill="#1CC8D8" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"></polygon><polygon points="48,30 66,62 30,62" fill="#F47A5E"></polygon></svg>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+
+<section style="background: #EEE8FF; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 23px; color: #2B17B0; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 50%; background: #1CC8D8; color: #2B17B0; display: inline-flex; align-items: center; justify-content: center; font-size: 19px">1</span>Üçgen Nedir?</h2>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.5">Düzlemde <b>üç doğru</b>, son doğru ilk doğruyla kesişecek biçimde <b>ardışık olarak kesişirse</b> kapalı bir şekil oluşur. Bu kapalı şekle <b>üçgen</b> denir.</p>
+<svg width="100%" height="168" viewBox="0 0 240 180" role="img" aria-label="Üç doğrunun kesişmesiyle oluşan üçgen">
+<polygon points="40,150 200,150 100,30" fill="#FFFFFF"></polygon>
+<line x1="8" y1="150" x2="232" y2="150" stroke="#2B17B0" stroke-width="2.5"></line>
+<line x1="220" y1="174" x2="80" y2="6" stroke="#2B17B0" stroke-width="2.5"></line>
+<line x1="28" y1="174" x2="112" y2="6" stroke="#2B17B0" stroke-width="2.5"></line>
+<polygon points="40,150 200,150 100,30" fill="none" stroke="#1CC8D8" stroke-width="5" stroke-linejoin="round"></polygon>
+<text x="226" y="142" font-family="Nunito" font-weight="800" font-size="14" fill="#2B17B0">d₁</text>
+<text x="226" y="170" font-family="Nunito" font-weight="800" font-size="14" fill="#2B17B0">d₂</text>
+<text x="8" y="170" font-family="Nunito" font-weight="800" font-size="14" fill="#2B17B0">d₃</text>
+</svg>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; font-weight: 700">Üçgen, kenar sayısı <b>en az</b> olan çokgendir. (3 doğru → 3 kenar)</p>
+</section>
+
+<section style="background: #EEE8FF; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 23px; color: #2B17B0; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 50%; background: #1CC8D8; color: #2B17B0; display: inline-flex; align-items: center; justify-content: center; font-size: 19px">2</span>Üçgenin Elemanları</h2>
+<svg width="100%" height="150" viewBox="0 0 240 180" role="img" aria-label="ABC üçgeni: köşeler, kenarlar ve iç açılar">
+<polygon points="110,28 30,160 210,160" fill="#FFFFFF" stroke="#1CC8D8" stroke-width="5" stroke-linejoin="round"></polygon>
+<path d="M 98.9,46.3 A 21 21 0 0 0 121.6,45.7" fill="none" stroke="#F47A5E" stroke-width="3"></path>
+<path d="M 41,142 A 21 21 0 0 1 51,160" fill="none" stroke="#F47A5E" stroke-width="3"></path>
+<path d="M 189,160 A 21 21 0 0 1 197.5,143.3" fill="none" stroke="#F47A5E" stroke-width="3"></path>
+<circle cx="110" cy="28" r="5" fill="#2B17B0"></circle>
+<circle cx="30" cy="160" r="5" fill="#2B17B0"></circle>
+<circle cx="210" cy="160" r="5" fill="#2B17B0"></circle>
+<text x="104" y="18" font-family="Baloo 2" font-weight="800" font-size="20" fill="#2B17B0">A</text>
+<text x="10" y="172" font-family="Baloo 2" font-weight="800" font-size="20" fill="#2B17B0">B</text>
+<text x="216" y="172" font-family="Baloo 2" font-weight="800" font-size="20" fill="#2B17B0">C</text>
+</svg>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.55">
+<li><b>3 köşe:</b> A, B, C</li>
+<li><b>3 kenar:</b> [AB], [BC], [AC]</li>
+<li><b>3 iç açı:</b> ∠A, ∠B, ∠C</li>
+</ul>
+<p style="margin: 0; font-size: 14px; font-weight: 700">Gösterimi: <b>ABC üçgeni</b> ya da <b>△ABC</b></p>
+</section>
+
+</div>
+
+<section style="background: #EEE8FF; border-radius: 18px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 23px; color: #2B17B0; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 50%; background: #1CC8D8; color: #2B17B0; display: inline-flex; align-items: center; justify-content: center; font-size: 19px">3</span>Üçgenin İç Açılarının Ölçüleri Toplamı</h2>
+<div style="display: flex; gap: 18px; align-items: center">
+<div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 15.5px; line-height: 1.5"><b>Etkinlik:</b> Kâğıttan bir üçgen kes. Üç köşesini yırtıp köşe noktaları üst üste gelecek şekilde <b>yan yana</b> koy. Açılar birlikte bir <b>doğru açı</b> oluşturur!</p>
+<div style="background: #FFFFFF; border: 3px solid #1CC8D8; border-radius: 14px; padding: 10px 14px; text-align: center; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px; color: #2B17B0">∠A + ∠B + ∠C = 180°</div>
+</div>
+<svg width="270" height="160" viewBox="40 20 220 120" role="img" aria-label="50, 60 ve 70 derecelik açılar yan yana gelince 180 derece eder" style="flex: 0 0 auto">
+<line x1="50" y1="120" x2="250" y2="120" stroke="#2B17B0" stroke-width="2.5"></line>
+<path d="M150,120 L230,120 A80,80 0 0 0 177.4,44.8 Z" fill="#1CC8D8"></path>
+<path d="M150,120 L177.4,44.8 A80,80 0 0 0 98.6,58.7 Z" fill="#F47A5E"></path>
+<path d="M150,120 L98.6,58.7 A80,80 0 0 0 70,120 Z" fill="#B9A9FF"></path>
+<text x="191" y="96" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="17" fill="#2B17B0">70°</text>
+<text x="141" y="76" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="17" fill="#2B17B0">60°</text>
+<text x="105" y="104" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="17" fill="#2B17B0">50°</text>
+<circle cx="150" cy="120" r="4" fill="#2B17B0"></circle>
+<text x="150" y="137" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#2B17B0">doğru açı = 180°</text>
+</svg>
+</div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px; color: #2B17B0">Örnek</p>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.5">Bir üçgenin iki iç açısı 50° ve 75° ise üçüncü açısı kaç derecedir?</p>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.5; font-weight: 700">180° − (50° + 75°) = 180° − 125° = <span style="background: #DDF7FA; border-radius: 6px; padding: 0 6px">55°</span></p>
+</div>
+</section>
+
+<div style="background: #FDE7E1; border: 2px solid #F47A5E; border-radius: 16px; padding: 12px 18px; font-size: 15px; line-height: 1.5">
+<b style="font-family: 'Baloo 2', sans-serif; font-size: 17px; color: #9A2E16">Dikkat!</b> Üçgen ne kadar büyük ya da küçük çizilirse çizilsin, iç açılarının ölçüleri toplamı <b>her zaman 180°</b>'dir.
+</div>
+
+<footer style="margin-top: auto; display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #4A3FA0; border-top: 1.5px solid #D6CCFF; padding-top: 8px">
+<span>MathPopWithRu · Türkiye Yüzyılı Maarif Modeli · MAT.5.3.5 – MAT.5.3.6</span>
+<span>Sayfa 1 / 3</span>
+</footer>
+
+</div>
+</div></div>
+<div class="mp-sheet" aria-label="Sayfa 2 · Üçgen çeşitleri"><div class="mp-page" data-b="s2">
+<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 36px 44px 28px; background: #FFFFFF; font-family: 'Nunito', sans-serif; color: #1E1650; display: flex; flex-direction: column; gap: 14px">
+
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px">
+<img src="../assets/simge.png" alt="MathPopWithRu simgesi" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: block">
+<span style="font-weight: 800; font-size: 14px; color: #2B17B0">@mathpopwithru</span>
+</div>
+<span style="background: #2B17B0; color: #FFFFFF; border-radius: 999px; padding: 8px 18px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px">ÜÇGENLER · Üçgen Çeşitleri</span>
+</header>
+
+<h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 25px; color: #2B17B0; display: flex; align-items: center; gap: 10px"><span style="width: 34px; height: 34px; border-radius: 50%; background: #1CC8D8; color: #2B17B0; display: inline-flex; align-items: center; justify-content: center; font-size: 20px">4</span>Açılarına Göre Üçgenler</h2>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="background: #EEE8FF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center">
+<h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; color: #2B17B0">Dar Açılı Üçgen</h3>
+<svg width="150" height="132" viewBox="0 0 180 165" role="img" aria-label="Açıları 50, 60 ve 70 derece olan dar açılı üçgen">
+<polygon points="103.6,22.5 30,150 150,150" fill="#FFFFFF" stroke="#1CC8D8" stroke-width="5" stroke-linejoin="round"></polygon>
+<text x="40" y="143" font-family="Baloo 2" font-weight="800" font-size="15" fill="#2B17B0">60°</text>
+<text x="141" y="143" text-anchor="end" font-family="Baloo 2" font-weight="800" font-size="15" fill="#2B17B0">70°</text>
+<text x="100" y="56" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="15" fill="#2B17B0">50°</text>
+</svg>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.45"><b>Üç açısı da</b> dar açıdır (90°'den küçük).</p>
+</div>
+<div style="background: #EEE8FF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center">
+<h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; color: #2B17B0">Dik Açılı Üçgen</h3>
+<svg width="150" height="132" viewBox="10 40 170 125" role="img" aria-label="Açıları 90, 35 ve 55 derece olan dik açılı üçgen">
+<polygon points="40,66 40,150 160,150" fill="#FFFFFF" stroke="#1CC8D8" stroke-width="5" stroke-linejoin="round"></polygon>
+<rect x="40" y="134" width="16" height="16" fill="none" stroke="#F47A5E" stroke-width="3"></rect>
+<text x="60" y="131" font-family="Baloo 2" font-weight="800" font-size="15" fill="#2B17B0">90°</text>
+<text x="140" y="144" text-anchor="end" font-family="Baloo 2" font-weight="800" font-size="15" fill="#2B17B0">35°</text>
+<text x="45" y="94" font-family="Baloo 2" font-weight="800" font-size="15" fill="#2B17B0">55°</text>
+</svg>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.45"><b>Bir açısı</b> dik açıdır (tam 90°).</p>
+</div>
+<div style="background: #EEE8FF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center">
+<h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; color: #2B17B0">Geniş Açılı Üçgen</h3>
+<svg width="160" height="132" viewBox="-18 0 228 155" role="img" aria-label="Açıları 120, 35 ve 25 derece olan geniş açılı üçgen">
+<polygon points="15.4,10.7 90,140 200,140" fill="#FFFFFF" stroke="#1CC8D8" stroke-width="5" stroke-linejoin="round"></polygon>
+<text x="93" y="131" font-family="Baloo 2" font-weight="800" font-size="15" fill="#2B17B0">120°</text>
+<text x="178" y="134" text-anchor="end" font-family="Baloo 2" font-weight="800" font-size="15" fill="#2B17B0">35°</text>
+<text x="8" y="14" text-anchor="end" font-family="Baloo 2" font-weight="800" font-size="15" fill="#2B17B0">25°</text>
+</svg>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.45"><b>Bir açısı</b> geniş açıdır (90°'den büyük).</p>
+</div>
+</div>
+
+<div style="background: #FDE7E1; border: 2px solid #F47A5E; border-radius: 16px; padding: 10px 16px; font-size: 15px; line-height: 1.5">
+<b style="font-family: 'Baloo 2', sans-serif; font-size: 17px; color: #9A2E16">Dikkat!</b> Bir üçgenin <b>iki dik açısı</b> ya da <b>iki geniş açısı</b> olamaz. Çünkü 90° + 90° = 180° olur ve üçüncü açıya hiç derece kalmaz. Her üçgende <b>en az iki açı dar açıdır.</b>
+</div>
+
+<h2 style="margin: 4px 0 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 25px; color: #2B17B0; display: flex; align-items: center; gap: 10px"><span style="width: 34px; height: 34px; border-radius: 50%; background: #1CC8D8; color: #2B17B0; display: inline-flex; align-items: center; justify-content: center; font-size: 20px">5</span>Kenarlarına Göre Üçgenler</h2>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="background: #EEE8FF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center">
+<h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; color: #2B17B0">Çeşitkenar Üçgen</h3>
+<svg width="150" height="130" viewBox="0 40 190 130" role="img" aria-label="Kenarları 4, 5 ve 6 santimetre olan çeşitkenar üçgen">
+<polygon points="76.3,57.3 20,140 170,140" fill="#FFFFFF" stroke="#1CC8D8" stroke-width="5" stroke-linejoin="round"></polygon>
+<text x="95" y="160" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="14" fill="#2B17B0">6 cm</text>
+<text x="42" y="96" text-anchor="end" font-family="Nunito" font-weight="800" font-size="14" fill="#2B17B0">4 cm</text>
+<text x="130" y="96" font-family="Nunito" font-weight="800" font-size="14" fill="#2B17B0">5 cm</text>
+</svg>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.45">Üç kenarının uzunluğu da <b>birbirinden farklıdır.</b></p>
+</div>
+<div style="background: #EEE8FF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center">
+<h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; color: #2B17B0">İkizkenar Üçgen</h3>
+<svg width="150" height="130" viewBox="0 15 180 145" role="img" aria-label="İki kenarı eşit, taban açıları eşit ikizkenar üçgen">
+<polygon points="90,25 30,140 150,140" fill="#FFFFFF" stroke="#1CC8D8" stroke-width="5" stroke-linejoin="round"></polygon>
+<line x1="53.8" y1="79.3" x2="66.2" y2="85.7" stroke="#2B17B0" stroke-width="3"></line>
+<line x1="113.8" y1="85.7" x2="126.2" y2="79.3" stroke="#2B17B0" stroke-width="3"></line>
+<path d="M48,140 A18 18 0 0 0 38.3,124" fill="none" stroke="#F47A5E" stroke-width="3.5"></path>
+<path d="M132,140 A18 18 0 0 1 141.7,124" fill="none" stroke="#F47A5E" stroke-width="3.5"></path>
+</svg>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.45"><b>İki kenarı eşittir.</b> Eşit kenarları gören açılar da eşittir.</p>
+</div>
+<div style="background: #EEE8FF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center">
+<h3 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; color: #2B17B0">Eşkenar Üçgen</h3>
+<svg width="150" height="130" viewBox="0 15 180 145" role="img" aria-label="Üç kenarı eşit, her açısı 60 derece olan eşkenar üçgen">
+<polygon points="90,27.4 25,140 155,140" fill="#FFFFFF" stroke="#1CC8D8" stroke-width="5" stroke-linejoin="round"></polygon>
+<line x1="90" y1="133" x2="90" y2="147" stroke="#2B17B0" stroke-width="3"></line>
+<line x1="51.4" y1="80.2" x2="63.6" y2="87.2" stroke="#2B17B0" stroke-width="3"></line>
+<line x1="116.4" y1="87.2" x2="128.6" y2="80.2" stroke="#2B17B0" stroke-width="3"></line>
+<text x="36" y="134" font-family="Baloo 2" font-weight="800" font-size="14" fill="#2B17B0">60°</text>
+<text x="144" y="134" text-anchor="end" font-family="Baloo 2" font-weight="800" font-size="14" fill="#2B17B0">60°</text>
+<text x="90" y="62" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="14" fill="#2B17B0">60°</text>
+</svg>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.45"><b>Üç kenarı eşittir.</b> Her iç açısı <b>60°</b>'dir.</p>
+</div>
+</div>
+
+<p style="margin: 0; font-size: 13px; color: #4A3FA0; font-weight: 700">İpucu: Kenarlar üzerindeki küçük çizgiler (işaretler) o kenarların <b>eşit uzunlukta</b> olduğunu gösterir.</p>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 22px; color: #2B17B0">Hangi üçgen, hangi açıya sahip olabilir?</h2>
+<table style="width: 100%; border-collapse: collapse; font-size: 14.5px; text-align: center">
+<thead>
+<tr style="background: #2B17B0; color: #FFFFFF">
+<th style="padding: 8px; border: 1.5px solid #2B17B0; text-align: left">Kenarlarına göre ↓</th>
+<th style="padding: 8px; border: 1.5px solid #2B17B0">Dar açılı</th>
+<th style="padding: 8px; border: 1.5px solid #2B17B0">Dik açılı</th>
+<th style="padding: 8px; border: 1.5px solid #2B17B0">Geniş açılı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="padding: 8px; border: 1.5px solid #B9A9FF; text-align: left; background: #EEE8FF; color: #2B17B0">Eşkenar</th>
+<td style="padding: 8px; border: 1.5px solid #B9A9FF; background: #DDF7FA"><b>Olabilir</b><br>60° · 60° · 60°</td>
+<td style="padding: 8px; border: 1.5px solid #B9A9FF; background: #FDE7E1"><b>Olamaz</b></td>
+<td style="padding: 8px; border: 1.5px solid #B9A9FF; background: #FDE7E1"><b>Olamaz</b></td>
+</tr>
+<tr>
+<th style="padding: 8px; border: 1.5px solid #B9A9FF; text-align: left; background: #EEE8FF; color: #2B17B0">İkizkenar</th>
+<td style="padding: 8px; border: 1.5px solid #B9A9FF; background: #DDF7FA"><b>Olabilir</b><br>70° · 70° · 40°</td>
+<td style="padding: 8px; border: 1.5px solid #B9A9FF; background: #DDF7FA"><b>Olabilir</b><br>45° · 45° · 90°</td>
+<td style="padding: 8px; border: 1.5px solid #B9A9FF; background: #DDF7FA"><b>Olabilir</b><br>30° · 30° · 120°</td>
+</tr>
+<tr>
+<th style="padding: 8px; border: 1.5px solid #B9A9FF; text-align: left; background: #EEE8FF; color: #2B17B0">Çeşitkenar</th>
+<td style="padding: 8px; border: 1.5px solid #B9A9FF; background: #DDF7FA"><b>Olabilir</b><br>50° · 60° · 70°</td>
+<td style="padding: 8px; border: 1.5px solid #B9A9FF; background: #DDF7FA"><b>Olabilir</b><br>35° · 55° · 90°</td>
+<td style="padding: 8px; border: 1.5px solid #B9A9FF; background: #DDF7FA"><b>Olabilir</b><br>25° · 35° · 120°</td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">Eşkenar üçgenin her açısı 60° olduğu için dik ya da geniş açısı <b>olamaz</b>; eşkenar üçgen her zaman dar açılıdır.</p>
+</section>
+
+<footer style="margin-top: auto; display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #4A3FA0; border-top: 1.5px solid #D6CCFF; padding-top: 8px">
+<span>MathPopWithRu · Türkiye Yüzyılı Maarif Modeli · MAT.5.3.6</span>
+<span>Sayfa 2 / 3</span>
+</footer>
+
+</div>
+</div></div>
+<div class="mp-sheet mp-last" aria-label="Sayfa 3 · İnşa ve alıştırmalar"><div class="mp-page" data-b="s3">
+<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 36px 44px 28px; background: #FFFFFF; font-family: 'Nunito', sans-serif; color: #1E1650; display: flex; flex-direction: column; gap: 12px">
+
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px">
+<img src="../assets/simge.png" alt="MathPopWithRu simgesi" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: block">
+<span style="font-weight: 800; font-size: 14px; color: #2B17B0">@mathpopwithru</span>
+</div>
+<span style="background: #2B17B0; color: #FFFFFF; border-radius: 999px; padding: 8px 18px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 18px">ÜÇGENLER · İnşa ve Alıştırma</span>
+</header>
+
+<h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 25px; color: #2B17B0; display: flex; align-items: center; gap: 10px"><span style="width: 34px; height: 34px; border-radius: 50%; background: #1CC8D8; color: #2B17B0; display: inline-flex; align-items: center; justify-content: center; font-size: 20px">6</span>Pergelle Üçgen İnşa Edelim</h2>
+
+<div style="background: #EEE8FF; border-radius: 18px; padding: 14px 18px; display: flex; gap: 16px; align-items: center">
+<svg width="250" height="172" viewBox="-40 20 320 220" role="img" aria-label="Merkezleri A ve B olan, kesişen iki çember ve oluşan ABC üçgeni" style="flex: 0 0 auto">
+<circle cx="70" cy="130" r="100" fill="none" stroke="#2B17B0" stroke-width="2.5" stroke-dasharray="7 6"></circle>
+<circle cx="170" cy="130" r="100" fill="none" stroke="#F47A5E" stroke-width="2.5" stroke-dasharray="7 6"></circle>
+<polygon points="70,130 170,130 120,43.4" fill="#FFFFFF" stroke="#1CC8D8" stroke-width="5" stroke-linejoin="round"></polygon>
+<circle cx="70" cy="130" r="5" fill="#2B17B0"></circle>
+<circle cx="170" cy="130" r="5" fill="#2B17B0"></circle>
+<circle cx="120" cy="43.4" r="5" fill="#2B17B0"></circle>
+<circle cx="120" cy="216.6" r="4" fill="#4A3FA0"></circle>
+<text x="56" y="152" font-family="Baloo 2" font-weight="800" font-size="20" fill="#2B17B0">A</text>
+<text x="172" y="152" font-family="Baloo 2" font-weight="800" font-size="20" fill="#2B17B0">B</text>
+<text x="113" y="36" font-family="Baloo 2" font-weight="800" font-size="20" fill="#2B17B0">C</text>
+</svg>
+<ol style="margin: 0; padding-left: 22px; font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; gap: 3px">
+<li>Cetvelle bir <b>[AB]</b> doğru parçası çiz.</li>
+<li>Pergelin sivri ucunu <b>A</b>'ya koy, bir çember çiz.</li>
+<li>Pergelin sivri ucunu <b>B</b>'ye koy, ikinci çemberi çiz.</li>
+<li>Kesişim noktalarından birine <b>C</b> de. A, B ve C'yi birleştir.</li>
+<li style="list-style: none; margin-left: -22px; margin-top: 4px; font-weight: 700; color: #2B17B0">Neden? C iki çemberin de üzerindedir: |AC| = A merkezli çemberin yarıçapı, |BC| = B merkezli çemberin yarıçapı.</li>
+</ol>
+</div>
+
+<table style="width: 100%; border-collapse: collapse; font-size: 14.5px">
+<thead>
+<tr style="background: #2B17B0; color: #FFFFFF">
+<th style="padding: 7px 10px; border: 1.5px solid #2B17B0; text-align: left">Çemberleri nasıl çizersek…</th>
+<th style="padding: 7px 10px; border: 1.5px solid #2B17B0; text-align: left; width: 34%">…hangi üçgen oluşur?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 7px 10px; border: 1.5px solid #B9A9FF">İki yarıçap eşit <b>ve</b> |AB| uzunluğuna eşit</td>
+<td style="padding: 7px 10px; border: 1.5px solid #B9A9FF; background: #DDF7FA; font-weight: 800; color: #2B17B0">Eşkenar üçgen</td>
+</tr>
+<tr>
+<td style="padding: 7px 10px; border: 1.5px solid #B9A9FF">İki yarıçap eşit ama |AB| uzunluğundan farklı</td>
+<td style="padding: 7px 10px; border: 1.5px solid #B9A9FF; background: #DDF7FA; font-weight: 800; color: #2B17B0">İkizkenar üçgen</td>
+</tr>
+<tr>
+<td style="padding: 7px 10px; border: 1.5px solid #B9A9FF">Yarıçaplar farklı ve hiçbiri |AB| uzunluğuna eşit değil</td>
+<td style="padding: 7px 10px; border: 1.5px solid #B9A9FF; background: #DDF7FA; font-weight: 800; color: #2B17B0">Çeşitkenar üçgen</td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #4A3FA0; font-weight: 700">Biliyor musun? Öklid'in “Elemanlar” kitabındaki ilk önerme, yukarıdaki eşkenar üçgen inşasıdır. Hiç ölçme yapmadan, yalnızca çemberin özelliğiyle üçgen çizebiliriz!</p>
+
+<h2 style="margin: 2px 0 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 25px; color: #2B17B0; display: flex; align-items: center; gap: 10px"><span style="width: 34px; height: 34px; border-radius: 50%; background: #F47A5E; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 20px">★</span>Kendimi Deniyorum</h2>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="border: 2px solid #D6CCFF; border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.45">
+<p style="margin: 0"><b style="color: #2B17B0">1)</b> Bir üçgenin iki iç açısı 65° ve 45°'dir. Üçüncü açısı kaç derecedir?</p>
+<p style="margin: 0; color: #4A3FA0">Cevap: ..............................</p>
+</div>
+<div style="border: 2px solid #D6CCFF; border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.45">
+<p style="margin: 0"><b style="color: #2B17B0">2)</b> Açıları 35°, 55° ve 90° olan üçgen, açılarına göre hangi üçgendir?</p>
+<p style="margin: 0; color: #4A3FA0">Cevap: ..............................</p>
+</div>
+<div style="border: 2px solid #D6CCFF; border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.45">
+<p style="margin: 0"><b style="color: #2B17B0">3)</b> İkizkenar bir üçgende eşit kenarlar arasındaki açı 40°'dir. Diğer iki açı kaçar derecedir?</p>
+<p style="margin: 0; color: #4A3FA0">Cevap: ..............................</p>
+</div>
+<div style="border: 2px solid #D6CCFF; border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.45">
+<p style="margin: 0"><b style="color: #2B17B0">4)</b> İki açısı 100° ve 40° olan üçgenin üçüncü açısı kaç derecedir? Bu üçgeni açılarına ve kenarlarına göre adlandır.</p>
+<p style="margin: 0; color: #4A3FA0">Cevap: ..............................</p>
+</div>
+<div style="border: 2px solid #D6CCFF; border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 14.5px; line-height: 1.45">
+<p style="margin: 0"><b style="color: #2B17B0">5)</b> Doğru ise D, yanlış ise Y yaz.</p>
+<p style="margin: 0">( ... ) Bir üçgenin iki geniş açısı olabilir.</p>
+<p style="margin: 0">( ... ) Eşkenar üçgenin her açısı 60°'dir.</p>
+<p style="margin: 0">( ... ) Dik açılı bir üçgen ikizkenar olabilir.</p>
+</div>
+<div style="border: 2px solid #D6CCFF; border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.45">
+<p style="margin: 0"><b style="color: #2B17B0">6)</b> Yarıçapları 4 cm olan iki çemberin merkezleri arasındaki uzaklık 4 cm'dir. Merkezler ve bir kesişim noktası birleştirilince hangi üçgen oluşur?</p>
+<p style="margin: 0; color: #4A3FA0">Cevap: ..............................</p>
+</div>
+</div>
+
+<div style="margin-top: auto; background: #EEE8FF; border-radius: 12px; padding: 8px 14px; font-size: 12.5px; line-height: 1.45; color: #2B17B0">
+<b>Cevap anahtarı:</b> 1) 70°  2) Dik açılı üçgen  3) 70° ve 70°  4) 40°; geniş açılı ikizkenar üçgen  5) Y, D, D  6) Eşkenar üçgen
+</div>
+
+<footer style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #4A3FA0; border-top: 1.5px solid #D6CCFF; padding-top: 8px">
+<span>MathPopWithRu · Türkiye Yüzyılı Maarif Modeli · MAT.5.3.6 – MAT.5.3.7</span>
+<span>Sayfa 3 / 3</span>
+</footer>
+
+</div>
+</div></div>
+</main>
+<script>
+(function(){
+  function fit(){var w=document.documentElement.clientWidth-32;var s=Math.min(1,w/794);
+    document.documentElement.style.setProperty('--s',s.toFixed(4));}
+  fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);
+})();
+</script>
+</body>
+</html>

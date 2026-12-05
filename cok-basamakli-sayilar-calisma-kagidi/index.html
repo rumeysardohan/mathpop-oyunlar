@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Çok Basamaklı Sayılar Çalışma Kâğıdı</title>
+<meta name="description" content="5. sınıf matematik çalışma kâğıdı: Çok basamaklı sayıları okuma ve yazma (Bölük Evleri, MAT.5.1.1). Ön ve arka yüz, yazdırılabilir A4.">
+<link rel="icon" href="../assets/simge.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap">
+
+<style>
+:root{--indigo:#2B17B0;--lav:#EEE8FF;--turq:#1CC8D8;--coral:#F47A5E;--ink:#1E1B3A;--s:1;
+  --display:"Baloo 2","Nunito",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lav);color:var(--ink);font-family:var(--body);overflow-x:hidden}
+.mp-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:10px max(16px,env(safe-area-inset-left,0px));background:var(--indigo);color:#fff;box-shadow:0 2px 12px rgba(43,23,176,.25)}
+.mp-bar img{width:48px;height:48px;border-radius:50%;background:#fff;flex:none;object-fit:cover}
+.mp-bar h1{flex:1 1 200px;min-width:0;margin:0;font-family:var(--display);font-weight:800;font-size:clamp(18px,3.4vw,26px);line-height:1.15}
+.mp-back,.mp-print{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;
+  font-family:var(--body);font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;border:2px solid #fff}
+.mp-back{color:#fff;background:transparent}
+.mp-back:hover,.mp-back:focus-visible{background:rgba(255,255,255,.15)}
+.mp-print{color:var(--indigo);background:#fff}
+.mp-print:hover,.mp-print:focus-visible{background:var(--lav)}
+@media (max-width:600px){.mp-bar{gap:8px 10px}.mp-bar img{order:-1;width:44px;height:44px}.mp-print{margin-left:auto}.mp-bar h1{order:5;flex-basis:100%}}
+.mp-main{padding:24px 16px 8px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.mp-sheet{width:calc(794px * var(--s));height:calc(1123px * var(--s));flex:none;background:#fff;
+  box-shadow:0 10px 30px rgba(43,23,176,.18),0 2px 6px rgba(43,23,176,.12);border-radius:4px;overflow:hidden;position:relative}
+.mp-page{width:794px;height:1123px;transform:scale(var(--s));transform-origin:0 0;position:absolute;left:0;top:0}
+.mp-answers{display:flex;flex-direction:column;align-items:center;gap:24px;padding:8px 16px 40px}
+.mp-toggle{min-height:56px;padding:12px 28px;border:0;border-radius:999px;background:var(--coral);color:var(--ink);
+  font-family:var(--display);font-weight:800;font-size:clamp(18px,4vw,22px);cursor:pointer;box-shadow:0 6px 18px rgba(244,122,94,.35)}
+.mp-toggle[aria-expanded="true"]{background:var(--turq)}
+.mp-toggle:focus-visible,.mp-back:focus-visible,.mp-print:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+.mp-answer-pages{display:flex;flex-direction:column;align-items:center;gap:24px;width:100%}
+.mp-answer-pages[hidden]{display:none}
+.mp-note{max-width:794px;text-align:center;color:#4A4470;font-weight:700;margin:0}
+.mp-foot{text-align:center;padding:0 16px 32px;color:#4A4470;font-weight:700;font-size:14px}
+.mp-foot a{color:var(--indigo)}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff!important}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mp-bar,.mp-toggle,.mp-note,.mp-foot,.mp-noprint{display:none!important}
+  .mp-main,.mp-answers,.mp-answer-pages{display:block;padding:0;margin:0;gap:0}
+  .mp-answers:not(.mp-open){display:none!important}
+  .mp-sheet{--s:1;width:210mm;height:296.5mm;box-shadow:none;border-radius:0;margin:0;break-inside:avoid;break-after:page;page-break-after:always}
+  .mp-sheet.mp-last{break-after:auto;page-break-after:auto}
+  .mp-page{transform:none}
+}
+@media print{.mp-answers.mp-open ~ * {display:none}.mp-main .mp-sheet.mp-last{break-after:auto}.mp-answers.mp-open .mp-sheet:first-child{break-before:page}}
+/* tasarım kartları tarayıcı varsayılanıyla (content-box) çizildi */
+.mp-page *{box-sizing:content-box}
+
+/* çalışma kâğıdı stilleri */
+[data-b="s1"] a{color:#111}
+[data-b="s1"] a:hover{color:#444}
+[data-b="s2"] a{color:#111}
+[data-b="s2"] a:hover{color:#444}
+</style>
+</head>
+<body>
+<header class="mp-bar">
+<a class="mp-back" href="../">← Tüm oyunlar</a>
+<h1>Çok Basamaklı Sayılar Çalışma Kâğıdı</h1>
+<button class="mp-print" type="button" onclick="window.print()">Yazdır</button>
+<img src="../assets/simge.png" alt="MathPop simgesi" width="48" height="48">
+</header>
+<main class="mp-main" id="mp-sheets">
+<div class="mp-sheet" aria-label="Ön yüz (A4)"><div class="mp-page" data-b="s1">
+<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 40px 44px 34px; background: #fff; color: #111; font-family: Nunito, Arial, sans-serif; display: flex; flex-direction: column; gap: 9px">
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+    <div>
+      <h1 style="margin: 0; font-family: 'Baloo 2', Nunito, sans-serif; font-size: 30px; line-height: 1.05; font-weight: 800">Çok Basamaklı Sayılar</h1>
+      <div style="font-size: 14px; font-weight: 800; margin-top: 2px">Okunuşu verilen sayıyı yaz, yazılan sayıyı oku</div>
+    </div>
+    <div style="border: 1.5px solid #111; border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 900; white-space: nowrap">5. Sınıf · MAT.5.1.1</div>
+  </div>
+
+  <div style="display: flex; gap: 14px; font-size: 15px; font-weight: 800; align-items: flex-end">
+    <span>Ad Soyad:</span><span style="flex: 1; border-bottom: 1.5px solid #111; height: 18px"></span>
+    <span>Sınıf:</span><span style="width: 60px; border-bottom: 1.5px solid #111; height: 18px"></span>
+    <span>No:</span><span style="width: 50px; border-bottom: 1.5px solid #111; height: 18px"></span>
+    <span>Tarih:</span><span style="width: 90px; border-bottom: 1.5px solid #111; height: 18px"></span>
+  </div>
+
+  <div style="border: 1.5px solid #111; border-radius: 10px; padding: 6px 10px; display: flex; flex-direction: column; gap: 5px">
+    <div style="font-size: 13px; font-weight: 700"><b style="font-weight: 900">Hatırla:</b> 258.346.719 → İki yüz elli sekiz milyon üç yüz kırk altı bin yedi yüz on dokuz</div>
+    <div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); border: 1.5px solid #111; border-radius: 6px; overflow: hidden; text-align: center">
+      <div style="grid-column: span 3; background: #E8E8E8; font-size: 12px; font-weight: 900; padding: 2px 0; border-right: 1.5px solid #111; border-bottom: 1px solid #111">MİLYONLAR BÖLÜĞÜ</div>
+      <div style="grid-column: span 3; background: #E8E8E8; font-size: 12px; font-weight: 900; padding: 2px 0; border-right: 1.5px solid #111; border-bottom: 1px solid #111">BİNLER BÖLÜĞÜ</div>
+      <div style="grid-column: span 3; background: #E8E8E8; font-size: 12px; font-weight: 900; padding: 2px 0; border-bottom: 1px solid #111">BİRLER BÖLÜĞÜ</div>
+      <div style="font-size: 12px; font-weight: 800; line-height: 1.15; padding: 3px 2px; border-right: 1px solid #111; border-bottom: 1px solid #111">Yüz milyonlar</div>
+      <div style="font-size: 12px; font-weight: 800; line-height: 1.15; padding: 3px 2px; border-right: 1px solid #111; border-bottom: 1px solid #111">On milyonlar</div>
+      <div style="font-size: 12px; font-weight: 800; line-height: 1.15; padding: 3px 2px; border-right: 1.5px solid #111; border-bottom: 1px solid #111; display: flex; align-items: center; justify-content: center">Milyonlar</div>
+      <div style="font-size: 12px; font-weight: 800; line-height: 1.15; padding: 3px 2px; border-right: 1px solid #111; border-bottom: 1px solid #111">Yüz binler</div>
+      <div style="font-size: 12px; font-weight: 800; line-height: 1.15; padding: 3px 2px; border-right: 1px solid #111; border-bottom: 1px solid #111">On binler</div>
+      <div style="font-size: 12px; font-weight: 800; line-height: 1.15; padding: 3px 2px; border-right: 1.5px solid #111; border-bottom: 1px solid #111; display: flex; align-items: center; justify-content: center">Binler</div>
+      <div style="font-size: 12px; font-weight: 800; line-height: 1.15; padding: 3px 2px; border-right: 1px solid #111; border-bottom: 1px solid #111; display: flex; align-items: center; justify-content: center">Yüzler</div>
+      <div style="font-size: 12px; font-weight: 800; line-height: 1.15; padding: 3px 2px; border-right: 1px solid #111; border-bottom: 1px solid #111; display: flex; align-items: center; justify-content: center">Onlar</div>
+      <div style="font-size: 12px; font-weight: 800; line-height: 1.15; padding: 3px 2px; border-bottom: 1px solid #111; display: flex; align-items: center; justify-content: center">Birler</div>
+      <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 17px; font-weight: 800; line-height: 1.25; border-right: 1px solid #111">2</div>
+      <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 17px; font-weight: 800; line-height: 1.25; border-right: 1px solid #111">5</div>
+      <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 17px; font-weight: 800; line-height: 1.25; border-right: 1.5px solid #111">8</div>
+      <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 17px; font-weight: 800; line-height: 1.25; border-right: 1px solid #111">3</div>
+      <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 17px; font-weight: 800; line-height: 1.25; border-right: 1px solid #111">4</div>
+      <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 17px; font-weight: 800; line-height: 1.25; border-right: 1.5px solid #111">6</div>
+      <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 17px; font-weight: 800; line-height: 1.25; border-right: 1px solid #111">7</div>
+      <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 17px; font-weight: 800; line-height: 1.25; border-right: 1px solid #111">1</div>
+      <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 17px; font-weight: 800; line-height: 1.25">9</div>
+    </div>
+  </div>
+
+  <div>
+    <h2 style="margin: 0; font-family: 'Baloo 2', Nunito, sans-serif; font-size: 19px; line-height: 1.1; font-weight: 800">A. Okunuşu verilen sayıları bölük kutularına yazınız.</h2>
+    <div style="font-size: 13px; font-weight: 700; margin-top: 1px">Her kutuya bir rakam yaz. Sayıyı sağa yasla; soldaki fazla kutular boş kalır.</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 12px">
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 6px 10px 7px; display: flex; flex-direction: column; gap: 5px">
+        <div style="display: flex; gap: 8px; align-items: flex-start; min-height: 39px">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">1</span>
+          <span style="font-size: 15px; font-weight: 800; line-height: 1.3">Üç milyon dört yüz yirmi bin altı yüz beş</span>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: center">
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Milyonlar</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Binler</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Birler</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 6px 10px 7px; display: flex; flex-direction: column; gap: 5px">
+        <div style="display: flex; gap: 8px; align-items: flex-start; min-height: 39px">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">2</span>
+          <span style="font-size: 15px; font-weight: 800; line-height: 1.3">Kırk beş milyon yedi yüz bin on iki</span>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: center">
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Milyonlar</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Binler</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Birler</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 6px 10px 7px; display: flex; flex-direction: column; gap: 5px">
+        <div style="display: flex; gap: 8px; align-items: flex-start; min-height: 39px">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">3</span>
+          <span style="font-size: 15px; font-weight: 800; line-height: 1.3">Dokuz yüz sekiz milyon altmış bin dört yüz</span>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: center">
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Milyonlar</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Binler</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Birler</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 6px 10px 7px; display: flex; flex-direction: column; gap: 5px">
+        <div style="display: flex; gap: 8px; align-items: flex-start; min-height: 39px">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">4</span>
+          <span style="font-size: 15px; font-weight: 800; line-height: 1.3">Yedi milyon bin yedi</span>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: center">
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Milyonlar</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Binler</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Birler</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 6px 10px 7px; display: flex; flex-direction: column; gap: 5px">
+        <div style="display: flex; gap: 8px; align-items: flex-start; min-height: 39px">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">5</span>
+          <span style="font-size: 15px; font-weight: 800; line-height: 1.3">Altı yüz kırk bin sekiz</span>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: center">
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Milyonlar</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Binler</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Birler</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 6px 10px 7px; display: flex; flex-direction: column; gap: 5px">
+        <div style="display: flex; gap: 8px; align-items: flex-start; min-height: 39px">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">6</span>
+          <span style="font-size: 15px; font-weight: 800; line-height: 1.3">Seksen altı milyon doksan iki bin yüz altmış sekiz</span>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: center">
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Milyonlar</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Binler</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+              <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Birler</span>
+              <div style="display: flex; gap: 3px">
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+                <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    
+  </div>
+
+  <div style="margin-top: 2px">
+    <h2 style="margin: 0; font-family: 'Baloo 2', Nunito, sans-serif; font-size: 19px; line-height: 1.1; font-weight: 800">B. Verilen sayıların okunuşlarını yazınız.</h2>
+    <div style="font-size: 13px; font-weight: 700; margin-top: 1px">Önce sayıyı sağdan üçerli bölüklere ayır, sonra soldan başlayarak oku.</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 12px">
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 6px 10px 7px; display: flex; flex-direction: column; gap: 2px">
+        <div style="display: flex; gap: 8px; align-items: center">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">1</span>
+          <span style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.15">5.208.300</span>
+          <span style="font-size: 12px; font-weight: 700"></span>
+        </div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 6px 10px 7px; display: flex; flex-direction: column; gap: 2px">
+        <div style="display: flex; gap: 8px; align-items: center">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">2</span>
+          <span style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.15">60.045.090</span>
+          <span style="font-size: 12px; font-weight: 700"></span>
+        </div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 6px 10px 7px; display: flex; flex-direction: column; gap: 2px">
+        <div style="display: flex; gap: 8px; align-items: center">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">3</span>
+          <span style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.15">700.007.070</span>
+          <span style="font-size: 12px; font-weight: 700"></span>
+        </div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 6px 10px 7px; display: flex; flex-direction: column; gap: 2px">
+        <div style="display: flex; gap: 8px; align-items: center">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">4</span>
+          <span style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.15">1.100.010</span>
+          <span style="font-size: 12px; font-weight: 700"></span>
+        </div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 6px 10px 7px; display: flex; flex-direction: column; gap: 2px">
+        <div style="display: flex; gap: 8px; align-items: center">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">5</span>
+          <span style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.15">314.902.006</span>
+          <span style="font-size: 12px; font-weight: 700"></span>
+        </div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 6px 10px 7px; display: flex; flex-direction: column; gap: 2px">
+        <div style="display: flex; gap: 8px; align-items: center">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">6</span>
+          <span style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 0.04em; line-height: 1.15">149.600.000</span>
+          <span style="font-size: 12px; font-weight: 700">km (Dünya–Güneş)</span>
+        </div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      </div>
+    
+  </div>
+
+  <div style="margin-top: auto; display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; border-top: 1px solid #111; padding-top: 3px">
+    <span>Bölük Evleri çalışma kâğıdı · Sayfa 1/2 · Arka yüze geçiniz</span>
+    <span>@mathpopwithru</span>
+  </div>
+</div>
+</div></div>
+<div class="mp-sheet mp-last" aria-label="Arka yüz (A4)"><div class="mp-page" data-b="s2">
+<div style="width: 794px; height: 1123px; box-sizing: border-box; padding: 40px 44px 34px; background: #fff; color: #111; font-family: Nunito, Arial, sans-serif; display: flex; flex-direction: column; gap: 8px">
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+    <div>
+      <h1 style="margin: 0; font-family: 'Baloo 2', Nunito, sans-serif; font-size: 26px; line-height: 1.05; font-weight: 800">Çok Basamaklı Sayılar · Arka yüz</h1>
+      <div style="font-size: 14px; font-weight: 800; margin-top: 2px">Gerçek hayattan sayılar, hata avı ve bölük bilmecesi</div>
+    </div>
+    <div style="border: 1.5px solid #111; border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 900; white-space: nowrap">5. Sınıf · MAT.5.1.1</div>
+  </div>
+
+  <div>
+    <h2 style="margin: 0; font-family: 'Baloo 2', Nunito, sans-serif; font-size: 19px; line-height: 1.1; font-weight: 800">C. Gerçek hayattan sayılar</h2>
+    <div style="font-size: 13px; font-weight: 700; margin-top: 1px">Rakamla verilen sayının okunuşunu satırlara, okunuşu verilen sayıyı bölük kutularına yazınız.</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px">
+    <div style="border: 1.5px solid #111; border-radius: 10px; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; gap: 8px; align-items: flex-start">
+        <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">1</span>
+        <span style="font-size: 15px; font-weight: 700; line-height: 1.3">İstanbul'un nüfusu 2025 sonunda <b style="font-weight: 900">15.754.053</b> kişi oldu. <span style="font-size: 12px">(TÜİK)</span></span>
+      </div>
+      <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+    </div>
+    <div style="border: 1.5px solid #111; border-radius: 10px; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; gap: 8px; align-items: flex-start">
+        <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">2</span>
+        <span style="font-size: 15px; font-weight: 700; line-height: 1.3">Ankara'nın nüfusu 2025 sonunda <b style="font-weight: 900">beş milyon dokuz yüz on bin üç yüz yirmi</b> kişi oldu. <span style="font-size: 12px">(TÜİK)</span></span>
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: center">
+        
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+            <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Milyonlar</span>
+            <div style="display: flex; gap: 3px">
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+            </div>
+          </div>
+        
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+            <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Binler</span>
+            <div style="display: flex; gap: 3px">
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+            </div>
+          </div>
+        
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+            <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Birler</span>
+            <div style="display: flex; gap: 3px">
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+    <div style="border: 1.5px solid #111; border-radius: 10px; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; gap: 8px; align-items: flex-start">
+        <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">3</span>
+        <span style="font-size: 15px; font-weight: 700; line-height: 1.3">Mars'ın Güneş'e ortalama uzaklığı yaklaşık <b style="font-weight: 900">227.900.000</b> kilometredir. <span style="font-size: 12px">(NASA)</span></span>
+      </div>
+      <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+    </div>
+    <div style="border: 1.5px solid #111; border-radius: 10px; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; gap: 8px; align-items: flex-start">
+        <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">4</span>
+        <span style="font-size: 15px; font-weight: 700; line-height: 1.3">Işık 1 saniyede <b style="font-weight: 900">iki yüz doksan dokuz milyon yedi yüz doksan iki bin dört yüz elli sekiz</b> metre yol alır.</span>
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: center">
+        
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+            <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Milyonlar</span>
+            <div style="display: flex; gap: 3px">
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+            </div>
+          </div>
+        
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+            <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Binler</span>
+            <div style="display: flex; gap: 3px">
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+            </div>
+          </div>
+        
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+            <span style="font-size: 12px; font-weight: 800; line-height: 1.2">Birler</span>
+            <div style="display: flex; gap: 3px">
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+              <div style="width: 30px; height: 30px; border: 1.5px solid #111; border-radius: 4px; box-sizing: border-box"></div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 2px">
+    <h2 style="margin: 0; font-family: 'Baloo 2', Nunito, sans-serif; font-size: 19px; line-height: 1.1; font-weight: 800">D. Hata avı</h2>
+    <div style="font-size: 13px; font-weight: 700; margin-top: 1px">Çocuklar sayıları yanlış okumuş. Hatayı bul, doğru okunuşu yaz.</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px">
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 4px">
+        <div style="display: flex; gap: 8px; align-items: flex-start; min-height: 39px">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">1</span>
+          <span style="font-size: 15px; font-weight: 700; line-height: 1.3">Ece <b style="font-weight: 900">4.050.300</b> sayısını “Dört milyon beş yüz bin üç yüz” diye okudu.</span>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 6px; height: 32px; border-bottom: 1.2px solid #444"><span style="font-size: 13px; font-weight: 900; padding-bottom: 3px">Doğrusu:</span></div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 4px">
+        <div style="display: flex; gap: 8px; align-items: flex-start; min-height: 39px">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">2</span>
+          <span style="font-size: 15px; font-weight: 700; line-height: 1.3">Can <b style="font-weight: 900">23.008.017</b> sayısını “Yirmi üç milyon sekiz yüz bin on yedi” diye okudu.</span>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 6px; height: 32px; border-bottom: 1.2px solid #444"><span style="font-size: 13px; font-weight: 900; padding-bottom: 3px">Doğrusu:</span></div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 4px">
+        <div style="display: flex; gap: 8px; align-items: flex-start; min-height: 39px">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">3</span>
+          <span style="font-size: 15px; font-weight: 700; line-height: 1.3">Elif <b style="font-weight: 900">1.001.000</b> sayısını “Bir milyon bir bin” diye okudu.</span>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 6px; height: 32px; border-bottom: 1.2px solid #444"><span style="font-size: 13px; font-weight: 900; padding-bottom: 3px">Doğrusu:</span></div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 4px">
+        <div style="display: flex; gap: 8px; align-items: flex-start; min-height: 39px">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">4</span>
+          <span style="font-size: 15px; font-weight: 700; line-height: 1.3">Mert <b style="font-weight: 900">300.040.002</b> sayısını “Üç yüz milyon dört yüz bin iki” diye okudu.</span>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 6px; height: 32px; border-bottom: 1.2px solid #444"><span style="font-size: 13px; font-weight: 900; padding-bottom: 3px">Doğrusu:</span></div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      </div>
+    
+  </div>
+
+  <div style="margin-top: 2px">
+    <h2 style="margin: 0; font-family: 'Baloo 2', Nunito, sans-serif; font-size: 19px; line-height: 1.1; font-weight: 800">E. Bölük bilmecesi</h2>
+    <div style="font-size: 13px; font-weight: 700; margin-top: 1px">Sayıyı rakamla ve okunuşuyla yaz. Unutma: her bölükte üç basamak vardır.</div>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 4px">
+        <div style="display: flex; gap: 8px; align-items: center">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">1</span>
+          <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid #111; border-radius: 6px; overflow: hidden; text-align: center">
+            <div style="background: #E8E8E8; font-size: 12px; font-weight: 900; padding: 1px 0; border-right: 1px solid #111; border-bottom: 1px solid #111">Milyonlar</div>
+            <div style="background: #E8E8E8; font-size: 12px; font-weight: 900; padding: 1px 0; border-right: 1px solid #111; border-bottom: 1px solid #111">Binler</div>
+            <div style="background: #E8E8E8; font-size: 12px; font-weight: 900; padding: 1px 0; border-bottom: 1px solid #111">Birler</div>
+            <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 18px; font-weight: 800; line-height: 1.3; border-right: 1px solid #111">12</div>
+            <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 18px; font-weight: 800; line-height: 1.3; border-right: 1px solid #111">305</div>
+            <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 18px; font-weight: 800; line-height: 1.3">60</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 6px; height: 32px; border-bottom: 1.2px solid #444"><span style="font-size: 13px; font-weight: 900; padding-bottom: 3px">Sayı:</span></div>
+        <div style="display: flex; align-items: flex-end; gap: 6px; height: 32px; border-bottom: 1.2px solid #444"><span style="font-size: 13px; font-weight: 900; padding-bottom: 3px">Okunuşu:</span></div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 4px">
+        <div style="display: flex; gap: 8px; align-items: center">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">2</span>
+          <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid #111; border-radius: 6px; overflow: hidden; text-align: center">
+            <div style="background: #E8E8E8; font-size: 12px; font-weight: 900; padding: 1px 0; border-right: 1px solid #111; border-bottom: 1px solid #111">Milyonlar</div>
+            <div style="background: #E8E8E8; font-size: 12px; font-weight: 900; padding: 1px 0; border-right: 1px solid #111; border-bottom: 1px solid #111">Binler</div>
+            <div style="background: #E8E8E8; font-size: 12px; font-weight: 900; padding: 1px 0; border-bottom: 1px solid #111">Birler</div>
+            <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 18px; font-weight: 800; line-height: 1.3; border-right: 1px solid #111">7</div>
+            <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 18px; font-weight: 800; line-height: 1.3; border-right: 1px solid #111">0</div>
+            <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 18px; font-weight: 800; line-height: 1.3">9</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 6px; height: 32px; border-bottom: 1.2px solid #444"><span style="font-size: 13px; font-weight: 900; padding-bottom: 3px">Sayı:</span></div>
+        <div style="display: flex; align-items: flex-end; gap: 6px; height: 32px; border-bottom: 1.2px solid #444"><span style="font-size: 13px; font-weight: 900; padding-bottom: 3px">Okunuşu:</span></div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      </div>
+    
+      <div style="border: 1.5px solid #111; border-radius: 10px; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 4px">
+        <div style="display: flex; gap: 8px; align-items: center">
+          <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #111; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900">3</span>
+          <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid #111; border-radius: 6px; overflow: hidden; text-align: center">
+            <div style="background: #E8E8E8; font-size: 12px; font-weight: 900; padding: 1px 0; border-right: 1px solid #111; border-bottom: 1px solid #111">Milyonlar</div>
+            <div style="background: #E8E8E8; font-size: 12px; font-weight: 900; padding: 1px 0; border-right: 1px solid #111; border-bottom: 1px solid #111">Binler</div>
+            <div style="background: #E8E8E8; font-size: 12px; font-weight: 900; padding: 1px 0; border-bottom: 1px solid #111">Birler</div>
+            <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 18px; font-weight: 800; line-height: 1.3; border-right: 1px solid #111">450</div>
+            <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 18px; font-weight: 800; line-height: 1.3; border-right: 1px solid #111">1</div>
+            <div style="font-family: 'Baloo 2', Nunito, sans-serif; font-size: 18px; font-weight: 800; line-height: 1.3">100</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 6px; height: 32px; border-bottom: 1.2px solid #444"><span style="font-size: 13px; font-weight: 900; padding-bottom: 3px">Sayı:</span></div>
+        <div style="display: flex; align-items: flex-end; gap: 6px; height: 32px; border-bottom: 1.2px solid #444"><span style="font-size: 13px; font-weight: 900; padding-bottom: 3px">Okunuşu:</span></div>
+        <div style="height: 32px; border-bottom: 1.2px solid #444"></div>
+      </div>
+    
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 14px; font-weight: 800; border: 1.5px dashed #111; border-radius: 10px; padding: 7px 12px">
+    <span style="font-weight: 900">Bu çalışmada:</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border: 1.5px solid #111; border-radius: 3px; box-sizing: border-box"></span>Hepsini kolayca yaptım</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border: 1.5px solid #111; border-radius: 3px; box-sizing: border-box"></span>Biraz zorlandım</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border: 1.5px solid #111; border-radius: 3px; box-sizing: border-box"></span>Yardıma ihtiyacım var</span>
+  </div>
+
+  <div style="margin-top: auto; display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; border-top: 1px solid #111; padding-top: 3px">
+    <span>Bölük Evleri çalışma kâğıdı · Sayfa 2/2</span>
+    <span>@mathpopwithru</span>
+  </div>
+</div>
+</div></div>
+</main>
+<script>
+(function(){
+  function fit(){var w=document.documentElement.clientWidth-32;var s=Math.min(1,w/794);
+    document.documentElement.style.setProperty('--s',s.toFixed(4));}
+  fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',fit);
+})();
+</script>
+</body>
+</html>
