@@ -70,6 +70,7 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | Kesir = Bölme! | `kesir-bolme/` | Kesir ile bölme ilişkisi, simülasyon |
 | Uzunluk Merdiveni Macerası | `uzunluk-merdiveni/` | Uzunluk ölçü birimlerini dönüştürme |
 | Matematik Şehri | `matematik-sehri/` | Yüzde, alan-çevre ve bütçe (6–7. sınıf) |
+| Kesir Canavarları – Çılgın Fırın | `kesir-canavarlari/` | Kesirlerle toplama ve çıkarma, denk kesirler, tam sayılı kesirler |
 
 **Çalışma kağıtları**
 
