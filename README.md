@@ -30,6 +30,7 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | Kesir Sayı Doğrusu | `kesir-sayi-dogrusu/` | Kesirleri sayı doğrusunda gösterme, denk kesirler |
 | Bölük Evleri | `boluk-evleri/` | Çok basamaklı sayıları okuma ve yazma |
 | Sayı Dedektifleri | `sayi-dedektifleri/` | Bölükler, çok basamaklı sayılar (takım oyunu) |
+| Jelibon Yarışı – Dört İşlem | `jelibon-yarisi-dort-islem/` | Dört işlem ve işlem önceliği, yarış oyunu |
 
 **Çalışma kağıtları**
 
