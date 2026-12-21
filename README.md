@@ -144,6 +144,7 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | Kök Ormanı Kart Oyunu | `kok-ormani-kart-oyunu/` | a√b eşini bul (hafıza kartları) |
 | Dino Kök Macerası | `dino-kok-macerasi/` | Tam kareler ve karekök tahmini |
 | Kök Kaçış — Çöken Boyut | `kok-kacis/` | Kareköklü ifadelerde çarpma ve bölme |
+| Cebir Patlat! | `cebir-patlat/` | Cebirsel ifadeler: terim, katsayı, cebire çevirme (takım oyunu) |
 
 **Çalışma kağıtları**
 
@@ -167,7 +168,7 @@ mathpop-oyunlar/
 ├── kesir-duellosu/
 │   ├── index.html
 │   └── simge.png
-├── … (112 klasör)
+├── … (113 klasör)
 ├── assets/
 │   ├── simge.png            ← logo (sol üst köşe)
 │   ├── deniz-arka-plan.jpg
