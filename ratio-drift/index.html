@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>RATIO DRIFT</title>
+<meta name="description" content="RATIO DRIFT, 7. sınıf oran ve orantı konusunu öğreten synthwave tarzı bir yarış oyunu. Oyuncu neon bir araç seçer, robot mühendis RATIO-7 ile simülasyonları keşfeder, görevleri çözer ve Neon City'nin altı bölgesinde doğru cevap kapılarından geçerek yarışır. Mor-pembe neon görünümlü, Türkçe eğitsel matematik oyunu; arcade yarış oyunu ile çalışma kitabının karışımı.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12051f;--ink:#f6ecff;--mut:#c9b3e8;--cy:#27e8ff;--pk:#ff2fd0;--pu:#8a3dff;--or:#ff8a1f;--ye:#ffd23f;--ok:#5dff7a;--bad:#ff4b5c;--pan:rgba(20,6,38,.86);--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Exo 2",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+img{display:block;max-width:100%;-webkit-user-drag:none}
+h1,h2,h3{margin:0;line-height:1.05}
+b{color:var(--cy);font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{position:fixed;inset:0;overflow:hidden}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:calc(8px + var(--safe-t)) calc(12px + var(--safe-r)) calc(12px + var(--safe-b)) calc(12px + var(--safe-l));background:#12051f center/cover no-repeat;animation:fin .35s ease}
+.scr::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(18,5,31,.35),rgba(18,5,31,.15) 40%,rgba(18,5,31,.7));pointer-events:none}
+.scr>*{position:relative;flex-shrink:0}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.55}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pnl{border:16px solid transparent;border-image:url(a/np0.webp) 44 130 44 130 fill/16px 48px 16px 48px stretch;padding:6px 10px}
+.pnl.sq{border-image:url(a/np3.webp) 48 fill/18px stretch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:4px 22px;border:12px solid transparent;border-image:url(a/btn0.webp) 40 92 40 92 fill/14px 30px 14px 30px stretch;font-weight:800;font-size:clamp(15px,1.6vw,19px);letter-spacing:.02em;text-shadow:0 0 8px rgba(255,47,208,.7);transition:transform .12s,filter .12s}
+.btn:hover,.btn:focus-visible{border-image-source:url(a/btn1.webp);outline:none;filter:brightness(1.1)}
+.btn:active{border-image-source:url(a/btn2.webp);transform:scale(.97)}
+.btn:disabled,.btn.off{border-image-source:url(a/btn3.webp);color:#bbb;text-shadow:none;cursor:default;filter:none;transform:none}
+.btn.big{min-height:64px;font-size:clamp(18px,2.2vw,24px);padding:6px 34px}
+.btn img{height:26px;width:auto}
+.ico{width:48px;height:48px;flex:none;transition:transform .12s}
+.ico:active{transform:scale(.92)}.ico img{width:100%;height:100%;object-fit:contain}
+.top{display:flex;align-items:center;gap:8px 10px;min-height:56px;z-index:3;flex-wrap:wrap}
+.top .tr{display:flex;align-items:center;gap:8px;margin-left:auto}
+.top .t{flex:1 1 220px;font-weight:900;font-style:italic;font-size:clamp(17px,2.4vw,28px);text-shadow:0 0 12px var(--pk)}
+.top .t small{display:block;font-size:.5em;font-style:normal;font-weight:600;color:var(--cy);letter-spacing:.06em;text-shadow:none}
+.cnt{display:flex;align-items:center;gap:6px;padding:4px 14px 4px 6px;border-radius:30px;background:rgba(20,6,38,.75);border:2px solid rgba(39,232,255,.5);font-weight:800;font-size:18px;box-shadow:0 0 12px rgba(39,232,255,.25)}
+.cnt img{width:30px;height:30px;object-fit:contain}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:800;background:rgba(93,255,122,.15);color:var(--ok)}
+.tag.o{background:rgba(39,232,255,.15);color:var(--cy)}.tag.r{background:rgba(255,138,31,.18);color:var(--or)}.tag.f{background:rgba(255,75,92,.2);color:var(--bad)}
+.muted{color:var(--mut)}
+#toast{position:absolute;left:50%;top:calc(70px + var(--safe-t));transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+#toast div{padding:8px 18px;border-radius:30px;background:rgba(20,6,38,.92);border:2px solid var(--cy);font-weight:800;animation:pop .3s;box-shadow:0 0 18px rgba(39,232,255,.4)}
+#toast div.bad{border-color:var(--bad)}#toast div.ok{border-color:var(--ok)}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:55;overflow:hidden}
+#fx img{position:absolute;transform:translate(-50%,-50%);animation:fxb 1s ease-out forwards}
+@keyframes fxb{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}25%{transform:translate(-50%,-50%) scale(1.1);opacity:1}100%{transform:translate(-50%,-70%) scale(1);opacity:0}}
+#fx .coinfly{animation:cf .8s ease-in forwards;width:34px}
+@keyframes cf{to{left:var(--tx);top:var(--ty);opacity:.2;transform:translate(-50%,-50%) scale(.5)}}
+/* dialogue */
+#dlg{position:absolute;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:flex-end;gap:4px;padding:0 calc(10px + var(--safe-r)) calc(10px + var(--safe-b)) calc(6px + var(--safe-l));pointer-events:auto;animation:fin .25s}
+#dlg.dim::before{content:"";position:fixed;inset:0;background:rgba(10,2,20,.45)}
+#dlg .rob{position:relative;width:clamp(110px,16vw,190px);flex:none;filter:drop-shadow(0 0 14px rgba(138,61,255,.6));animation:float 2.4s ease-in-out infinite}
+#dlg .bub{position:relative;flex:1;max-width:760px;margin-bottom:clamp(30px,6vh,70px);border:18px solid transparent;border-image:url(a/pan4.webp) 42 64 92 84 fill/18px 26px 38px 34px stretch;padding:2px 10px 12px 14px;font-size:clamp(16px,1.9vw,21px);font-weight:600;min-height:96px}
+#dlg .who{font-weight:900;font-style:italic;color:var(--pk);font-size:.8em;letter-spacing:.05em}
+#dlg .nx{position:absolute;right:4px;bottom:-6px;font-size:13px;color:var(--cy);font-weight:800;animation:pulse 1.2s infinite}
+#quip{position:absolute;left:calc(8px + var(--safe-l));bottom:calc(10px + var(--safe-b));z-index:45;display:flex;align-items:flex-end;gap:6px;max-width:min(520px,92%);pointer-events:none;animation:fin .3s}#quip img{width:clamp(70px,11vw,120px);flex:none;filter:drop-shadow(0 0 12px rgba(138,61,255,.7))}#quip div{margin-bottom:20px;padding:10px 14px;border-radius:16px;background:rgba(20,6,38,.94);border:2px solid var(--cy);font-weight:700;font-size:clamp(15px,1.8vw,19px);box-shadow:0 0 18px rgba(39,232,255,.35)}
+#modal{position:absolute;inset:0;z-index:70;display:grid;place-items:center;background:rgba(8,1,16,.72);padding:16px;animation:fin .2s}
+#modal .pnl{max-width:560px;width:100%;max-height:90vh;overflow:auto}
+#modal h2{font-style:italic;font-weight:900;font-size:26px;color:var(--ye);margin:6px 0 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+.logo{font-weight:900;font-style:italic;font-size:clamp(46px,9vw,118px);line-height:.9;letter-spacing:-.01em;background:linear-gradient(180deg,#fff 0%,#ffd6f7 20%,#ff2fd0 50%,#ff8a1f 78%,#ffd23f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 4px 0 #3b0a5c) drop-shadow(0 0 22px rgba(255,47,208,.7))}
+.slogan{font-weight:800;font-style:italic;font-size:clamp(18px,2.6vw,30px);color:var(--cy);text-shadow:0 0 14px rgba(39,232,255,.8)}
+.goal{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);margin-bottom:8px;font-weight:600}
+.goal i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px}
+.goal.on{background:rgba(39,232,255,.1);outline:2px solid rgba(39,232,255,.5)}
+.goal.done i{background:var(--ok);border-color:var(--ok);color:#12051f}
+.goal.done{opacity:.75}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--c,var(--cy)) var(--p,50%),rgba(255,255,255,.12) var(--p,50%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:10px;background:linear-gradient(90deg,var(--c,var(--cy)) var(--p,50%),rgba(255,255,255,.12) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--c,var(--cy)),0 0 16px var(--c,var(--cy))}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 4px var(--c,var(--cy)),0 0 16px var(--c,var(--cy))}
+input[type=range]:focus-visible{outline:2px solid var(--ye);outline-offset:2px;border-radius:8px}
+.lab{display:flex;justify-content:space-between;font-weight:800;font-size:17px}
+.big{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.kv div{padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.05)}
+.kv small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:44px;height:44px;border-radius:12px;background:rgba(39,232,255,.14);border:2px solid var(--cy);font-size:24px;font-weight:900;line-height:1}
+.step button:active{transform:scale(.94)}
+.step output{min-width:72px;text-align:center;font-weight:900;font-size:24px}
+.title{justify-content:center}
+.title .tt{max-width:680px;margin:auto auto auto clamp(0px,4vw,70px);padding:10px}
+.title .trob{position:absolute;right:3%;bottom:3%;width:clamp(110px,17vw,230px);filter:drop-shadow(0 0 18px rgba(138,61,255,.7))}
+.title .hub{position:absolute;right:calc(12px + var(--safe-r));top:calc(10px + var(--safe-t));padding:8px 15px;border-radius:99px;background:rgba(18,5,31,.72);border:2px solid var(--cy);color:#fff;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 0 14px rgba(39,232,255,.45);z-index:3}.title .ver{position:absolute;left:14px;bottom:calc(10px + var(--safe-b));font-size:13px;color:var(--mut)}
+.cars{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:center}
+.show{position:relative;aspect-ratio:1040/760;border-radius:18px;overflow:hidden;border:2px solid rgba(39,232,255,.45);box-shadow:0 0 34px rgba(255,47,208,.35)}
+.show>img:first-child{width:100%;height:100%;object-fit:cover}
+.show .car34{position:absolute;left:50%;bottom:9%;width:66%;transform:translateX(-50%);filter:drop-shadow(0 12px 16px rgba(0,0,0,.7));animation:pop .45s}
+.cinfo h2{font-style:italic;font-weight:900;font-size:clamp(26px,3.4vw,42px);text-shadow:0 0 16px currentColor;margin-bottom:4px}
+.st{display:grid;grid-template-columns:9.6em minmax(0,1fr) 1.4em;gap:8px;align-items:center;font-size:14px;font-weight:600;margin:6px 0}
+.sb{height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}.sb i{display:block;height:100%;border-radius:6px}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+.th{padding:6px 4px;border-radius:14px;background:rgba(20,6,38,.82);border:2px solid rgba(255,255,255,.12);font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px}
+.th.on{border-color:var(--c);box-shadow:0 0 16px var(--c)}
+.th img{width:100%;height:48px;object-fit:contain}
+.mapbody{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:14px;align-items:center}
+.map{position:relative;aspect-ratio:1672/941;width:100%;border-radius:16px;overflow:visible}
+.map>img{width:100%;height:100%;border-radius:16px;box-shadow:0 0 40px rgba(255,47,208,.35)}
+.node{position:absolute;transform:translate(-50%,-50%);width:5.6%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:900;font-style:italic;font-size:clamp(11px,1.9vw,26px);color:#fff;text-shadow:0 0 8px var(--pk);background:radial-gradient(#2a0d4a,#12051f)}
+.node::before{content:"";position:absolute;inset:-10%;border-radius:50%;border:3px solid var(--cy);box-shadow:0 0 12px var(--cy),inset 0 0 8px var(--cy)}
+.node.done::before{border-color:var(--ye);box-shadow:0 0 14px var(--ye)}
+.node.cur::after{content:"";position:absolute;inset:-28%;border-radius:50%;border:3px solid var(--pk);animation:pulse 1.3s infinite}
+.node.sel{transform:translate(-50%,-50%) scale(1.18)}
+.node.lock{color:transparent;text-shadow:none}.node.lock::before{border-color:rgba(255,255,255,.3);box-shadow:none}
+.node.lock img{position:absolute;width:70%}
+.node .ns{position:absolute;top:100%;margin-top:14%;font-size:.6em;color:var(--ye);white-space:nowrap;font-style:normal;text-shadow:0 0 6px #000}
+.node .pin{position:absolute;bottom:82%;left:50%;width:130%;max-width:none;transform:translateX(-50%);animation:float 1.6s ease-in-out infinite;pointer-events:none}
+.node.mini{width:3.4%;font-size:clamp(9px,1.1vw,14px)}
+.chc{display:flex;flex-direction:column;gap:8px}
+.chc h2{font-style:italic;font-weight:900;font-size:clamp(22px,2.6vw,30px);color:var(--ye);text-shadow:0 0 12px rgba(255,210,63,.6)}
+.chc .num{font-weight:800;color:var(--cy);font-size:13px;letter-spacing:.08em}
+.stg{display:flex;gap:6px;flex-wrap:wrap}.stg span{padding:4px 10px;border-radius:16px;font-size:13px;font-weight:800;background:rgba(255,255,255,.08)}.stg span.d{background:rgba(93,255,122,.18);color:var(--ok)}
+.stars{color:var(--ye);font-size:22px;letter-spacing:2px;text-shadow:0 0 8px rgba(255,210,63,.7)}.stars s{color:rgba(255,255,255,.2);text-decoration:none}
+.bdg{display:flex;gap:10px;align-items:center}.bdg img{width:64px}.bdg img.gray{filter:grayscale(1) brightness(.5)}
+.tabs{display:flex;gap:8px;margin:2px 0 10px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:24px;font-weight:800;background:rgba(20,6,38,.85);border:2px solid rgba(255,255,255,.15)}
+.tab.on{border-color:var(--pk);box-shadow:0 0 14px rgba(255,47,208,.5)}
+.tab:disabled{opacity:.45;cursor:default}
+.tab.dn{border-color:rgba(93,255,122,.6)}
+.stage{flex:1 0 auto;display:flex;flex-direction:column;gap:12px;padding-bottom:6px}
+.simw{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
+.simw h3{font-style:italic;font-weight:900;color:var(--pk);font-size:20px;margin:2px 0 6px;letter-spacing:.02em}
+.done-box{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.qw{max-width:900px;width:100%;margin:0 auto}
+.qhead{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.18)}.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}.dots i.cur{box-shadow:0 0 0 3px var(--cy)}
+.qbody{display:flex;gap:14px;align-items:center;margin:8px 0 12px}
+.qbody img{width:clamp(64px,11vw,120px);flex:none;filter:drop-shadow(0 0 10px rgba(138,61,255,.6))}
+.qtext{font-size:clamp(18px,2.2vw,24px);font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{min-height:62px;font-size:clamp(16px,1.9vw,21px);text-align:center}
+.opt.ok{border-image-source:url(a/btn1.webp)!important;color:var(--ok)}
+.opt.no{border-image-source:url(a/btn3.webp)!important;color:var(--bad)}
+.exp{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(39,232,255,.08);border-left:4px solid var(--cy);font-weight:600}
+.exp.h{border-color:var(--ye);background:rgba(255,210,63,.08)}
+.gar{flex:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+.ups{display:grid;gap:8px}
+.up{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:14px;background:rgba(20,6,38,.78);border:2px solid rgba(255,255,255,.1)}
+.up>img{width:64px;height:56px;object-fit:contain}
+.up h4{margin:0;font-size:17px}.up p{margin:0;font-size:13px;color:var(--mut)}
+.pips{display:flex;gap:4px;margin-top:4px}.pips i{width:22px;height:6px;border-radius:4px;background:rgba(255,255,255,.15)}.pips i.on{background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.up .btn{min-height:46px;padding:2px 12px;font-size:15px}
+.garhero{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:952/941;max-height:70vh;border:2px solid rgba(255,47,208,.4)}
+.garhero>img{width:100%;height:100%;object-fit:cover}
+.res{max-width:620px;width:100%;margin:auto;text-align:center}
+.res .place{font-size:clamp(54px,10vw,96px);font-weight:900;font-style:italic;line-height:.9;background:linear-gradient(#fff,#ffd23f 50%,#ff8a1f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,210,63,.6))}
+.res .medal{width:110px;margin:0 auto;animation:pop .6s}
+.deb{text-align:left;margin-top:10px}
+.setup{max-width:980px;width:100%;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{padding:10px;border-radius:16px;background:rgba(20,6,38,.85);border:2px solid rgba(255,255,255,.15);text-align:center;font-weight:800}
+.card.on{border-color:var(--cy);box-shadow:0 0 18px rgba(39,232,255,.6)}
+.card img{height:70px;width:auto;margin:0 auto 4px}
+.card big{display:block;font-size:24px;font-weight:900}
+.rw{display:flex;flex-direction:column;align-items:center;text-align:center;margin:auto;max-width:640px;gap:10px}
+.rw .bimg{width:clamp(150px,26vw,240px);animation:pop .7s;filter:drop-shadow(0 0 30px rgba(255,47,208,.8))}
+@media (max-width:860px){.mapbody,.cars,.gar,.simw{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.garhero{display:none}}
+@media (max-width:860px){.simw>.pnl:last-child{order:-1}}
+@media (max-width:560px){.top .t small{font-size:.45em}.cnt{font-size:15px;padding:2px 10px 2px 4px}.cnt img{width:24px;height:24px}.top .ico{width:42px;height:42px}.top .btn{min-height:42px!important;padding:0 12px}.top .btn img{height:20px}.opts{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:8.4em minmax(0,1fr) 1.4em}}
+.cells{display:flex;flex-wrap:wrap;gap:3px;min-height:50px;margin-bottom:4px;align-content:flex-start}.cell{width:clamp(22px,3vw,32px)}
+.tubes{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:4px 0 10px}
+.tube{position:relative;width:72px;height:150px;border-radius:14px 14px 20px 20px;border:3px solid var(--cy);background:rgba(10,4,30,.85);overflow:hidden;box-shadow:0 0 16px rgba(39,232,255,.5)}
+.tube.p{border-color:var(--pk);box-shadow:0 0 16px rgba(255,47,208,.5)}
+.tube i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#08a3b5,#6ff6ff,#08a3b5);transition:height .25s;border-top:3px solid #b8fbff}
+.tube.p i{background:linear-gradient(90deg,#a0127e,#ff7ce6,#a0127e);border-top-color:#ffc4f3}
+.tube span{position:absolute;top:6px;left:0;right:0;text-align:center;font-weight:900;font-size:18px;text-shadow:0 0 6px #000;z-index:1}
+.mixc{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(230px,42%)}
+.mix{display:flex;width:100%;height:36px;border-radius:10px;overflow:hidden;border:3px solid var(--pu);background:rgba(10,4,30,.85)}
+.mix i{display:block;height:100%;transition:width .25s}.mix i:first-child{background:linear-gradient(#6ff6ff,#08a3b5)}.mix i:last-child{background:linear-gradient(#ff7ce6,#a0127e)}
+.mixc b{font-size:24px}
+.road{position:relative;height:66px;border-radius:12px;background:linear-gradient(#2a1150,#1a0a33);border:2px solid rgba(255,47,208,.45);margin:8px 0;overflow:hidden}
+.road::after{content:"";position:absolute;left:0;right:0;top:58%;border-top:3px dashed rgba(39,232,255,.6)}
+.road img{position:absolute;bottom:6px;height:44px;width:90px;object-fit:contain;z-index:1;transition:left .25s;left:0}
+.road.mt img{transition:none}
+.gr{display:block;width:100%;height:auto;max-height:270px;background:rgba(10,4,30,.6);border-radius:12px}
+.tb{display:grid;gap:3px;font-size:15px;margin-top:6px}.tb div{display:grid;grid-template-columns:6.4em repeat(5,minmax(0,1fr));gap:3px}.tb span,.tb b{padding:4px 2px;text-align:center;background:rgba(255,255,255,.05);border-radius:6px}.tb b{color:var(--mut)}.tb span.on{background:rgba(39,232,255,.28);color:#fff;font-weight:800}
+.bars{display:grid;gap:6px;margin-top:6px}.br{display:grid;grid-template-columns:6.6em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-weight:700;font-size:14px}.br i{display:block;height:16px;border-radius:8px;background:#6b7fa8}.br.on i{background:linear-gradient(90deg,var(--pu),var(--pk));box-shadow:0 0 10px var(--pk)}.br.on{color:#fff}.br b{text-align:right;color:inherit}
+.chip{padding:8px 14px;border-radius:20px;border:2px solid rgba(39,232,255,.55);background:rgba(20,6,38,.85);font-weight:800;min-height:44px}
+.chip.on{background:var(--cy);color:#12051f;box-shadow:0 0 14px var(--cy)}
+.srt{display:grid;gap:8px}.si{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.05);font-weight:600}
+#hud{position:absolute;inset:0;z-index:20;pointer-events:none;font-weight:800}
+#hud button{pointer-events:auto;touch-action:none}
+.h-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:calc(8px + var(--safe-t)) calc(10px + var(--safe-r)) 0 calc(10px + var(--safe-l))}
+.h-pos{padding:4px 14px;border-radius:14px;background:rgba(20,6,38,.84);border:2px solid var(--pk);text-align:center;line-height:1.05;box-shadow:0 0 12px rgba(255,47,208,.4)}.h-pos small{display:block;font-size:11px;color:var(--mut)}.h-pos b{font-size:clamp(22px,4vmin,34px);font-style:italic;color:#fff}
+.h-prog{flex:1;padding:0 4px}.trk{position:relative;height:10px;border-radius:6px;background:rgba(20,6,38,.7);border:1px solid rgba(255,255,255,.3)}.trk i{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff}.trk .me{width:20px;height:20px;box-shadow:0 0 10px #fff;z-index:2}.trk em{position:absolute;top:-4px;width:3px;height:16px;background:var(--ye);transform:translateX(-50%)}.h-prog small{font-size:12px;color:var(--mut);text-shadow:0 0 4px #000}
+.h-q{position:absolute;left:50%;top:calc(66px + var(--safe-t));transform:translateX(-50%);width:min(680px,94%);padding:8px 12px 10px;border-radius:16px;background:rgba(20,6,38,.9);border:2px solid var(--ye);text-align:center;box-shadow:0 0 22px rgba(255,210,63,.4);animation:fin .3s}
+.qq{font-size:clamp(17px,2.7vmin,24px)}.qo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.h-q{pointer-events:auto}.qo button{padding:6px 4px;border:3px solid transparent;border-radius:10px;font:inherit;font-size:clamp(16px,2.8vmin,24px);color:#12051f;cursor:pointer;transition:transform .12s,box-shadow .12s}.qo button.on{border-color:#fff;transform:scale(1.06);box-shadow:0 0 14px #fff}.qt{margin-top:5px;font-size:clamp(12px,1.9vmin,15px);font-weight:700;color:var(--ye)}.qo .c{background:var(--cy)}.qo .p{background:var(--pk);color:#fff}.qo .y{background:var(--ye)}
+.h-fuel{position:absolute;left:calc(10px + var(--safe-l));top:calc(72px + var(--safe-t));width:clamp(150px,24vmin,230px)}.h-fuel img{width:100%}.h-fuel i{position:absolute;left:37%;top:37%;height:27%;background:linear-gradient(90deg,#ffd23f,#ff8a1f);border-radius:4px}.h-fuel b{position:absolute;left:38%;top:-2px;font-size:14px;text-shadow:0 0 4px #000}
+.h-fuel.low i{background:var(--bad)}
+.h-say{position:absolute;left:calc(8px + var(--safe-l));bottom:calc(clamp(96px,19vmin,150px) + var(--safe-b));display:flex;align-items:center;gap:6px;max-width:min(470px,72%);animation:fin .3s}.h-say img{width:clamp(54px,10vmin,84px);flex:none}.h-say div{padding:8px 12px;border-radius:14px;background:rgba(20,6,38,.92);border:2px solid var(--cy);font-size:clamp(14px,2.3vmin,18px);font-weight:700}
+.h-ctl{position:absolute;left:calc(8px + var(--safe-l));bottom:calc(8px + var(--safe-b));display:flex;align-items:center;gap:2px}.h-ctl button{width:clamp(62px,13vmin,96px)}.h-ctl img{width:100%}#hWheel{width:clamp(56px,12vmin,90px)}
+.h-rt{position:absolute;right:calc(8px + var(--safe-r));bottom:calc(8px + var(--safe-b));display:flex;align-items:flex-end;gap:4px}
+.spd{position:relative;width:clamp(92px,18vmin,150px);aspect-ratio:1}.spd>img:first-child{width:100%;height:100%}.ndl{position:absolute;width:42%;left:40.8%;top:20.6%;transform-origin:22% 77%;transition:transform .1s linear}.spd b{position:absolute;left:0;right:0;bottom:21%;text-align:center;font-size:clamp(16px,3.4vmin,26px);font-style:italic}.spd small{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-size:11px;color:var(--mut)}
+#bN{position:relative;width:clamp(74px,15vmin,118px)}#bN img{width:100%}#bN b{position:absolute;right:-2px;top:-2px;min-width:30px;height:30px;border-radius:15px;background:var(--pk);display:grid;place-items:center;font-size:16px;box-shadow:0 0 10px var(--pk)}#bN.off{filter:grayscale(.8) brightness(.6)}
+.h-cd{position:absolute;left:50%;top:20%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}.h-cd>img:first-child{width:clamp(200px,40vmin,340px)}#hNum{height:clamp(90px,22vmin,190px);width:auto;animation:pop .4s}
+.h-msg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:clamp(28px,7vmin,64px);font-weight:900;font-style:italic;color:var(--ye);text-shadow:0 0 20px var(--pk),0 3px 0 #3b0a5c;white-space:nowrap;animation:pop .4s}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="scr" class="scr" style="background-image:url(a/bg_cover.webp)">
+<div style="margin:auto;text-align:center"><div class="logo">RATIO DRIFT</div><p class="slogan">Oranın gücü, hızın matematiği!</p><p class="muted" id="ld">Yükleniyor…</p></div>
+</div>
+<canvas id="cv" hidden style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas>
+<div id="hud" hidden></div>
+<div id="fx"></div>
+<div id="dlg" hidden></div>
+<div id="modal" hidden></div>
+<div id="toast"></div>
+<div id="quip" hidden><img id="quipI" alt=""><div id="quipT"></div></div>
+</div>
+<script>
+{
+/* ---------- temel yardımcılar ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const IMG=n=>`a/${n}.webp`;
+const img=(n,cls='',st='')=>`<img src="${IMG(n)}" alt="" class="${cls}" style="${st}" draggable="false">`;
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const md=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const strip=s=>s.replace(/\*\*/g,'');
+
+/* ---------- kayıt ---------- */
+const KEY='ratioDrift.v1';
+const DEF={car:null,coins:0,stars:{},badges:[],prog:{},up:{},seen:{},mute:false,champ:false};
+let S=JSON.parse(JSON.stringify(DEF));
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const pr=n=>S.prog[n]||(S.prog[n]={k:0,u:0,r:0});
+const starTotal=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+
+/* ---------- veri ---------- */
+const CARS=[
+ {id:'P',name:'Neon Phantom',color:'Mor',hex:'#b44dff',st:[7,6,6,6,6,5,6]},
+ {id:'K',name:'Pink Thunder',color:'Pembe',hex:'#ff3fb4',st:[6,7,5,6,7,5,6]},
+ {id:'T',name:'Cyber Shark',color:'Turkuaz',hex:'#2ee6e6',st:[6,6,6,7,5,7,5]},
+ {id:'O',name:'Sunset Racer',color:'Turuncu',hex:'#ff8a2a',st:[7,7,5,5,6,5,7]},
+ {id:'Y',name:'Golden Flash',color:'Sarı',hex:'#ffd23f',st:[8,6,5,5,7,5,6]},
+ {id:'G',name:'Green Pulse',color:'Yeşil',hex:'#5dff5a',st:[5,6,7,6,5,8,5]}];
+const STATS=['Maksimum hız','Hızlanma','Yakıt kapasitesi','Yol tutuşu','Nitro kapasitesi','Enerji verimliliği','Dayanıklılık'];
+const CH=[
+ {n:1,title:'Oran Garajı',topic:'Oran kavramı, oran yazma ve yorumlama',lvl:['Başlangıç',''],bg:'garage',race:['city'],badge:0,bname:'Oran Ustası',xy:[7.3,83.8]},
+ {n:2,title:'Yakıt Laboratuvarı',topic:'Denk oranlar ve birim oran',lvl:['Kolay',''],bg:'lab',race:['bridge'],badge:1,bname:'Denk Oran Avcısı',xy:[18.5,62.3]},
+ {n:3,title:'Sonsuz Otoyol',topic:'Doğru orantı',lvl:['Orta','o'],bg:'highway',race:['highway'],badge:2,bname:'Doğru Orantı Pilotu',xy:[28.3,54.5]},
+ {n:4,title:'Dağ Yarışı',topic:'Ters orantı',lvl:['Orta–zor','r'],bg:'mountain',race:['mountain'],badge:3,bname:'Ters Orantı Uzmanı',xy:[49.4,47.6]},
+ {n:5,title:'Neon Şehir ve Köprü',topic:'Ölçek, grafikler ve orantı problemleri',lvl:['Zor','r'],bg:'city',race:['city','bridge'],badge:5,bname:'Neon Mühendisi',xy:[60.7,34.5]},
+ {n:6,title:'RATIO Şampiyonası',topic:'Tüm konuları kapsayan final yarışı',lvl:['Final','f'],bg:'finish',race:['finish'],badge:6,bname:'Oranların Şampiyonu',xy:[90.7,29.7]}];
+const PRACTICE={xy:[81.8,38.0]};
+const UPS=[
+ {id:'motor',img:'part0',name:'Motor',d:'Maksimum hız +%1,5 / seviye',cost:[40,80,140]},
+ {id:'sanz',img:'part3',name:'Şanzıman',d:'Daha hızlı hızlanma',cost:[30,60,110]},
+ {id:'turbo',img:'part1',name:'Turbo',d:'Nitro süresi uzar',cost:[40,80,140]},
+ {id:'jant',img:'part2',name:'Lastik ve jant',d:'Şerit değiştirme hızlanır',cost:[30,60,110]},
+ {id:'spoiler',img:'part4',name:'Spoiler',d:'Çarpmada daha az hız kaybı',cost:[30,60,110]},
+ {id:'aku',img:'part5',name:'Akü',d:'Yarışa +1 nitroyla başla / seviye',cost:[50,100,160]}];
+const lv=id=>S.up[id]||0;
+
+/* ---------- ses ---------- */
+let AC=null,ENG=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function tone(f,d,type='square',v=.05,t0=0,f2){const c=ac();if(!c||S.mute)return;const t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.03)}
+function noise(d,v=.1,f=900){const c=ac();if(!c||S.mute)return;const b=c.createBuffer(1,Math.floor(c.sampleRate*d),c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);s.connect(fl).connect(g).connect(c.destination);s.start()}
+const SFX={click:()=>tone(720,.05,'square',.025),ok:()=>{tone(660,.12,'triangle',.08);tone(990,.18,'triangle',.08,.1)},bad:()=>tone(220,.3,'sawtooth',.05,0,110),coin:()=>{tone(1320,.06,'square',.03);tone(1760,.1,'square',.03,.05)},beep:()=>tone(520,.2,'square',.05),go:()=>tone(1040,.45,'square',.06),nitro:()=>{noise(.7,.12,1400);tone(200,.6,'sawtooth',.04,0,900)},hit:()=>noise(.35,.2,350),win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.22,'triangle',.07,i*.11)),star:()=>tone(1400,.18,'sine',.07,0,2400),gate:()=>tone(880,.08,'square',.03)};
+const sfx=n=>{try{SFX[n]&&SFX[n]()}catch(e){}};
+function engine(on,spd=0){const c=ac();if(!c)return;if(on&&!ENG&&!S.mute){const o=c.createOscillator(),o2=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o2.type='square';f.type='lowpass';f.frequency.value=500;g.gain.value=0;o.connect(f);o2.connect(f);f.connect(g).connect(c.destination);o.start();o2.start();ENG={o,o2,f,g}}
+ if(ENG){if(!on||S.mute){ENG.g.gain.setTargetAtTime(0,c.currentTime,.05);const e=ENG;ENG=null;setTimeout(()=>{try{e.o.stop();e.o2.stop()}catch(x){}},300);return}
+  const fr=48+spd*1.9;ENG.o.frequency.setTargetAtTime(fr,c.currentTime,.08);ENG.o2.frequency.setTargetAtTime(fr*.5,c.currentTime,.08);ENG.f.frequency.setTargetAtTime(300+spd*9,c.currentTime,.1);ENG.g.gain.setTargetAtTime(.035,c.currentTime,.1)}}
+
+/* ---------- arayüz yardımcıları ---------- */
+let cleanup=[];
+function setScr(html,bg,cls=''){const qp=$('#quip');if(qp)qp.hidden=true;cleanup.forEach(f=>{try{f()}catch(e){}});cleanup=[];const o=$('#scr'),n=document.createElement('div');n.id='scr';n.className='scr '+cls;if(bg)n.style.backgroundImage=`url(${IMG('bg_'+bg)})`;n.innerHTML=html;o.replaceWith(n);return n}
+const every=(ms,f)=>{const t=setInterval(f,ms);cleanup.push(()=>clearInterval(t));return t};
+function counters(){return `<span class="cnt" id="cCoin">${img('rew0')}<span>${S.coins}</span></span><span class="cnt" style="border-color:rgba(255,210,63,.6)"><span style="color:var(--ye);font-size:22px;padding-left:6px">★</span><span>${starTotal()}/18</span></span>`}
+function updCounters(){const c=$('#cCoin span');if(c)c.textContent=S.coins}
+function topbar(t,sub,back,extra=''){return `<div class="top">${back?`<button class="ico" data-a="go" data-to="${back}" aria-label="Geri">${img('btn5')}</button>`:''}<div class="t">${sub?`<small>${sub}</small>`:''}${t}</div><div class="tr">${extra}${counters()}<button class="ico" data-a="settings" aria-label="Ayarlar">${img('btn11')}</button></div></div>`}
+function toast(m,t=''){const d=document.createElement('div');d.className=t;d.innerHTML=md(m);$('#toast').appendChild(d);setTimeout(()=>d.remove(),2300)}
+function burst(n,x,y,w=160,dur=1000){const i=document.createElement('img');i.src=IMG(n);i.style.cssText=`left:${x}px;top:${y}px;width:${w}px;animation-duration:${dur}ms`;$('#fx').appendChild(i);setTimeout(()=>i.remove(),dur+50)}
+function confetti(n=8){const W=innerWidth,H=innerHeight;for(let k=0;k<n;k++)setTimeout(()=>burst(P(['fx9','fx15','fx8']),R(W*.1,W*.9),R(H*.15,H*.7),R(120,220),1300),k*120)}
+function coinFly(x,y,n){const t=$('#cCoin')||$('#hCoin');if(!t)return;const r=t.getBoundingClientRect();for(let k=0;k<Math.min(n,8);k++)setTimeout(()=>{const i=document.createElement('img');i.src=IMG('rew0');i.className='coinfly';i.style.cssText=`left:${x+R(-30,30)}px;top:${y+R(-20,20)}px;--tx:${r.left+18}px;--ty:${r.top+18}px;position:absolute`;$('#fx').appendChild(i);setTimeout(()=>{i.remove();sfx('coin')},800)},k*70)}
+function addCoins(n,x,y){S.coins+=n;save();if(x!=null)coinFly(x,y,Math.ceil(n/5));setTimeout(updCounters,700)}
+function modal(html){const m=$('#modal');m.hidden=false;m.innerHTML=`<div class="pnl">${html}</div>`;return m}
+function closeModal(){const m=$('#modal');m.hidden=true;m.innerHTML=''}
+const centerOf=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+/* kısa robot yorumu (engellemeyen) */
+let quipT=0;
+function quip(m,emo=4,ms){const q=$('#quip');$('#quipI').src=IMG('r_emo'+emo);$('#quipT').innerHTML=md(m);q.hidden=false;q.style.animation='none';void q.offsetWidth;q.style.animation='';clearTimeout(quipT);quipT=setTimeout(()=>q.hidden=true,ms||Math.max(3200,m.length*55))}
+/* RATIO-7 konuşma kutusu */
+let dlgBusy=null;
+function say(lines,o={}){if(typeof lines==='string')lines=[lines];return new Promise(res=>{const d=$('#dlg');d.hidden=false;d.className=o.dim===false?'':'dim';
+ d.innerHTML=`<img class="rob" src="${IMG('r_d0')}" alt="RATIO-7"><div class="bub"><div class="who">RATIO-7</div><div class="tx"></div><div class="nx">Devam ▸</div></div>`;
+ const tx=$('.tx',d),rob=$('.rob',d);let i=0,tm=null;
+ const fin=()=>{clearInterval(tm);tm=null;tx.innerHTML=md(lines[i]);if(!(o.emo&&o.emo[i]!=null))rob.src=IMG('r_d0')};
+ const show=()=>{const full=strip(lines[i]);let k=0;clearInterval(tm);const e=o.emo&&o.emo[i];rob.src=IMG(e!=null?'r_emo'+e:'r_d0');
+  tm=setInterval(()=>{k+=2;tx.textContent=full.slice(0,k);if(e==null&&k%6<2)rob.src=IMG('r_d'+P([0,3,4,5,6,7,2]));if(k>=full.length)fin()},26)};
+ const next=()=>{sfx('click');if(tm){fin();return}i++;if(i>=lines.length){d.hidden=true;d.onclick=null;dlgBusy=null;res()}else show()};
+ d.onclick=next;dlgBusy=next;show()})}
+addEventListener('keydown',e=>{if(dlgBusy&&(e.key==='Enter'||e.key===' ')){e.preventDefault();dlgBusy()}});
+
+/* ---------- eylemler ---------- */
+const ACT={};
+$('#app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;ac();const f=ACT[b.dataset.a];if(f){if(b.dataset.a!=='opt')sfx('click');f(b,e)}});
+ACT.go=b=>{const t=b.dataset.to;if(t==='map')map();else if(t==='title')title();else if(t==='garage')garage();else if(t.startsWith('ch'))chapter(+t.slice(2))};
+ACT.close=()=>closeModal();
+ACT.settings=()=>{modal(`<h2>Ayarlar</h2><div class="row" style="margin-bottom:12px"><button class="btn" data-a="mute">${S.mute?'Sesi aç':'Sesi kapat'}</button><button class="btn" data-a="how">Nasıl oynanır?</button></div><p class="muted">İlerlemen bu tarayıcıda saklanır. Sıfırlarsan jetonlar, yıldızlar ve rozetler silinir.</p><div class="row"><button class="btn off" data-a="reset1">İlerlemeyi sıfırla</button><span class="grow"></span><button class="btn" data-a="close">Kapat</button></div>`)};
+ACT.mute=b=>{S.mute=!S.mute;save();if(S.mute)engine(false);b.textContent=S.mute?'Sesi aç':'Sesi kapat'};
+ACT.reset1=b=>{b.textContent='Emin misin? Tekrar dokun';b.dataset.a='reset2'};
+ACT.reset2=()=>{S=JSON.parse(JSON.stringify(DEF));save();closeModal();title()};
+ACT.how=()=>modal(`<h2>Nasıl oynanır?</h2>
+<p>Her bölüm üç aşamadan oluşur:</p>
+<p><b>1. Keşfet</b> – Simülasyonda kaydırıcılarla oynayıp RATIO-7'nin hedeflerini yakala.<br><b>2. Uygula</b> – Görevleri çöz. Doğru cevaplar jeton kazandırır.<br><b>3. Yarış</b> – Önce aracını matematikle ayarla (dişli, yakıt, pit…), sonra yarış! Ayarın doğruysa aracın daha hızlı olur.</p>
+<p>Yarışta soru gelince doğru cevaba <b>dokun</b> ya da ◀ ▶ ile o renkteki şeride geç. Renkli <b>kapılar engel değil</b>: doğru cevabın kapısından geçersen nitro kazanırsın. Turuncu-mor engellerden (koni, bariyer, lastik, kasa) kaç, jetonları topla. Bölümü geçmek için <b>ilk 3</b>'e gir!</p>
+<p><b>Kontroller:</b> ◀ ▶ tuşları veya ekranın sol/sağ yarısına dokun · Nitro: boşluk tuşu veya nitro düğmesi.</p>
+<p class="muted">Jetonlarla garajda araç parçalarını geliştirebilirsin.</p><div class="row"><span class="grow"></span><button class="btn" data-a="close">Tamam</button></div>`);
+
+/* ---------- ekran: başlık ---------- */
+function title(){engine(false);$('#cv').hidden=true;$('#hud').hidden=true;
+ const n=setScr(`<div class="tt"><div class="logo">RATIO<br>DRIFT</div><p class="slogan">Oranın gücü, hızın matematiği!</p><p class="muted" style="font-weight:600">7. sınıf · Oran ve orantı · Yarış, simülasyon, strateji</p>
+ <div class="row" style="margin-top:18px"><button class="btn big" data-a="start">${S.car!=null?'Devam et':'Oyuna başla'}</button><button class="btn" data-a="how">Nasıl oynanır?</button><button class="ico" data-a="settings" aria-label="Ayarlar">${img('btn11')}</button></div></div>
+ <img class="trob" id="trob" src="${IMG('r_b0')}" alt="RATIO-7"><div class="ver">MathPopWithRu</div><a class="hub" href="../">← Tüm oyunlar</a>`,'cover','title');
+ let f=0;every(260,()=>{const r=$('#trob');if(r)r.src=IMG('r_b'+(f=(f+1)%4))})}
+ACT.start=()=>{if(S.car==null||!S.seen.intro)intro();else map()};
+async function intro(){setScr(`<div></div>`,'cover','title');
+ await say(['Merhaba! Ben **RATIO-7**, senin yarış mühendisinim.','Yıl 2077. Neon City\'de dünyanın en büyük teknoloji yarışı başlıyor: **RATIO DRIFT Şampiyonası!**','Burada yalnızca hızlı sürmek yetmez. Yakıt karışımı, dişliler, enerji ve pit stratejisi… Hepsi **oran ve orantıyla** çalışır.','Altı yarış bölgesindeki görevleri tamamlarsak şampiyon oluruz. Önce aracını seçelim!'],{emo:[0,null,2,4]});
+ S.seen.intro=1;save();cars()}
+
+/* ---------- ekran: araç seçimi ---------- */
+let csel=0;
+function cars(fromMap){if(S.car!=null)csel=S.car;
+ const draw=()=>{const c=CARS[csel];setScr(`${topbar('Aracını seç','GARAJ · 6 ARAÇ',fromMap?'garage':null)}
+ <div class="cars"><div class="show">${img('bg_show')}<img class="car34" src="${IMG('car'+c.id+'_34')}" alt="${c.name}"></div>
+ <div class="pnl cinfo"><h2 style="color:${c.hex}">${c.name}</h2><span class="tag o">${c.color}</span>
+ <div style="margin:8px 0">${STATS.map((s,i)=>`<div class="st"><span>${s}</span><div class="sb"><i style="width:${c.st[i]*10}%;background:${c.hex};box-shadow:0 0 10px ${c.hex}"></i></div><b>${c.st[i]}</b></div>`).join('')}</div>
+ <p class="muted" style="font-size:14px;margin:4px 0 10px">Her aracın puan toplamı 42. Araç seçimi matematik görevlerinde avantaj sağlamaz; ilk aracın ücretsiz.</p>
+ <button class="btn big" data-a="pickcar" ${S.car===csel?'disabled':''}>${S.car===csel?'Seçili araç':'Bu aracı seç'}</button></div></div>
+ <div class="thumbs">${CARS.map((k,i)=>`<button class="th ${i==csel?'on':''}" data-a="csel" data-i="${i}" style="--c:${k.hex}">${img('car'+k.id+'_side')}<span>${k.name}</span></button>`).join('')}</div>`,'show','')};
+ ACT.csel=b=>{csel=+b.dataset.i;draw()};
+ ACT.pickcar=async()=>{const first=S.car==null;S.car=csel;save();sfx('ok');toast(`**${CARS[csel].name}** hazır!`,'ok');if(first){await say([`Harika seçim! **${CARS[csel].name}** pistte çok parlayacak.`],{emo:[4]});map()}else draw()};
+ draw()}
+
+/* ---------- ekran: harita ---------- */
+const unlocked=n=>n===1||!!pr(n-1).r;
+let msel=null;
+function map(){engine(false);$('#cv').hidden=true;$('#hud').hidden=true;
+ let cur=1;for(let n=1;n<=6;n++)if(unlocked(n))cur=n;
+ if(msel==null||!unlocked(msel))msel=cur;
+ const node=c=>{const ul=unlocked(c.n),dn=!!pr(c.n).r,st=S.stars[c.n]||0;return `<button class="node ${ul?'':'lock'} ${dn?'done':''} ${c.n===cur&&!dn?'cur':''} ${c.n===msel?'sel':''}" style="left:${c.xy[0]}%;top:${c.xy[1]}%" data-a="msel" data-n="${c.n}" aria-label="Bölüm ${c.n}">${ul?c.n:img('lock')}${dn?`<span class="ns">${'★'.repeat(st)}</span>`:''}${c.n===cur?img('rp5','pin'):''}</button>`};
+ const pul=!!pr(5).r;
+ const c=CH[msel-1],p=pr(msel),st=S.stars[msel]||0,hasB=S.badges.includes(c.n);
+ setScr(`${topbar('Neon City','RATIO DRIFT ŞAMPİYONASI','title',`<button class="btn" data-a="go" data-to="garage" style="min-height:46px">${img('part9')}Garaj</button>`)}
+ <div class="mapbody"><div class="map">${img('bg_map')}${CH.map(node).join('')}<button class="node mini ${pul?'':'lock'}" style="left:${PRACTICE.xy[0]}%;top:${PRACTICE.xy[1]}%" data-a="practice" aria-label="Köprü antrenmanı">${pul?'A':img('lock')}</button></div>
+ <div class="pnl chc"><span class="num">BÖLÜM 0${c.n}</span><h2>${c.title}</h2><div>${c.topic}</div><div class="row"><span class="tag ${c.lvl[1]}">${c.lvl[0]}</span><span class="stars">${'★'.repeat(st)}<s>${'★'.repeat(3-st)}</s></span></div>
+ <div class="stg"><span class="${p.k?'d':''}">1 Keşfet${p.k?' ✓':''}</span><span class="${p.u?'d':''}">2 Uygula${p.u?' ✓':''}</span><span class="${p.r?'d':''}">3 Yarış${p.r?' ✓':''}</span></div>
+ <div class="bdg">${img('badge'+c.badge,hasB?'':'gray')}<div><small class="muted">Bölüm ödülü</small><div style="font-weight:800">${c.bname}${c.n===6?' kupası':' rozeti'}</div></div></div>
+ ${unlocked(c.n)?`<button class="btn big" data-a="go" data-to="ch${c.n}">${p.r?'Tekrar oyna':p.k||p.u?'Devam et':'Bölüme gir'}</button>`:`<button class="btn big" disabled>Önceki yarışı bitir</button>`}</div></div>`,'map','mapscr');
+ ACT.msel=b=>{msel=+b.dataset.n;map()};
+ if(!S.seen.map){S.seen.map=1;save();say(['Bu Neon City haritası. Her bölüm üç aşamadan oluşur: **Keşfet, Uygula, Yarış**.','Bir bölümün yarışını bitirince sıradaki bölge açılır. İlk durağımız **Oran Garajı!**'])}}
+ACT.practice=()=>{if(!pr(5).r){toast('Köprü antrenmanı 5. bölümden sonra açılır');return}startRace({ch:0,practice:true})};
+
+/* ---------- ekran: garaj (geliştirmeler) ---------- */
+function garage(){const c=CARS[S.car??0];
+ setScr(`${topbar('Garaj','GELİŞTİRME ATÖLYESİ','map')}<div class="gar"><div><div class="pnl" style="margin-bottom:10px"><div class="row"><img src="${IMG('car'+c.id+'_side')}" style="width:160px" alt=""><div class="grow"><div class="muted" style="font-size:13px">Aracın</div><div style="font-weight:900;font-size:22px;color:${c.hex}">${c.name}</div></div><button class="btn" data-a="chcar">Aracı değiştir</button></div></div>
+ <div class="ups">${UPS.map(u=>{const l=lv(u.id),max=l>=3;return `<div class="up">${img(u.img)}<div><h4>${u.name}</h4><p>${u.d}</p><div class="pips">${[0,1,2].map(i=>`<i class="${i<l?'on':''}"></i>`).join('')}</div></div><button class="btn" data-a="buy" data-id="${u.id}" ${max||S.coins<u.cost[l]?'disabled':''}>${max?'En üst':img('rew0')+u.cost[l]}</button></div>`}).join('')}</div>
+ <p class="muted" style="font-size:14px">Geliştirmeler küçük avantajlar sağlar. Yarışı asıl kazandıran, doğru matematik ayarlarıdır!</p></div>
+ <div class="garhero">${img('bg_repair')}<img id="grob" src="${IMG('r_c0')}" alt="" style="position:absolute;left:4%;bottom:4%;width:34%"></div></div>`,'garage','');
+ let f=0;every(300,()=>{const r=$('#grob');if(r)r.src=IMG('r_c'+(f=(f+1)%4))})}
+ACT.chcar=()=>cars(true);
+ACT.buy=b=>{const u=UPS.find(x=>x.id===b.dataset.id),l=lv(u.id);if(l>=3||S.coins<u.cost[l])return;S.coins-=u.cost[l];S.up[u.id]=l+1;save();sfx('ok');toast(`**${u.name}** seviye ${l+1}!`,'ok');const[x,y]=centerOf(b);burst('fx15',x,y,140);garage()};
+
+/* ---------- ekran: bölüm ---------- */
+function chapter(n,tab){engine(false);$('#cv').hidden=true;$('#hud').hidden=true;
+ const c=CH[n-1],p=pr(n);tab=tab||(p.r||p.u?'yaris':p.k?'uygula':'kesfet');
+ const tabs=[['kesfet','Keşfet',1,p.k],['uygula','Uygula',p.k,p.u],['yaris','Yarış',p.u,p.r]];
+ setScr(`${topbar(c.title,`BÖLÜM 0${n} · ${c.topic.toUpperCase()}`,'map')}<div class="tabs">${tabs.map(([k,l,ok,dn],i)=>`<button class="tab ${k===tab?'on':''} ${dn?'dn':''}" data-a="tab" data-n="${n}" data-t="${k}" ${ok?'':'disabled'}>${i+1}. ${l}${dn?' ✓':''}</button>`).join('')}</div><div class="stage" id="stage"></div>`,c.bg,'chap');
+ const el=$('#stage');
+ if(tab==='kesfet')kesfet(n,el);else if(tab==='uygula')uygula(n,el);else SETUP[n](el,cfg=>startRace(Object.assign({ch:n},cfg)))}
+ACT.tab=b=>chapter(+b.dataset.n,b.dataset.t);
+
+/* Keşfet kabuğu */
+async function kesfet(n,el){const sim=SIMS[n];
+ el.innerHTML=`<div class="simw"><div class="pnl"><h3>${sim.name}</h3><div id="sim"></div></div><div class="pnl"><h3>Hedefler</h3><div id="goals"></div><div id="kdone"></div></div></div>`;
+ let gi=0;const gl=$('#goals');
+ const drawG=()=>{gl.innerHTML=sim.goals.map((g,i)=>`<div class="goal ${i<gi?'done':i===gi?'on':''}"><i>${i<gi?'✓':i+1}</i><span>${md(g.t)}</span></div>`).join('')};
+ const finish=()=>{const p=pr(n),first=!p.k;p.k=1;save();
+  $('#kdone').innerHTML=`<div class="exp" style="margin-bottom:10px">Keşif tamam! ${first?'**+20 jeton**':''}</div><button class="btn big" data-a="tab" data-n="${n}" data-t="uygula">Uygula'ya geç ▸</button>`;
+  if(first){const[x,y]=centerOf($('#kdone'));addCoins(20,x,y)}sfx('win');confetti(5)};
+ drawG();
+ sim.render($('#sim'),s=>{if(gi>=sim.goals.length)return;if(sim.goals[gi].ok(s)){const g=sim.goals[gi];gi++;drawG();sfx('ok');const[x,y]=centerOf($('#goals'));burst('fx13',x,y,120);if(g.say)quip(g.say,P([4,3,0]));if(gi>=sim.goals.length)finish()}});
+ if(!S.seen['k'+n]){S.seen['k'+n]=1;save();await say(sim.intro,{dim:false})}
+ if(pr(n).k&&gi<sim.goals.length){$('#kdone').innerHTML=`<button class="btn" data-a="tab" data-n="${n}" data-t="uygula">Uygula'ya geç ▸</button>`}}
+
+/* Uygula */
+function uygula(n,el){const N=n===6?6:5;const qs=[];
+ if(n===6){const pool=[1,2,3,4,5].map(k=>Q[k]);pool.forEach(a=>qs.push(P(a)()));qs.push(P(P(pool))())}
+ else shuf(Q[n].slice()).slice(0,N).forEach(g=>qs.push(g()));
+ let i=0,res=[],hint=false,ans=false;
+ const draw=()=>{const q=qs[i];hint=false;ans=false;
+  el.innerHTML=`<div class="qw pnl"><div class="qhead"><h3 style="font-style:italic;font-weight:900;color:var(--pk);font-size:20px">Görev ${i+1}/${N}</h3><div class="dots">${qs.map((_,k)=>`<i class="${res[k]===1?'ok':res[k]===0?'no':k===i?'cur':''}"></i>`).join('')}</div><button class="ico" data-a="hint" aria-label="İpucu">${img('btn10')}</button></div>
+  <div class="qbody">${q.img?img(q.img):''}<div class="qtext">${md(q.q)}</div></div>
+  <div class="opts">${q.opts.map((o,k)=>`<button class="btn opt" data-a="opt" data-k="${k}">${o}</button>`).join('')}</div><div id="qx"></div></div>`};
+ ACT.hint=()=>{if(ans||hint)return;hint=true;$('#qx').innerHTML=`<div class="exp h">İpucu: ${md(qs[i].hint||'Önce verilenleri oran olarak yaz.')}</div>`};
+ ACT.opt=b=>{if(ans)return;ans=true;const q=qs[i],k=+b.dataset.k,ok=k===q.a;res[i]=ok?1:0;const[x,y]=centerOf(b);
+  $$('.opt').forEach((o,j)=>{if(j===q.a)o.classList.add('ok');else if(j===k)o.classList.add('no')});
+  if(ok){sfx('ok');burst('fx13',x,y,130);const g=hint?5:10;addCoins(g,x,y)}else{sfx('bad');burst('fx14',x,y,130)}
+  $('#qx').innerHTML=`<div class="exp">${ok?'<b>Doğru!</b> ':'<b style="color:var(--bad)">Bu sefer olmadı.</b> '}${md(q.exp||'')}</div><div class="row" style="margin-top:10px"><span class="grow"></span><button class="btn" data-a="qnext">${i+1<N?'Sonraki görev ▸':'Sonuçları gör'}</button></div>`;
+  $('.dots').children[i].className=ok?'ok':'no'};
+ ACT.qnext=()=>{i++;if(i<N){draw();return}
+  const c=res.filter(x=>x).length,pass=c>=Math.ceil(N*.6),p=pr(n),first=!p.u;if(pass){p.u=1;save()}
+  el.innerHTML=`<div class="qw pnl" style="text-align:center"><img src="${IMG(pass?'r_emo4':'r_emo5')}" style="width:150px;margin:0 auto" alt=""><h2 style="font-style:italic;font-size:32px;color:var(--ye)">${N} görevden ${c} doğru</h2>
+  <p>${pass?(first?'Harika! Artık yarışa hazırsın. Önce aracını matematikle ayarlayacağız.':'Süper tekrar!'):'Yarış için en az '+Math.ceil(N*.6)+' doğru gerekiyor. Yeni sayılarla tekrar deneyelim!'}</p>
+  <div class="row" style="justify-content:center">${pass?`<button class="btn big" data-a="tab" data-n="${n}" data-t="yaris">Yarışa hazırlan ▸</button>`:''}<button class="btn" data-a="tab" data-n="${n}" data-t="uygula">${pass?'Tekrar çöz':'Tekrar dene'}</button></div></div>`;
+  if(pass){sfx('win');confetti(4)}};
+ draw()}
+
+/* Yarış sonucu ve ödüller */
+function results(r){engine(false);const c=r.ch?CH[r.ch-1]:null,p=r.ch?pr(r.ch):null;
+ const stars=r.place===1?3:r.place===2?2:r.place===3?1:0;let firstWin=false;
+ let coins=[0,50,30,20,10][r.place]+r.coins+r.gates*5;
+ if(r.practice)coins=Math.round(coins*.6);
+ if(c&&stars){if(!p.r){firstWin=true;p.r=1}S.stars[c.n]=Math.max(S.stars[c.n]||0,stars)}
+ S.coins+=coins;save();
+ const medal=r.place<=3?['','rew6','rew5','rew4'][r.place]:'r_emo5';
+ const hud=$('#hud');hud.hidden=true;
+ const n=setScr(`<div class="res pnl"><div class="row" style="justify-content:center;gap:16px"><img class="medal" src="${IMG(medal)}" alt=""><div><div class="place">${r.place}.</div><div style="font-weight:800">${r.place===1?'Birincisin!':r.place<=3?'Kürsüdesin!':'Yarışı bitirdin'}</div></div></div>
+ ${c?`<div class="stars" style="font-size:34px;margin:6px 0">${'★'.repeat(stars)}<s>${'★'.repeat(3-stars)}</s></div>${!stars&&!p.r?'<div class="exp h" style="text-align:left">Bölümü geçmek için <b>ilk 3</b>\'e girmelisin. Aşağıdaki açıklamaya bak, ayarını düzelt ve tekrar yarış!</div>':''}`:''}
+ <div class="kv"><div><small>Süre</small><b>${fmt(r.time)} sn</b></div><div><small>Doğru kapı</small><b>${r.gates}/${r.gateN}</b></div><div><small>Kazanılan jeton</small><b>+${coins}</b></div></div>
+ <div class="deb">${r.deb.map(d=>`<div class="exp" style="margin-top:6px">${md(d)}</div>`).join('')}</div>
+ <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-a="again">Tekrar yarış</button><button class="btn big" data-a="after">${firstWin?'Ödülü al ▸':'Devam ▸'}</button></div></div>`,c?c.race[c.race.length-1]:'bridge','');
+ if(r.place===1){sfx('win');confetti(6)}else sfx('ok');
+ ACT.again=()=>r.practice?startRace({ch:0,practice:true}):chapter(r.ch,'yaris');
+ ACT.after=()=>{if(firstWin)reward(c);else if(r.practice)map();else chapter(r.ch,'yaris')}}
+async function reward(c){if(!S.badges.includes(c.n))S.badges.push(c.n);S.coins+=30;save();
+ if(c.n===6){champion();return}
+ setScr(`<div class="rw pnl"><span class="muted" style="font-weight:800;letter-spacing:.1em">BÖLÜM 0${c.n} TAMAMLANDI</span><img class="bimg" src="${IMG('badge'+c.badge)}" alt=""><h2 style="font-style:italic;font-weight:900;font-size:clamp(26px,4vw,40px);color:var(--ye)">${c.bname} rozeti</h2><p>Bonus: <b>+30 jeton</b>. Yeni bölge açıldı: <b>${CH[c.n].title}</b></p><button class="btn big" data-a="go" data-to="map">Haritaya dön ▸</button></div>`,'chest','');
+ sfx('win');confetti(10);msel=c.n+1}
+function champion(){S.champ=true;save();
+ setScr(`<div class="rw pnl"><span class="muted" style="font-weight:800;letter-spacing:.1em">RATIO DRIFT ŞAMPİYONASI</span><div class="row" style="justify-content:center"><img class="bimg" src="${IMG('rew11')}" alt=""><img id="crob" src="${IMG('r_c10')}" style="width:clamp(120px,18vw,200px)" alt=""></div><h2 style="font-style:italic;font-weight:900;font-size:clamp(28px,5vw,48px);color:var(--ye)">Oranların Şampiyonu!</h2><p>Altı bölgenin tamamını bitirdin. Dişliler, yakıt karışımları, hız–zaman ilişkileri ve haritalar… Hepsini oran ve orantıyla çözdün!</p><div class="row" style="justify-content:center">${S.badges.slice().sort().map(b=>img('badge'+CH[b-1].badge,'','width:56px')).join('')}</div><button class="btn big" data-a="go" data-to="map">Haritaya dön</button></div>`,'finish','');
+ let f=0;every(500,()=>{const r=$('#crob');if(r)r.src=IMG('r_c'+(10+(f=(f+1)%2)))});sfx('win');confetti(14)}
+
+/* ---------- matematik görevleri ---------- */
+const nfmt=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:2});
+function mc(q,ans,ds,o={}){const n=o.n||4,A=String(ans),set=[A];
+ for(const d of ds){const s=String(d);if(s&&!s.includes('NaN')&&!s.startsWith('-')&&!set.includes(s)&&set.length<n)set.push(s)}
+ let k=1;while(set.length<n&&k<40){const s=o.fb?String(o.fb(k)):A+' '+k;if(!set.includes(s)&&!s.startsWith('-'))set.push(s);k++}
+ const opts=shuf(set.slice());return{q,opts,a:opts.indexOf(A),hint:o.hint,exp:o.exp,img:o.img}}
+const COP=[[1,2],[1,3],[2,3],[3,4],[2,5],[3,5],[4,5],[5,6],[3,7],[4,7],[5,7],[2,7],[3,2],[4,3],[5,3]];
+const rfb=(a,b)=>k=>`${a+k}:${b+(k%2)}`;
+const PAIRS=[
+ ['Sabit hızla giden aracın süresi ve aldığı yol','D','Süre 2 katına çıkınca yol da 2 katına çıkar: doğru orantı.'],
+ ['Aynı yolu giden aracın hızı ve yolculuk süresi','T','Hız 2 katına çıkınca süre yarıya iner: ters orantı.'],
+ ['Sabit tüketimde yakıt miktarı ve gidilebilen yol','D','Yakıt 2 katına çıkınca gidilen yol da 2 katına çıkar: doğru orantı.'],
+ ['Aynı işi yapan robot sayısı ve işin bitme süresi','T','Robot sayısı 2 katına çıkınca süre yarıya iner: ters orantı.'],
+ ['Birbirine geçen iki dişliden birinin diş sayısı ve tur sayısı','T','Diş sayısı × tur sayısı sabittir: ters orantı.'],
+ ['Haritadaki uzunluk ve gerçek uzunluk','D','Haritadaki uzunluk 2 katına çıkınca gerçek uzunluk da 2 katına çıkar: doğru orantı.'],
+ ['Pit ekibindeki robot sayısı ve lastik değiştirme süresi','T','Robot sayısı artınca süre aynı oranda azalır: ters orantı.'],
+ ['Litre fiyatı sabitken alınan yakıt ve ödenen jeton','D','Yakıt 2 katına çıkınca ödenen jeton da 2 katına çıkar: doğru orantı.'],
+ ['Bir sürücünün yaşı ve kazandığı kupa sayısı','Y','Biri artınca diğeri belli bir oranda değişmez: orantı yok.'],
+ ['Bir aracın rengi ve en yüksek hızı','Y','Bu iki çokluk arasında oran ilişkisi yoktur.']];
+const LBL={D:'Doğru orantı',T:'Ters orantı',Y:'Orantı yok'};
+const Q={
+1:[
+ ()=>{const[a,b]=P(COP),k=R(2,5),f=a*k,r=b*k;return mc(`Garajda **${f} ön lastik** ve **${r} arka lastik** var. Ön lastiklerin arka lastiklere oranının en sade hâli nedir?`,`${a}:${b}`,[`${b}:${a}`,`${a}:${a+b}`,`${f}:${f+r}`,`${a+1}:${b}`],{img:'part2',fb:rfb(a,b),hint:`Önce oranı ${f}:${r} diye yaz. Sonra iki sayıyı da aynı sayıya böl.`,exp:`${f}:${r} oranında iki sayıyı da ${k} ile bölersek **${a}:${b}** olur.`})},
+ ()=>{const[a,b]=P([[2,1],[3,1],[3,2],[4,3],[5,2],[5,3],[4,1],[5,4]]),k=R(6,12),B=a*k,s=b*k;return mc(`Büyük dişlide **${B}**, küçük dişlide **${s}** diş var. Büyük dişlinin diş sayısının küçük dişlinin diş sayısına oranı nedir?`,`${a}:${b}`,[`${b}:${a}`,`${a}:${a+b}`,`${B-s}:${s}`,`${a+1}:${b}`],{img:'ib_6',fb:rfb(a,b),hint:'İki diş sayısını da en büyük ortak bölenlerine böl.',exp:`${B}:${s} → ikisini de ${k} ile böl → **${a}:${b}**.`})},
+ ()=>{const[a,b]=P(COP),k=R(2,4),t=a*k,p=b*k;return mc(`Bir enerji paketinde **${t} turkuaz** ve **${p} pembe** hücre var. Turkuaz hücrelerin **tüm hücrelere** oranı nedir?`,`${a}:${a+b}`,[`${a}:${b}`,`${b}:${a+b}`,`${a+b}:${a}`],{img:'ia0',fb:rfb(a,a+b),hint:`Bütün = turkuaz + pembe = ${t+p} hücre.`,exp:`Turkuaz : bütün = ${t}:${t+p}. ${k} ile sadeleştir → **${a}:${a+b}**.`})},
+ ()=>{const[a,b]=P(COP),k=R(3,9),x=a*k,y=b*k;return mc(`**${x}:${y}** oranının en sade hâli hangisidir?`,`${a}:${b}`,[`${b}:${a}`,`${a}:${b+1}`,`${a+1}:${b+1}`],{img:'rew10',fb:rfb(a,b),hint:`${x} ve ${y} sayılarını bölen en büyük sayıyı bul.`,exp:`${x} ve ${y} sayılarının EBOB'u ${k}. İkisini de ${k} ile böl: **${a}:${b}**.`})},
+ ()=>{const[a,b]=P(COP),k=R(2,4);return mc(`RATIO-7 turkuaz ve pembe hücreleri **${a}:${b}** oranında kullanmak istiyor. Hangi parça seti uygundur?`,`${a*k} turkuaz, ${b*k} pembe`,[`${b*k} turkuaz, ${a*k} pembe`,`${a+k} turkuaz, ${b+k} pembe`,`${a*k} turkuaz, ${b*k+1} pembe`],{img:'ib_5',fb:j=>`${a*k+j} turkuaz, ${b*k} pembe`,hint:'Oranı korumak için iki sayıyı da aynı sayıyla çarp.',exp:`${a}:${b} oranını ${k} ile genişletirsek **${a*k}:${b*k}** olur. İki sayıya aynı sayıyı **eklemek** oranı korumaz!`})}],
+2:[
+ ()=>{const[a,b]=P(COP),k=R(2,5);return mc(`Hangi oran **${a}:${b}** oranına denktir?`,`${a*k}:${b*k}`,[`${a+k}:${b+k}`,`${b*k}:${a*k}`,`${a*k}:${b*k+1}`],{img:'ia4',fb:j=>`${a*k+j}:${b*k}`,hint:'Denk oranda iki terim de aynı sayıyla çarpılır.',exp:`${a}:${b} → iki terimi de ${k} ile çarp → **${a*k}:${b*k}**.`})},
+ ()=>{const[a,b]=P([[1,2],[2,3],[1,3],[3,4],[2,5],[3,5]]),k=R(2,5),T=(a+b)*k;return mc(`Yakıt karışımı **${a} L turkuaz** ve **${b} L pembe** yakıtla hazırlanıyor. Aynı orandan **${T} L** karışım için kaç litre turkuaz gerekir?`,`${a*k} L`,[`${b*k} L`,`${T-b} L`,`${a+k} L`],{img:'ia4',fb:j=>`${a*k+j} L`,hint:`${a} + ${b} = ${a+b} L karışım, ${T} L olunca kaç katına çıkıyor?`,exp:`${a+b} L → ${T} L: karışım ${k} katına çıktı. Turkuaz da ${k} katı: ${a} × ${k} = **${a*k} L**.`})},
+ ()=>{const L=R(3,6),u=R(8,18);return mc(`Araç **${L} L** yakıtla **${L*u} km** yol gidiyor. Birim oran nedir? (1 L yakıtla kaç km gider?)`,`${u} km`,[`${u+L} km`,`${L*u-L} km`,`${u*2} km`],{img:'ia1',fb:j=>`${u+j*3} km`,hint:'Birim oran için yolu yakıt miktarına böl.',exp:`${L*u} ÷ ${L} = **${u} km**. Yani 1 litreye ${u} km düşer.`})},
+ ()=>{let c,d;do{c=P([4,5,6,8,10,12]);d=P([150,200,250,300,350,400,450])}while((c*d)%100);return mc(`Araç her **100 km'de ${c} L** yakıt harcıyor. **${d} km'lik** yarış için kaç litre yakıt gerekir?`,`${c*d/100} L`,[`${c*d/100+c} L`,`${fmt(c+d/100)} L`,`${c*d/10} L`],{img:'ia5',fb:j=>`${c*d/100+j*2} L`,hint:`${d} km, 100 km'nin kaç katı?`,exp:`${d} km = 100 km'nin ${fmt(d/100)} katı. ${c} × ${fmt(d/100)} = **${c*d/100} L**.`})},
+ ()=>{const[a,b]=P([[1,2],[2,3],[1,3],[3,4],[2,5],[3,5],[1,4]]),k=R(3,8),T=(a+b)*k;return mc(`**${T} L** yakıt turkuaz : pembe = **${a}:${b}** oranında paylaştırılacak. Pembe yakıt kaç litre olur?`,`${b*k} L`,[`${a*k} L`,`${fmt(T/2)} L`,`${T-b} L`],{img:'ib_5',fb:j=>`${b*k+j} L`,hint:`Toplam ${a} + ${b} = ${a+b} parça var. Bir parça kaç litre?`,exp:`${T} ÷ ${a+b} = ${k} L (bir parça). Pembe ${b} parça: ${b} × ${k} = **${b*k} L**.`})}],
+3:[
+ ()=>{const v=P([40,50,60,70,80,90]),t1=R(2,4);let t2;do{t2=R(2,6)}while(t2===t1);return mc(`Sabit hızla giden bir araç **${t1} saatte ${v*t1} km** yol alıyor. Aynı hızla **${t2} saatte** kaç km yol alır?`,`${v*t2} km`,[`${v*t1+(t2-t1)} km`,`${v*t1*t2} km`,`${v*(t2+1)} km`],{img:'ib_2',fb:j=>`${v*t2+j*10} km`,hint:'Önce 1 saatte kaç km gittiğini bul.',exp:`1 saatte ${v*t1} ÷ ${t1} = ${v} km. ${t2} saatte ${v} × ${t2} = **${v*t2} km**.`})},
+ ()=>{const v=P([45,50,60,70,80,90,110]),m=P([2,3,5]);return mc(`Bir aracın süre–yol tablosunda **1 sa → ${v} km** ve **4 sa → ${4*v} km** yazıyor. Yol süreyle doğru orantılıysa **${m} sa** için eksik değer nedir?`,`${m*v} km`,[`${4*v-m} km`,`${v+m} km`,`${(m+1)*v} km`],{img:'rp0',fb:j=>`${m*v+j*5} km`,hint:'Doğru orantıda yol ÷ süre hep aynıdır.',exp:`Orantı sabiti ${v} km/sa. ${m} × ${v} = **${m*v} km**.`})},
+ ()=>{const v=P([60,70,80,90,100,120]);return mc(`Bir araç **2 saatte ${2*v} km**, **5 saatte ${5*v} km** yol alıyor. Orantı sabiti (yol ÷ süre) kaçtır?`,`${v}`,[`${3*v}`,`${2*v}`,`${v+10}`],{img:'rew10',fb:j=>`${v+j*5}`,hint:'Herhangi bir yolu, ona karşılık gelen süreye böl.',exp:`${2*v} ÷ 2 = ${5*v} ÷ 5 = **${v}**. Bu sabit, aracın hızıdır.`})},
+ ()=>{const u=R(10,18),L1=R(2,5);let L2;do{L2=R(4,10)}while(L2===L1);return mc(`Araç **${L1} L** yakıtla **${u*L1} km** gidiyor. **${u*L2} km** için kaç litre yakıt gerekir?`,`${L2} L`,[`${L2+1} L`,`${L1+L2} L`,`${L2*2} L`],{img:'ia1',fb:j=>`${L2+j+1} L`,hint:'1 litreyle kaç km gidildiğini bul.',exp:`1 L ile ${u} km gidiliyor. ${u*L2} ÷ ${u} = **${L2} L**.`})},
+ ()=>{const it=P([{q:'Doğru orantılı iki çokluğun grafiği nasıldır?',a:'Başlangıç noktasından geçen bir doğru',d:['Aşağı doğru inen bir eğri','Yatay bir doğru','Başlangıç noktasından geçmeyen bir doğru'],e:'Doğru orantıda süre 0 iken yol da 0\'dır ve iki çokluk aynı oranda artar. Grafik **başlangıç noktasından geçen bir doğrudur**.'},{q:'Hangi süre → yol tablosu doğru orantılıdır?',a:'1 → 60, 2 → 120, 3 → 180',d:['1 → 60, 2 → 90, 3 → 120','1 → 60, 2 → 30, 3 → 20','1 → 60, 2 → 70, 3 → 80'],e:'Doğru orantıda yol ÷ süre her satırda aynıdır: 60 ÷ 1 = 120 ÷ 2 = 180 ÷ 3 = **60**.'}]);return mc(it.q,it.a,it.d,{img:'rp0',hint:'Doğru orantıda iki çokluğun bölümü sabittir.',exp:it.e})}],
+4:[
+ ()=>{const D=P([240,360,480,600]);const sp=[30,40,48,60,80,90,100,120,150].filter(v=>D%v===0&&D/v>=2&&D/v<=12);const v1=P(sp);let v2;do{v2=P(sp)}while(v2===v1);const t1=D/v1,t2=D/v2;return mc(`**${D} km'lik** dağ yolunu **${v1} km/sa** hızla giden araç **${t1} saatte** tamamlıyor. Hızı **${v2} km/sa** olursa kaç saatte tamamlar?`,`${fmt(t2)} saat`,[`${fmt(t1*v2/v1)} saat`,`${fmt(t2+1)} saat`,`${fmt(t1+(v2>v1?1:-1))} saat`],{img:'ib_2',fb:j=>`${fmt(t2+j+1)} saat`,hint:'Ters orantıda hız × süre sabittir.',exp:`hız × süre = ${v1} × ${t1} = ${D}. ${D} ÷ ${v2} = **${fmt(t2)} saat**. Hız arttıkça süre azalır.`})},
+ ()=>{const Pp=P([24,36,48,60,72]);const dv=[2,3,4,6,8,12].filter(r=>Pp%r===0&&Pp/r>=2);const r1=P(dv);let r2;do{r2=P(dv)}while(r2===r1);return mc(`**${r1} robot** bir aracı **${Pp/r1} saatte** hazırlıyor. Aynı hızda çalışan **${r2} robot** bu işi kaç saatte bitirir?`,`${fmt(Pp/r2)} saat`,[`${fmt(Pp/r1*r2/r1)} saat`,`${fmt(Pp/r2*2)} saat`,`${fmt(Pp/r2+1)} saat`],{img:'r_c0',fb:j=>`${fmt(Pp/r2+j+1)} saat`,hint:'Toplam iş = robot sayısı × saat. Bu çarpım değişmez.',exp:`Toplam iş: ${r1} × ${Pp/r1} = ${Pp}. ${Pp} ÷ ${r2} = **${fmt(Pp/r2)} saat**.`})},
+ ()=>{let T1,T2,n1;do{T1=P([24,30,36,40,48]);T2=P([8,10,12,15,16,20]);n1=R(2,10)}while((T1*n1)%T2);return mc(`Birbirine geçen iki dişliden büyüğü **${T1}**, küçüğü **${T2}** dişli. Büyük dişli **${n1} tur** döndüğünde küçük dişli kaç tur döner?`,`${T1*n1/T2} tur`,[`${fmt(T2*n1/T1)} tur`,`${n1+T1-T2} tur`,`${T1*n1/T2+n1} tur`],{img:'ib_6',fb:j=>`${T1*n1/T2+j} tur`,hint:'Diş sayısı × tur sayısı iki dişlide eşittir.',exp:`${T1} × ${n1} = ${T1*n1} diş geçti. ${T1*n1} ÷ ${T2} = **${T1*n1/T2} tur**. Küçük dişli daha çok döner: ters orantı!`})},
+ ()=>{const it=P(PAIRS.filter(p=>p[1]==='T'));const ds=shuf(PAIRS.filter(p=>p[1]==='D')).slice(0,3).map(p=>p[0]);return mc('Hangisinde iki çokluk **ters orantılıdır**?',it[0],ds,{img:'r_emo2',hint:'Biri 2 katına çıkınca diğeri yarıya iniyor mu?',exp:`**${it[0]}**: ${it[2]}`})},
+ ()=>{const Pp=P([12,24,36,48]);const dv=[2,3,4,6,8].filter(r=>Pp%r===0&&Pp/r>=2);const r1=P(dv);let r2;do{r2=P(dv)}while(r2===r1);return mc(`**${r1} robotluk** pit ekibi lastikleri **${Pp/r1} saniyede** değiştiriyor. Aynı hızda çalışan **${r2} robot** kaç saniyede değiştirir?`,`${fmt(Pp/r2)} sn`,[`${fmt(Pp/r1*r2/r1)} sn`,`${fmt(Pp/r2*2)} sn`,`${fmt(Pp/r2+1)} sn`],{img:'obs7',fb:j=>`${fmt(Pp/r2+j+1)} sn`,hint:'Robot sayısı × saniye çarpımı sabit kalır.',exp:`${r1} × ${Pp/r1} = ${Pp}. ${Pp} ÷ ${r2} = **${fmt(Pp/r2)} saniye**.`})}],
+5:[
+ ()=>{const s=P([1000,2000,5000,10000,20000,25000]),c=R(2,9),m=c*s/100;return mc(`**1:${nfmt(s)}** ölçekli haritada pit alanı başlangıca **${c} cm** uzaklıkta. Gerçek uzaklık kaç metredir?`,`${nfmt(m)} m`,[`${nfmt(m*10)} m`,`${nfmt(m/10)} m`,`${nfmt(c*s)} m`],{img:'ia7',fb:j=>`${nfmt(m+j*50)} m`,hint:`Haritadaki 1 cm gerçekte ${nfmt(s)} cm. 100 cm = 1 m.`,exp:`${c} × ${nfmt(s)} = ${nfmt(c*s)} cm. 100'e bölersek **${nfmt(m)} m**.`})},
+ ()=>{let s,Rk,cm;do{s=P([10000,20000,25000,50000]);Rk=R(1,6);cm=Rk*100000/s}while(cm%1||cm>20);return mc(`Gerçekte **${Rk} km** uzunluğundaki köprü **1:${nfmt(s)}** ölçekli haritada kaç cm görünür?`,`${cm} cm`,[`${cm*10} cm`,`${nfmt(cm/10)} cm`,`${cm+Rk} cm`],{img:'ia7',fb:j=>`${cm+j} cm`,hint:'1 km = 100.000 cm. Gerçek uzunluğu ölçeğin paydasına böl.',exp:`${Rk} km = ${nfmt(Rk*100000)} cm. ${nfmt(Rk*100000)} ÷ ${nfmt(s)} = **${cm} cm**.`})},
+ ()=>{const s=P([1000,2000,5000,10000]),c=R(2,8),m=c*s/100;return mc(`Haritada **${c} cm**, gerçekte **${nfmt(m)} m** uzunluğu gösteriyor. Haritanın ölçeği nedir?`,`1:${nfmt(s)}`,[`1:${nfmt(s/10)}`,`1:${nfmt(s*10)}`,`1:${nfmt(m)}`],{img:'ib_4',fb:j=>`1:${nfmt(s*(j+2))}`,hint:'Önce gerçek uzunluğu cm\'ye çevir: 1 m = 100 cm.',exp:`${nfmt(m)} m = ${nfmt(m*100)} cm. ${nfmt(m*100)} ÷ ${c} = ${nfmt(s)}. Ölçek **1:${nfmt(s)}**.`})},
+ ()=>{const it=P(PAIRS);return mc(`**${it[0]}** arasındaki ilişki nedir?`,LBL[it[1]],['Doğru orantı','Ters orantı','Orantı yok'],{n:3,img:'r_emo2',hint:'Biri 2 katına çıkınca diğeri ne oluyor?',exp:it[2]})},
+ ()=>{const r=P([[2,3,5],[1,2,3],[3,4,5],[2,3,4],[1,3,4]]),k=P([10,20,30,40,50]),T=(r[0]+r[1]+r[2])*k,mx=Math.max(...r);return mc(`**${T} jetonluk** ödül üç takıma **${r.join(':')}** oranında paylaştırılıyor. En çok jeton alan takım kaç jeton alır?`,`${mx*k}`,[`${Math.round(T/3)}`,`${r[0]*k}`,`${mx*k+k}`],{img:'rew0',fb:j=>`${mx*k+j*5}`,hint:`Toplam ${r[0]+r[1]+r[2]} parça var. Bir parça kaç jeton?`,exp:`${T} ÷ ${r[0]+r[1]+r[2]} = ${k} jeton (bir parça). En büyük pay ${mx} parça: ${mx} × ${k} = **${mx*k}**.`})}]};
+
+/* yarış kapısı soruları (3 seçenek) */
+const g3=(q,a,ds,fb)=>mc(q,a,ds,{n:3,fb});
+const GATE={
+ 1:()=>{const[a,b]=P(COP),k=R(2,6);return g3(`${a*k}:${b*k} oranının en sade hâli?`,`${a}:${b}`,[`${b}:${a}`,`${a+1}:${b}`,`${a}:${b+1}`],rfb(a,b))},
+ 2:()=>{const[a,b]=P(COP),k=R(2,5);return g3(`${a}:${b} = ${a*k}:?`,`${b*k}`,[`${b+k}`,`${b*k+a}`,`${b*k-1}`],j=>`${b*k+j*2}`)},
+ 3:()=>{const v=P([40,60,70,80,90,120]),t=R(2,5);return g3(`${v} km/sa hızla ${t} saatte kaç km?`,`${v*t}`,[`${v+t}`,`${v*(t+1)}`,`${v*t-10}`],j=>`${v*t+j*15}`)},
+ 4:()=>{const D=P([120,240,360,480]);const v=P([30,40,60,80,120].filter(x=>D%x===0&&D/x<=12));return g3(`${D} km yolu ${v} km/sa hızla kaç saatte alır?`,`${D/v}`,[`${D/v+1}`,`${D/v*2}`,`${D/v-1}`],j=>`${D/v+j+1}`)},
+ 5:()=>{const s=P([1000,2000,5000,10000]),c=R(2,8);return g3(`1:${nfmt(s)} ölçekte ${c} cm kaç metre?`,`${nfmt(c*s/100)}`,[`${nfmt(c*s/10)}`,`${nfmt(c*s/1000)}`,`${nfmt(c*s)}`],j=>`${nfmt(c*s/100+j*20)}`)}};
+GATE[6]=()=>GATE[R(1,5)]();GATE[0]=GATE[6];
+
+/* ---------- Keşfet simülasyonları ---------- */
+function rng(id,lab,min,max,step,val,col='var(--cy)'){return `<div class="lab"><span style="color:${col}">${lab}</span><output id="${id}o"></output></div><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" style="--c:${col}" aria-label="${lab}">`}
+function bindR(el,ids,cb){const f=()=>{ids.forEach(id=>{const r=$('#'+id,el);r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')});cb()};ids.forEach(id=>$('#'+id,el).addEventListener('input',f));f()}
+const cellSvg=c=>`<svg viewBox="0 0 40 60" class="cell" aria-hidden="true"><rect x="12" y="1" width="16" height="7" rx="2" fill="${c}"/><rect x="3" y="7" width="34" height="51" rx="8" fill="rgba(12,4,30,.92)" stroke="${c}" stroke-width="4"/><path d="M24 15 L13 35 H20 L16 51 L28 29 H21 Z" fill="${c}"/></svg>`;
+const ratioS=(a,b)=>{if(!a&&!b)return'0:0';const g=gcd(a,b)||1;return `${a/g}:${b/g}`};
+const SIMS={
+1:{name:'Enerji hücresi atölyesi',intro:['**Oran**, iki çokluğu bölme yoluyla karşılaştırmaktır. 4 turkuaz ve 6 pembe hücre varsa oran **4:6** olur.','4:6\'yı sadeleştirirsek **2:3** elde ederiz: her 2 turkuaz hücreye karşılık 3 pembe hücre var.','Kaydırıcılarla hücreleri ayarla ve hedefleri yakala!'],
+ goals:[{t:'Turkuaz : pembe = **2:3** olsun, toplam **10** hücre.',ok:s=>s.t===4&&s.p===6,say:'Süper! 4:6 sadeleşince 2:3 olur.'},
+  {t:'Oranı bozmadan toplamı **15** hücreye çıkar.',ok:s=>s.t===6&&s.p===9,say:'Evet! 6:9 da 2:3\'e denk. İki sayıyı da aynı sayıyla çarptık.'},
+  {t:'Turkuazın **bütüne** oranı **1:3** olsun, toplam **12** hücre.',ok:s=>s.t===4&&s.p===8,say:'Mükemmel! 4:12 = 1:3. Buna parçanın bütüne oranı denir.'}],
+ render(el,upd){el.innerHTML=`<div class="cells" id="cT"></div><div class="cells" id="cP"></div>${rng('rT','Turkuaz hücreler',0,12,1,2)}${rng('rP','Pembe hücreler',0,12,1,2,'var(--pk)')}<div class="kv"><div><small>Parçanın parçaya oranı</small><span class="big" id="o1" style="color:var(--cy)"></span></div><div><small>Sadeleştirilmiş oran</small><span class="big" id="o2" style="color:var(--pk)"></span></div><div><small>Turkuaz : bütün</small><span class="big" id="o3"></span></div></div>`;
+  bindR(el,['rT','rP'],()=>{const t=+$('#rT',el).value,p=+$('#rP',el).value;$('#rTo',el).textContent=t;$('#rPo',el).textContent=p;$('#cT',el).innerHTML=cellSvg('#27e8ff').repeat(t);$('#cP',el).innerHTML=cellSvg('#ff2fd0').repeat(p);$('#o1',el).textContent=`${t}:${p}`;$('#o2',el).textContent=ratioS(t,p);$('#o3',el).textContent=`${t}:${t+p}`;upd({t,p})})}},
+2:{name:'Yakıt karışım simülatörü',intro:['**Denk oranlar** aynı karşılaştırmayı anlatır: 2:3, 4:6 ve 6:9 birbirine denktir.','Karışımı büyütürken iki miktarı da **aynı sayıyla çarparız**. Aynı sayıyı eklersek oran bozulur!','**Birim oran**, 1 birime düşen miktardır. 2:3 karışımında 1 L turkuaza 1,5 L pembe düşer.'],
+ goals:[{t:'Hedef oran turkuaz : pembe = **2:3**. Toplam **10 L** karışım hazırla.',ok:s=>s.t===4&&s.p===6,say:'İdeal yakıt karışımı! 4:6 = 2:3.'},
+  {t:'Aynı oranla **20 L** karışım hazırla.',ok:s=>s.t===8&&s.p===12,say:'8:12 = 2:3. Karışımı 2 katına çıkardık, oran değişmedi!'},
+  {t:'1 L turkuaza **1,5 L** pembe düşsün ve turkuaz **6 L** olsun.',ok:s=>s.t===6&&s.p===9,say:'6 × 1,5 = 9. Birim oran 1,5 olunca karışım hep 2:3 olur.'}],
+ render(el,upd){el.innerHTML=`<div class="tubes"><div class="tube c"><i id="fT"></i><span id="lT"></span></div><div class="mixc"><div class="mix"><i id="mT"></i><i id="mP"></i></div><b id="tot"></b><span class="tag" id="ideal" hidden>İdeal yakıt karışımı!</span></div><div class="tube p"><i id="fP"></i><span id="lP"></span></div></div>${rng('rT','Turkuaz yakıt (L)',0,12,1,3)}${rng('rP','Pembe yakıt (L)',0,12,1,3,'var(--pk)')}<div class="kv"><div><small>Mevcut oran</small><span class="big" id="o1"></span></div><div><small>Sadeleştirilmiş</small><span class="big" id="o2" style="color:var(--pk)"></span></div><div><small>Birim oran</small><b id="o3"></b></div></div>`;
+  bindR(el,['rT','rP'],()=>{const t=+$('#rT',el).value,p=+$('#rP',el).value,T=t+p;$('#rTo',el).textContent=t+' L';$('#rPo',el).textContent=p+' L';$('#fT',el).style.height=t/12*100+'%';$('#fP',el).style.height=p/12*100+'%';$('#lT',el).textContent=t+' L';$('#lP',el).textContent=p+' L';$('#mT',el).style.width=(T?t/T*100:0)+'%';$('#mP',el).style.width=(T?p/T*100:0)+'%';$('#tot',el).textContent=T+' L';$('#o1',el).textContent=`${t}:${p}`;$('#o2',el).textContent=ratioS(t,p);$('#o3',el).textContent=t?`1 L turkuaza ${fmt(p/t)} L pembe`:'—';$('#ideal',el).hidden=!(t&&t*3===p*2);upd({t,p})})}},
+3:{name:'Yol, hız ve zaman simülasyonu',intro:['Sabit hızla giden bir araçta süre kaç katına çıkarsa alınan yol da o kadar katına çıkar. Buna **doğru orantı** denir.','Yolun süreye bölümü hep aynıdır. Bu sabit sayıya **orantı sabiti** denir; burada orantı sabiti hızdır.','Grafik başlangıç noktasından geçen bir doğrudur. Hadi deneyelim!'],
+ goals:[{t:'**80 km/sa** hızla **3 saatte** alınan yolu göster.',ok:s=>s.v===80&&s.t===3,say:'3 × 80 = 240 km. Yol ÷ süre = 80: orantı sabiti!'},
+  {t:'Hızı değiştirmeden süreyi **yarıya** indir.',ok:s=>s.v===80&&s.t===1.5,say:'1,5 saatte 120 km: süre yarıya inince yol da yarıya indi. İşte doğru orantı!'},
+  {t:'**5 saatte 300 km** gidecek hızı bul.',ok:s=>s.v===60&&s.t===5,say:'300 ÷ 5 = 60 km/sa. Grafikteki doğrunun dikliği de bu sabit.'}],
+ render(el,upd){const cid=CARS[S.car??0].id;el.innerHTML=`${rng('rV','Sabit hız',40,120,20,60)}${rng('rS','Geçen süre',0,5,.5,1,'var(--pk)')}<div class="road"><img id="rc" src="${IMG('car'+cid+'_side')}" alt=""></div><svg viewBox="0 0 330 200" class="gr" id="gr"></svg><div class="kv"><div><small>Alınan yol</small><span class="big" id="o1" style="color:var(--ok)"></span></div><div><small>Orantı sabiti (yol ÷ süre)</small><span class="big" id="o2"></span></div></div><div class="tb" id="tb"></div>`;
+  bindR(el,['rV','rS'],()=>{const v=+$('#rV',el).value,t=+$('#rS',el).value,d=v*t;$('#rVo',el).textContent=v+' km/sa';$('#rSo',el).textContent=fmt(t)+' saat';$('#o1',el).textContent=d+' km';$('#o2',el).textContent=v;$('#rc',el).style.left=`calc(${d/600*100}% - ${d/600*90}px)`;
+   const X=h=>40+h*56,Y=k=>178-k*.27;let g=`<g stroke="rgba(255,255,255,.12)">${[0,200,400,600].map(k=>`<line x1="40" x2="320" y1="${Y(k)}" y2="${Y(k)}"/>`).join('')}</g><g fill="#c9b3e8" font-size="11">${[0,200,400,600].map(k=>`<text x="34" y="${Y(k)+4}" text-anchor="end">${k}</text>`).join('')}${[0,1,2,3,4,5].map(h=>`<text x="${X(h)}" y="194" text-anchor="middle">${h}</text>`).join('')}<text x="40" y="12">Yol (km)</text><text x="320" y="170" text-anchor="end">Süre (sa)</text></g><line x1="40" y1="178" x2="320" y2="178" stroke="#fff"/><line x1="40" y1="178" x2="40" y2="14" stroke="#fff"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(5)}" y2="${Y(5*v)}" stroke="#ff2fd0" stroke-width="3"/>${[1,2,3,4,5].map(h=>`<circle cx="${X(h)}" cy="${Y(h*v)}" r="4" fill="#ff2fd0"/>`).join('')}<line x1="${X(t)}" x2="${X(t)}" y1="178" y2="${Y(d)}" stroke="#27e8ff" stroke-dasharray="4 4"/><circle cx="${X(t)}" cy="${Y(d)}" r="8" fill="#27e8ff" stroke="#fff" stroke-width="2"/>`;$('#gr',el).innerHTML=g;
+   $('#tb',el).innerHTML=`<div><b>Süre (sa)</b>${[1,2,3,4,5].map(h=>`<span class="${h===t?'on':''}">${h}</span>`).join('')}</div><div><b>Yol (km)</b>${[1,2,3,4,5].map(h=>`<span class="${h===t?'on':''}">${h*v}</span>`).join('')}</div>`;upd({v,t})})}},
+4:{name:'Dağ yarışı: hız ve süre',intro:['Pist uzunluğu sabitse hız arttıkça süre azalır. Buna **ters orantı** denir.','Ters orantıda iki çokluğun **çarpımı sabittir**: hız × süre = yol.','240 km\'lik dağ yolunda hızları dene, süreleri karşılaştır!'],
+ goals:[{t:'Yarışı **3 saatte** bitirecek hızı seç.',ok:s=>s.v===80,say:'80 × 3 = 240. Hız ile sürenin çarpımı hep 240!'},
+  {t:'Şimdi hızı **yarıya** indir. Süre ne oldu?',ok:s=>s.v===40,say:'40 km/sa ile 6 saat: hız yarıya inince süre 2 katına çıktı. Ters orantı!'},
+  {t:'Yarışı **5 saatte** bitirecek hızı bul.',ok:s=>s.v===48,say:'240 ÷ 5 = 48 km/sa. Çarpım yine 240.'}],
+ render(el,upd){const SP=[30,40,48,60,80,120],cid=CARS[S.car??0].id;el.innerHTML=`<p class="muted" style="margin:0 0 6px;font-weight:600">Pist uzunluğu sabit: <b>240 km</b></p>${rng('rV','Sabit hız',0,5,1,3)}<div class="road mt"><img id="rc" src="${IMG('car'+cid+'_side')}" alt=""></div><div class="kv"><div><small>Hız</small><span class="big" id="o1"></span></div><div><small>Yarışı tamamlama süresi</small><span class="big" id="o2" style="color:var(--ok)"></span></div><div><small>hız × süre</small><span class="big" id="o3" style="color:var(--pk)"></span></div></div><div class="bars" id="bars"></div>`;
+  let anim=0,last=performance.now(),pos=0,v=60;const loop=now=>{const dt=(now-last)/1000;last=now;pos=(pos+dt*v/240*.55)%1;const c=$('#rc',el);if(!c)return;c.style.left=`calc(${pos*100}% - ${pos*90}px)`;anim=requestAnimationFrame(loop)};anim=requestAnimationFrame(loop);cleanup.push(()=>cancelAnimationFrame(anim));
+  bindR(el,['rV'],()=>{v=SP[+$('#rV',el).value];const t=240/v;$('#rVo',el).textContent=v+' km/sa';$('#o1',el).textContent=v+' km/sa';$('#o2',el).textContent=fmt(t)+' saat';$('#o3',el).textContent=240;
+   $('#bars',el).innerHTML=SP.map(s=>`<div class="br ${s===v?'on':''}"><span>${s} km/sa</span><i style="width:${240/s/8*100}%"></i><b>${fmt(240/s)} sa</b></div>`).join('');upd({v})})}},
+5:{name:'Ölçekli şehir haritası',intro:['Haritalar gerçek uzunlukları belli bir oranda küçültür. **1:5000** ölçek, haritadaki 1 cm\'nin gerçekte 5000 cm olduğunu söyler.','5000 cm = 50 m. Yani haritadaki 6 cm, gerçekte 6 × 50 = **300 m** eder.','Ölçeği seç, işaretçiyi taşı ve gerçek mesafeleri bul!'],
+ goals:[{t:'Ölçek **1:5000**. Pit alanı haritada **6 cm** uzakta: işaretçiyi oraya götür.',ok:s=>s.s===5000&&s.c===6,say:'6 × 5000 = 30.000 cm = 300 m. Gerçek mesafe 300 m!'},
+  {t:'Gerçekte **200 m** olan köprü girişini bul. Ölçek **1:2000**.',ok:s=>s.s===2000&&s.c===10,say:'200 m = 20.000 cm. 20.000 ÷ 2000 = 10 cm.'},
+  {t:'**4 cm**\'nin gerçekte **400 m** olduğu ölçeği seç ve işaretçiyi 4 cm\'ye getir.',ok:s=>s.s===10000&&s.c===4,say:'400 m = 40.000 cm. 40.000 ÷ 4 = 10.000. Ölçek 1:10.000!'}],
+ render(el,upd){const SC=[1000,2000,5000,10000];let s=1000;el.innerHTML=`<div class="row" id="scs" style="margin-bottom:6px">${SC.map(x=>`<button class="chip" data-s="${x}">1:${nfmt(x)}</button>`).join('')}</div><svg viewBox="0 0 340 170" class="gr" id="mp"></svg>${rng('rC','Haritadaki uzaklık',0,10,1,2)}<div class="kv"><div><small>Haritada</small><span class="big" id="o1"></span></div><div><small>Gerçekte</small><span class="big" id="o2" style="color:var(--ok)"></span></div></div><p class="muted" id="o3" style="margin:0;font-weight:600"></p>`;
+  const f=()=>{const c=+$('#rC',el).value,X=k=>20+k*30;$('#rCo',el).textContent=c+' cm';$$('#scs .chip',el).forEach(b=>b.classList.toggle('on',+b.dataset.s===s));$('#o1',el).textContent=c+' cm';$('#o2',el).textContent=nfmt(c*s/100)+' m';$('#o3',el).textContent=`${c} cm × ${nfmt(s)} = ${nfmt(c*s)} cm = ${nfmt(c*s/100)} m`;
+   $('#mp',el).innerHTML=`<rect x="0" y="0" width="340" height="170" rx="12" fill="#14062a"/><g stroke="rgba(39,232,255,.14)">${Array.from({length:12},(_,i)=>`<line x1="${X(i)-10}" x2="${X(i)-10}" y1="0" y2="170"/>`).join('')}${Array.from({length:6},(_,i)=>`<line x1="0" x2="340" y1="${i*30+20}" y2="${i*30+20}"/>`).join('')}</g><rect x="60" y="22" width="50" height="40" rx="4" fill="rgba(255,47,208,.25)"/><rect x="140" y="22" width="80" height="40" rx="4" fill="rgba(138,61,255,.3)"/><rect x="250" y="22" width="70" height="40" rx="4" fill="rgba(255,47,208,.25)"/><rect x="60" y="112" width="110" height="40" rx="4" fill="rgba(138,61,255,.3)"/><rect x="200" y="112" width="120" height="40" rx="4" fill="rgba(39,232,255,.18)"/><line x1="${X(0)}" x2="${X(10)}" y1="86" y2="86" stroke="#ff2fd0" stroke-width="10" stroke-linecap="round" opacity=".55"/><line x1="${X(0)}" x2="${X(c)}" y1="86" y2="86" stroke="#27e8ff" stroke-width="6" stroke-linecap="round"/>${Array.from({length:11},(_,i)=>`<line x1="${X(i)}" x2="${X(i)}" y1="98" y2="${i%5?104:108}" stroke="#fff"/><text x="${X(i)}" y="${i%5?0:118}" font-size="9" fill="#c9b3e8" text-anchor="middle">${i%5?'':i}</text>`).join('')}<text x="${X(0)}" y="76" font-size="10" fill="#fff" text-anchor="middle">START</text><text x="${X(6)}" y="76" font-size="10" fill="#ffd23f" text-anchor="middle">PİT</text><text x="${X(10)}" y="76" font-size="10" fill="#27e8ff" text-anchor="middle">KÖPRÜ</text><circle cx="${X(c)}" cy="86" r="9" fill="#ff2fd0" stroke="#fff" stroke-width="3"/>`;upd({s,c})};
+  $('#scs',el).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sfx('click');s=+b.dataset.s;f()});bindR(el,['rC'],f)}},
+6:{name:'Strateji masası',intro:['Final yaklaşıyor! Önce bir strateji kontrolü yapalım.','Her durum için karar ver: İki çokluk birlikte mi artıyor (**doğru orantı**), yoksa biri artarken diğeri mi azalıyor (**ters orantı**)?'],
+ goals:[{t:'Altı durumu **doğru** ya da **ters orantı** olarak sınıflandır ve kontrol et.',ok:s=>s.all,say:'Hepsi doğru! Strateji masası hazır.'},
+  {t:'Son soru: Ters orantıda iki çokluğun neyi sabittir?',ok:s=>s.q2,say:'Evet: çarpım! Doğru orantıda ise bölüm sabittir. Şimdi finale hazırız.'}],
+ render(el,upd){const items=shuf(PAIRS.filter(p=>p[1]!=='Y').slice()).slice(0,6),pick={};let all=false;
+  const f=()=>{el.innerHTML=`<div class="srt">${items.map((it,i)=>`<div class="si"><span>${it[0]}</span><div class="row">${['D','T'].map(k=>`<button class="chip ${pick[i]===k?'on':''}" data-i="${i}" data-k="${k}">${LBL[k]}</button>`).join('')}</div></div>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn" id="chk">Kontrol et</button><span id="srm" class="muted" style="font-weight:700"></span></div>${all?`<div class="pnl" style="margin-top:10px"><b>Ters orantıda hangisi sabittir?</b><div class="row" style="margin-top:6px">${['Bölüm','Çarpım','Toplam'].map(x=>`<button class="chip" data-q="${x}">${x}</button>`).join('')}</div></div>`:''}`};
+  f();el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sfx('click');
+   if(b.dataset.k){pick[b.dataset.i]=b.dataset.k;f()}
+   else if(b.id==='chk'){const wrong=items.filter((it,i)=>pick[i]!==it[1]).length;if(!wrong){all=true;f();upd({all:true})}else{$('#srm',el).textContent=`${wrong} durum hatalı ya da boş. Tekrar bak!`;sfx('bad')}}
+   else if(b.dataset.q){if(b.dataset.q==='Çarpım'){b.classList.add('on');upd({all:true,q2:true})}else{toast('Tekrar düşün: hız × süre = yol','bad');sfx('bad')}}})}}};
+
+/* ---------- yarış hazırlığı (matematiksel ayar) ---------- */
+let SV={},stpCb=null;
+const stepper=(id,lab,col,big)=>`<div><div class="lab" style="color:${col}">${lab}</div><div class="step">${big?`<button data-a="stp" data-id="${id}" data-d="-5">−5</button>`:''}<button data-a="stp" data-id="${id}" data-d="-1" aria-label="azalt">−</button><output id="o_${id}">${SV[id]}</output><button data-a="stp" data-id="${id}" data-d="1" aria-label="artır">+</button>${big?`<button data-a="stp" data-id="${id}" data-d="5">+5</button>`:''}</div></div>`;
+ACT.stp=b=>{const id=b.dataset.id,[mn,mx]=SV['_'+id]||[0,99];SV[id]=clamp(SV[id]+ +b.dataset.d,mn,mx);const o=$('#o_'+id);if(o)o.textContent=SV[id];stpCb&&stpCb()};
+function setupBox(el,title,text,body,hint){el.innerHTML=`<div class="setup pnl"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><img src="${IMG('r_emo1')}" alt="" style="width:clamp(70px,10vw,110px);flex:none"><div class="grow"><h3 style="font-style:italic;font-weight:900;color:var(--pk);font-size:21px">Yarış hazırlığı · ${title}</h3><p style="margin:6px 0;font-size:clamp(16px,1.9vw,20px);font-weight:600">${md(text)}</p></div><button class="ico" data-a="shint" aria-label="İpucu">${img('btn10')}</button></div>${body}<div id="sh"></div><div class="row" style="margin-top:12px"><span class="muted grow" style="font-size:14px">Ayarın yarışta aracının performansını belirler. Sonucu pistte göreceksin!</span><button class="btn big" id="goR" data-a="goR" disabled>Yarışa başla ▸</button></div></div>`;
+ ACT.shint=()=>{$('#sh').innerHTML=`<div class="exp h">İpucu: ${md(hint)}</div>`}}
+function pickCards(el,cnt,onSel){let sel=-1;ACT.pk=b=>{sel=+b.dataset.i;$$('.card[data-a=pk]',el).forEach((c,j)=>c.classList.toggle('on',j===sel));onSel(sel)}}
+const mixBlock=(m,pre='')=>`<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">${stepper(pre+'t','Turkuaz yakıt (L)','var(--cy)')}${stepper(pre+'p','Pembe yakıt (L)','var(--pk)')}<div><div class="lab">Depoda</div><div class="mix" style="height:22px;margin-top:10px"><i id="${pre}mT"></i><i id="${pre}mP"></i></div><b id="${pre}mx"></b></div></div>`;
+function mixUpd(pre,T){const t=SV[pre+'t'],p=SV[pre+'p'],s=t+p;$('#'+pre+'mT').style.width=(s?t/s*100:0)+'%';$('#'+pre+'mP').style.width=(s?p/s*100:0)+'%';$('#'+pre+'mx').textContent=`${s} / ${T} L · oran ${t}:${p}`}
+function mkMix(){const[a,b]=P([[2,3],[1,2],[3,4],[2,5],[3,5],[1,3]]),k=R(2,3);return{a,b,k,T:(a+b)*k}}
+function mkFuel(){const c=P([2,3,4,5]),d=P([200,250,300,350,400]);return{c,d,N:c*d/50}}
+function mkPit(){const s=P([2000,5000,10000]),c=R(3,8),m=c*s/100;return{s,c,m,opts:shuf([m,m*10,m/10,c*s])}}
+const SETUP={
+1:(el,go)=>{const[a,b]=P([[3,2],[4,3],[5,3],[5,4],[2,1],[5,2]]),k=R(5,9);const opts=shuf([[a*k,b*k],[b*k,a*k],[a+k,b+k],a===b+1?[(a+1)*k,b*k]:[a*k,(b+1)*k]]);
+ setupBox(el,'Dişli ayarı',`Bu pistte motor dişlisinin tekerlek dişlisine oranı **${a}:${b}** olmalı. Doğru dişli çiftini seç!`,`<div class="cards">${opts.map((o,i)=>`<button class="card" data-a="pk" data-i="${i}">${img('ib_6')}<big>${o[0]} : ${o[1]}</big><small class="muted">motor : tekerlek</small></button>`).join('')}</div>`,`Her çiftin iki sayısını da aynı sayıya bölüp sadeleştir. Hangisi ${a}:${b} oluyor?`);
+ let sel=-1;pickCards(el,4,i=>{sel=i;$('#goR').disabled=false});
+ ACT.goR=()=>{const o=opts[sel],g=gcd(o[0],o[1]);go({setup:{kind:'gear',ok:o[0]*b===o[1]*a,txt:`${o[0]}:${o[1]}`,simp:`${o[0]/g}:${o[1]/g}`,target:`${a}:${b}`,cor:`${a*k}:${b*k}`,k}})}},
+2:(el,go)=>{const m=mkMix();SV={t:0,p:0,_t:[0,m.T],_p:[0,m.T]};
+ setupBox(el,'Yakıt karışımı',`Bu yarışın ideal yakıt oranı turkuaz : pembe = **${m.a}:${m.b}**. Depo **${m.T} L** alıyor. Depoyu tam doldur ve oranı tuttur!`,mixBlock(m),`Toplam ${m.a} + ${m.b} = ${m.a+m.b} parça. ${m.T} L'yi ${m.a+m.b} parçaya böl.`);
+ stpCb=()=>{mixUpd('',m.T);$('#goR').disabled=SV.t+SV.p===0};stpCb();
+ ACT.goR=()=>go({setup:{kind:'mix',m,t:SV.t,p:SV.p}})},
+3:(el,go)=>{const f=mkFuel();SV={F:10,_F:[0,60]};
+ setupBox(el,'Yakıt planı',`Aracın her **50 km'de ${f.c} L** yakıt harcıyor. Yarış **${f.d} km**. Depoya kaç litre yakıt koymalısın? (Fazlası aracı ağırlaştırır, azı yolda bırakır!)`,`<div class="row" style="justify-content:center;gap:20px">${img('ia1','','width:90px')}${stepper('F','Depodaki yakıt (L)','var(--ye)',1)}</div>`,`${f.d} km, 50 km'nin kaç katı? Yakıt da o kadar katına çıkar.`);
+ stpCb=()=>{$('#goR').disabled=false};stpCb();ACT.goR=()=>go({setup:{kind:'fuel',f,F:SV.F}})},
+4:(el,go)=>{const D=240,T=P([2,3,4,6]),cor=D/T,SP=[40,60,80,120];
+ setupBox(el,'Tünel zamanlaması',`Dağ geçidindeki tünel kapısı yarış başladıktan tam **${T} saat** sonra açılacak. **${D} km**'lik yolu tam zamanında bitirmek için sabit hızı seç. Erken gelirsen kapıda beklersin, geç kalırsan yavaş kalırsın!`,`<div class="cards">${SP.map((v,i)=>`<button class="card" data-a="pk" data-i="${i}">${img('ctl0')}<big>${v} km/sa</big></button>`).join('')}</div>`,`Ters orantı: hız × süre = ${D}. Süre ${T} saat ise hız kaç olmalı?`);
+ let sel=-1;pickCards(el,4,i=>{sel=i;$('#goR').disabled=false});ACT.goR=()=>go({setup:{kind:'tunnel',v:SP[sel],cor,T,D}})},
+5:(el,go)=>{const p=mkPit();
+ setupBox(el,'Pit stop konumu',`**1:${nfmt(p.s)}** ölçekli haritada pit alanı başlangıçtan **${p.c} cm** uzakta. Pit ekibini gerçekte kaç metreye yerleştirelim?`,`<div class="row" style="justify-content:center;margin-bottom:8px">${img('ia7','','width:min(220px,50%)')}</div><div class="cards">${p.opts.map((o,i)=>`<button class="card" data-a="pk" data-i="${i}"><big>${nfmt(o)} m</big></button>`).join('')}</div>`,`Haritadaki 1 cm gerçekte ${nfmt(p.s)} cm. Sonucu 100'e bölüp metreye çevir.`);
+ let sel=-1;pickCards(el,4,i=>{sel=i;$('#goR').disabled=false});ACT.goR=()=>go({setup:{kind:'pit',p,v:p.opts[sel],ok:p.opts[sel]===p.m}})},
+6:(el,go)=>{const m=mkMix(),f=mkFuel(),p=mkPit();SV={ft:0,fp:0,_ft:[0,m.T],_fp:[0,m.T],F:10,_F:[0,60]};let ps=-1;
+ setupBox(el,'Final stratejisi',`Final için üç ayar yapmalıyız: yakıt karışımı, yakıt miktarı ve pit konumu. Hepsi doğru olursa şampiyonluk bizim!`,`<div class="exp" style="margin:8px 0"><b>1. Karışım:</b> oran **${m.a}:${m.b}**, depo **${m.T} L**.</div>${mixBlock(m,'f')}<div class="exp" style="margin:12px 0 8px"><b>2. Miktar:</b> her **50 km'de ${f.c} L**, yarış **${f.d} km**. Kaç litre?</div><div class="row" style="justify-content:center">${stepper('F','Toplam yakıt (L)','var(--ye)',1)}</div><div class="exp" style="margin:12px 0 8px"><b>3. Pit:</b> **1:${nfmt(p.s)}** haritada **${p.c} cm**. Gerçekte kaç metre?</div><div class="cards">${p.opts.map((o,i)=>`<button class="card" data-a="pk" data-i="${i}"><big>${nfmt(o)} m</big></button>`).join('')}</div>`.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'),'Karışımda toplamı parçalara böl; yakıtta kaç tane 50 km olduğunu bul; haritada cm × ölçek ÷ 100.');
+ const chk=()=>{$('#goR').disabled=!(SV.ft+SV.fp>0&&ps>=0)};stpCb=()=>{mixUpd('f',m.T);chk()};stpCb();
+ pickCards(el,4,i=>{ps=i;chk()});
+ ACT.goR=()=>go({setup:{kind:'final',mix:{m,t:SV.ft,p:SV.fp},fuel:{f,F:SV.F},pit:{p,v:p.opts[ps],ok:p.opts[ps]===p.m}}})}};
+
+/* ---------- YARIŞ ---------- */
+const RIMG={};
+const loadImg=n=>RIMG[n]||(RIMG[n]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=IMG(n)}));
+const HZ={city:.53,bridge:.5,highway:.5,mountain:.46,finish:.53};
+const OBW={obs1:1.15,obs8:3.1,obs9:1.5,obs10:1.9,obs11:3};
+async function startRace(cfg){const practice=!!cfg.practice,c=cfg.ch?CH[cfg.ch-1]:null,car=CARS[S.car??0];
+ const bgs=practice?['bridge']:c.race,rivals=shuf(CARS.filter(k=>k.id!==car.id)).slice(0,3);
+ const names=[...bgs.map(b=>'bg_'+b),'car'+car.id+'_rear','car'+car.id+'_nitro','car'+car.id+'_dmg',...rivals.map(r=>'car'+r.id+'_rear'),'gate_c','gate_p','gate_y','obs1','obs8','obs9','obs10','obs11','obs3','obs2','obs6','obs7','anA4','anA5','anA6','anA7','rew3','fx4','fx11','anD4','anD5','anD6','anD7','anD8','anD9','anD10','anD11'];
+ setScr(`<div style="margin:auto;text-align:center"><img src="${IMG('r_d9')}" style="width:140px;margin:0 auto;animation:float 1s infinite" alt=""><p class="slogan">Pist hazırlanıyor…</p></div>`,bgs[0],'');
+ ['r_h0','r_h1','r_h2','r_h3','ring','needle','ctl5','ctl0','ctl1','ctl2','btn5','btn7','btn8','lights0','lights1','lights2','lights3','cd3','cd2','cd1','cdgo','hud3'].forEach(loadImg);
+ const arr=await Promise.all(names.map(loadImg)),I={};names.forEach((n,i)=>I[n]=arr[i]);
+ runRace(cfg,{car,rivals,bgs,I,c,practice})}
+
+function runRace(cfg,{car,rivals,bgs,I,c,practice}){
+ const ch=cfg.ch,st=car.st,sx=cfg.setup||{},L=practice?3600:4000,ZN=3,CAMD=4.6;
+ let vmax=60*(1+(st[0]-6)*.012)*(1+lv('motor')*.015);
+ const acc=15*(1+(st[1]-6)*.05)*(1+lv('sanz')*.06),laneSpd=4.4+(st[3]-6)*.5+lv('jant')*.5,nitroMax=2+(st[4]>=7?1:0);
+ let nitro=Math.min(nitroMax,1+lv('aku'));
+ const nitroDur=2.4+lv('turbo')*.35+(st[2]-6)*.1+(st[5]-6)*.1,hitKeep=clamp(.55+(st[6]-6)*.04+lv('spoiler')*.04,.4,.8);
+ const deb=[],startSay=[];let fuel=null,pit=null,tunnel=null;
+ const applyMix=({m,t,p})=>{const rOk=t>0&&p>0&&t*m.b===p*m.a,tOk=t+p===m.T;
+  if(rOk&&tOk){nitro=Math.min(nitroMax,nitro+1);startSay.push('Yakıt karışımı mükemmel! **+1 nitro** ile başlıyoruz.');deb.push(`Karışım ${t}:${p} = ${ratioS(t,p)} ve depo ${m.T} L dolu. **Tam isabet!** Verimli yakıt sana fazladan nitro kazandırdı.`)}
+  else if(rOk){vmax*=.97;startSay.push(`Oran doğru ama depo tam dolmadı (${t+p}/${m.T} L). Biraz güç kaybı var.`);deb.push(`Karışım oranın doğruydu (${ratioS(t,p)}) ama toplam ${t+p} L oldu; depo ${m.T} L almalıydı. Doğrusu: ${m.T} ÷ ${m.a+m.b} = ${m.k} L bir parça → **${m.a*m.k} L turkuaz, ${m.b*m.k} L pembe**.`)}
+  else{vmax*=.92;startSay.push(`Karışım ${t}:${p} oldu, hedef ${m.a}:${m.b} idi. Motor tekliyor!`);deb.push(`Karışımın ${t}:${p} oldu, hedef **${m.a}:${m.b}** idi. Doğrusu: ${m.T} L ÷ ${m.a+m.b} parça = ${m.k} L → **${m.a*m.k} L turkuaz + ${m.b*m.k} L pembe**. Yanlış karışım aracı yaklaşık %8 yavaşlattı.`)}};
+ const applyFuel=({f,F})=>{const N=f.N,k=f.d/50;fuel={F,N};
+  if(F<N){fuel.outAt=L*F/N;startSay.push(`Depoda ${F} L yakıt var. Bakalım yetecek mi…`);deb.push(`Yakıt yetmedi! ${f.d} km = 50 km'nin ${k} katı. ${f.c} × ${k} = **${N} L** gerekiyordu, sen ${F} L koydun.`)}
+  else if(F>N){const pen=Math.min(.1,(F-N)/N*.3);vmax*=1-pen;startSay.push(`Depoda ${F} L yakıt var. Bakalım yetecek mi…`);deb.push(`Yakıt yetti ama fazlaydı: **${N} L** yeterdi (${f.c} × ${k}). Fazladan ${F-N} L aracı ağırlaştırdı ve %${Math.max(1,Math.round(pen*100))} yavaşlattı.`)}
+  else{startSay.push(`Depoda tam ${F} L yakıt var. Bakalım yetecek mi…`);deb.push(`Yakıt planı **kusursuz**: ${f.d} km ÷ 50 km = ${k}, ${f.c} × ${k} = ${N} L. Ne eksik ne fazla!`)}};
+ const applyPit=({p,v,ok})=>{pit={z:L*.5,dur:ok?.8:4,ok,ph:0,t:0};
+  deb.push(ok?`Pit konumu doğruydu: ${p.c} cm × ${nfmt(p.s)} = ${nfmt(p.c*p.s)} cm = **${nfmt(p.m)} m**. Ekip hazırdı, pit stop çok hızlı geçti.`:`Pit ekibi ${nfmt(v)} m'deydi, doğrusu **${nfmt(p.m)} m** (${p.c} cm × ${nfmt(p.s)} = ${nfmt(p.c*p.s)} cm, 100'e bölünce metre). Ekip yanlış yerde beklediği için pit stop uzadı.`)};
+ if(sx.kind==='gear'){if(sx.ok){startSay.push(`Dişli oranı ${sx.txt} = ${sx.simp}. Tam hedef! Motor tam güç.`);deb.push(`Dişli ayarı **doğru**: ${sx.txt} sadeleşince ${sx.simp} olur. Araç en yüksek hıza ulaştı.`)}
+  else{vmax*=.9;startSay.push(`Dişli oranı ${sx.txt} sadeleşince ${sx.simp} oluyor; hedef ${sx.target} idi. Son hızımız düşük kalacak!`);deb.push(`Seçtiğin ${sx.txt} oranı sadeleşince **${sx.simp}** olur, hedef ${sx.target} idi. Doğru çift **${sx.cor}** olmalıydı (ikisini de ${sx.k} ile böl → ${sx.target}). Yanlış dişli son hızı %10 düşürdü.`)}}
+ if(sx.kind==='mix')applyMix(sx);
+ if(sx.kind==='fuel')applyFuel(sx);
+ if(sx.kind==='tunnel'){const{v,cor,T,D}=sx;tunnel={z:L*.72,wait:0,ph:0,t:0};
+  if(v===cor){nitro=Math.min(nitroMax,nitro+1);startSay.push(`${v} km/sa ile ${D} km tam ${T} saat sürer. Mükemmel zamanlama, **+1 nitro!**`);deb.push(`Hız × süre = yol: ${v} × ${T} = ${D}. Tünele **tam zamanında** vardın.`)}
+  else if(v>cor){tunnel.wait=clamp(2.2+(v/cor-1)*3,2.2,5);startSay.push(`${v} km/sa… Tünel kapısı ${T} saat sonra açılacak. Umarım erken varmayız!`);deb.push(`${v} km/sa ile ${D} km, ${fmt(D/v)} saat sürer; kapı ise ${T} saat sonra açıldı. Erken gelip **beklemek** zorunda kaldın. Doğru hız: ${D} ÷ ${T} = **${cor} km/sa**.`)}
+  else{vmax*=.86+.14*(v/cor)**2;startSay.push(`${v} km/sa ile ${D} km ${fmt(D/v)} saat sürer, kapı ${T} saatte açılıyor. Yavaş kalabiliriz!`);deb.push(`${v} km/sa ile yol ${fmt(D/v)} saat sürdü, kapı ${T} saatte açılmıştı. Gereğinden yavaştın. Doğru hız: ${D} ÷ ${T} = **${cor} km/sa** (hız × süre sabit, ${D}).`)}}
+ if(sx.kind==='pit'){applyPit(sx);startSay.push(`Pit ekibi ${nfmt(sx.v)} m'de bekliyor. Yarışın ortasında pit stop yapacağız!`)}
+ if(sx.kind==='final'){applyMix(sx.mix);applyFuel(sx.fuel);applyPit(sx.pit)}
+ if(practice){startSay.push('Antrenman zamanı! Kapılardan doğru cevapla geç, jeton topla.');deb.push('Antrenman jetonları garajda geliştirme almak için harika!')}
+ if(!startSay.length)startSay.push('Hazır mısın? Kapılardaki soruları unutma!');
+
+ /* pist */
+ const gateN=practice?5:4,gen=GATE[practice?0:ch];
+ const gates=Array.from({length:gateN},(_,i)=>({z:L*(.16+i*(.68/(gateN-1))),q:gen(),done:false,shown:false}));
+ const special=[...gates.map(g=>g.z),pit?pit.z:-1e9,tunnel?tunnel.z:-1e9];
+ const obs=[],coins=[],deco=[];
+ const gateZ=gates.map(g=>g.z),clear=z=>special.some(s=>Math.abs(s-z)<130)||gateZ.some(g=>z>g-360&&z<g+110);
+ for(let z=320;z<L-200;z+=R(150,240)){if(clear(z))continue;const ln=shuf([-1,0,1]),n=z>L*.5&&Math.random()<.35?2:1;
+  for(let k=0;k<n;k++)obs.push({z,x:ln[k]*4,t:P(['obs1','obs8','obs9','obs10','obs11']),hit:false});
+  if(Math.random()<.75&&!special.some(s=>Math.abs(s-z-60)<120))for(let j=0;j<4;j++)coins.push({z:z+45+j*14,x:ln[n]*4,got:false})}
+ let nz=L*R(42,56)/100;while(special.some(s=>Math.abs(s-nz)<100))nz+=60;const np={z:nz,x:P([-1,0,1])*4,got:false};
+ for(let z=30;z<L+400;z+=55)deco.push({z,x:(Math.round(z/55)%2?-1:1)*8.8,t:'obs3',w:2.3});
+ for(let z=280;z<L;z+=520)deco.push({z,x:P([-1,1])*10,t:'obs2',w:3.4});
+ if(pit)deco.push({z:pit.z+6,x:10.5,t:'obs7',w:6});
+ const RV=rivals.map((k,i)=>{const x=[0,-4,4][i]*1;return{k,z:45-i*15,x,tx:x,v:0,vm:60*[.985,.95,.915][i]*(practice?.97:1),fin:null,nl:R(2,5),pit:0,pd:false,img:I['car'+k.id+'_rear']}});
+ const PL={z:0,x:0,tl:0,v:0};
+
+ /* arayüz */
+ $('#scr').innerHTML='';$('#scr').style.backgroundImage='none';
+ const cv=$('#cv'),hud=$('#hud');cv.hidden=false;hud.hidden=false;const ctx=cv.getContext('2d');
+ hud.innerHTML=`<div class="h-top"><div class="h-pos"><small>SIRA</small><b id="hPos">4/4</b></div><div class="h-prog"><div class="trk">${RV.map(r=>`<i class="rv" style="background:${r.k.hex}"></i>`).join('')}<i class="me" style="background:${car.hex}"></i>${gates.map(g=>`<em style="left:${g.z/L*100}%"></em>`).join('')}</div><small id="hDist"></small></div><span class="cnt" id="hCoin">${img('rew0')}<span>0</span></span><button class="ico" id="bP" aria-label="Duraklat">${img('btn8')}</button></div>
+ <div class="h-q" id="hQ" hidden><div class="qq" id="hQq"></div><div class="qo"><button class="c" id="q0"></button><button class="p" id="q1"></button><button class="y" id="q2"></button></div><div class="qt" id="hQt" hidden>Doğru cevaba dokun ya da ◀ ▶ ile o renkteki şeride geç.</div></div>
+ <div class="h-fuel" id="hFuel" ${fuel?'':'hidden'}><img src="${IMG('hud3')}" alt=""><i id="hFuelI"></i><b id="hFuelT"></b></div>
+ <div class="h-say" id="hSay" hidden><img id="hSayI" src="${IMG('r_h0')}" alt=""><div id="hSayT"></div></div>
+ <div class="h-ctl"><button id="bL" aria-label="Sola">${img('btn5')}</button><img id="hWheel" src="${IMG('ctl0')}" alt=""><button id="bR" aria-label="Sağa">${img('btn7')}</button></div>
+ <div class="h-rt"><div class="spd"><img src="${IMG('ring')}" alt=""><img id="hNeedle" class="ndl" src="${IMG('needle')}" alt=""><b id="hSpd">0</b><small>km/sa</small></div><button id="bN" aria-label="Nitro">${img('ctl5')}<b id="hN">0</b></button></div>
+ <div class="h-cd" id="hCd"><img id="hLights" src="${IMG('lights0')}" alt=""><img id="hNum" src="${IMG('cd3')}" alt="" hidden></div>
+ <div class="h-msg" id="hMsg" hidden></div>`;
+ const E=id=>hud.querySelector('#'+id),trkI=$$('.trk i',hud);
+ let dpr=1,W=0,H=0;const fit=()=>{dpr=Math.min(devicePixelRatio||1,1.6);W=cv.width=Math.round(innerWidth*dpr);H=cv.height=Math.round(innerHeight*dpr)};fit();
+ /* konuşma balonu */
+ let sayQ=[],sayT=0,sayF=0;const bot=(m,urgent)=>{if(urgent)sayQ=[m];else sayQ.push(m)};
+ const msg=(m,d=1600)=>{const e=E('hMsg');e.hidden=false;e.innerHTML=md(m);e.style.animation='none';void e.offsetWidth;e.style.animation='';clearTimeout(msg.t);msg.t=setTimeout(()=>e.hidden=true,d)};
+ const updN=()=>{E('hN').textContent=nitro;E('bN').classList.toggle('off',nitro<=0)};updN();
+ /* durum */
+ let state='count',cd=3.9,t=0,nitroT=0,hitT=0,glitchT=0,gatesOk=0,rc=0,finT=null,fuelOut=false,paused=false,raf=0,last=performance.now(),shake=0,cdShown=-1,lowSaid=false,hitSaid=false;
+ /* giriş */
+ const fuelPos=()=>{const f=E('hFuel');if(f.hidden)return;f.style.top='';if(E('hQ').hidden)return;const c=E('hQ').getBoundingClientRect(),g=f.getBoundingClientRect();if(c.left<g.right&&c.right>g.left&&c.top<g.bottom&&c.bottom>g.top)f.style.top=(c.bottom+8)+'px'};
+ const markQ=()=>{for(let i=0;i<3;i++)E('q'+i).classList.toggle('on',PL.tl===i-1)};
+ const steer=d=>{if(state!=='race'&&state!=='count')return;PL.tl=clamp(PL.tl+d,-1,1);markQ();sfx('click')};
+ const pick=i=>{if(state!=='race'||E('hQ').hidden)return;PL.tl=i-1;markQ();sfx('click')};
+ const boost=()=>{if(state!=='race'||nitro<=0||nitroT>0)return;nitro--;nitroT=nitroDur;sfx('nitro');updN();shake=.5};
+ const kd=e=>{if($('#modal').hidden===false)return;const k=e.key;if(k==='ArrowLeft'||k==='a'||k==='A'){e.preventDefault();steer(-1)}else if(k==='ArrowRight'||k==='d'||k==='D'){e.preventDefault();steer(1)}else if(k===' '||k==='ArrowUp'||k==='w'||k==='W'){e.preventDefault();boost()}else if(k==='p'||k==='P'||k==='Escape')pause()};
+ const pd=e=>{if(e.target!==cv)return;steer(e.clientX<innerWidth/2?-1:1)};
+ const bind=(id,f)=>E(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();ac();f()});
+ bind('bL',()=>steer(-1));[0,1,2].forEach(i=>bind('q'+i,()=>pick(i)));bind('bR',()=>steer(1));bind('bN',boost);bind('bP',()=>pause());
+ const vis=()=>{if(document.hidden)pause()};
+ addEventListener('keydown',kd);cv.addEventListener('pointerdown',pd);addEventListener('resize',fit);addEventListener('resize',fuelPos);document.addEventListener('visibilitychange',vis);
+ const exit=()=>{cancelAnimationFrame(raf);removeEventListener('keydown',kd);cv.removeEventListener('pointerdown',pd);removeEventListener('resize',fit);removeEventListener('resize',fuelPos);document.removeEventListener('visibilitychange',vis);engine(false);cv.hidden=true;hud.hidden=true;hud.innerHTML='';closeModal()};
+ function pause(){if(paused||state==='done')return;paused=true;engine(false);
+  modal(`<h2>Duraklatıldı</h2><p class="muted">Yarış seni bekliyor.</p><div class="row"><button class="btn big" data-a="rsm">Devam et</button><button class="btn" data-a="rrs">Yeniden başla</button><button class="btn" data-a="rqt">${practice?'Haritaya dön':'Bölüme dön'}</button></div>`)}
+ ACT.rsm=()=>{closeModal();paused=false;last=performance.now();raf=requestAnimationFrame(loop)};
+ ACT.rrs=()=>{exit();startRace(cfg)};
+ ACT.rqt=()=>{exit();practice?map():chapter(ch,'yaris')};
+ /* kapı kontrolü */
+ const LN=['turkuaz','pembe','sarı'];const judge=g=>{g.done=true;E('hQ').hidden=true;fuelPos();S.seen.gt=(S.seen.gt||0)+1;save();const li=clamp(Math.round(PL.x/4),-1,1)+1,ok=li===g.q.a;
+  if(ok){gatesOk++;rc+=5;nitro=Math.min(nitroMax,nitro+1);updN();sfx('ok');burst('fx13',innerWidth/2,innerHeight*.35,170);bot(P(['Doğru! **+1 nitro**','Harika hesap! **+1 nitro**','Süper! Nitro dolu!']),1)}
+  else{PL.v*=.7;glitchT=.6;sfx('bad');burst('fx14',innerWidth/2,innerHeight*.35,170);bot(`Doğru cevap **${g.q.opts[g.q.a]}** idi (${LN[g.q.a]} kapı).`,1)}};
+ /* güncelle */
+ function update(dt){
+  if(state==='count'){cd-=dt;const n=Math.ceil(cd-.9);if(n!==cdShown){cdShown=n;const hn=E('hNum');
+    if(n>=1&&n<=3){hn.hidden=false;hn.src=IMG('cd'+n);hn.style.animation='none';void hn.offsetWidth;hn.style.animation='';E('hLights').src=IMG('lights'+(n===3?1:n===2?1:2));sfx('beep')}
+    else if(n<=0){hn.src=IMG('cdgo');E('hLights').src=IMG('lights3');sfx('go');state='race';startSay.forEach(m=>bot(m));setTimeout(()=>{const c=E('hCd');if(c)c.hidden=true},900)}}}
+  const racing=state==='race'||state==='fin';if(racing)t+=dt;
+  // oyuncu
+  PL.x+=clamp(PL.tl*4-PL.x,-laneSpd*4*dt,laneSpd*4*dt);
+  let vt=state==='count'?0:vmax*(nitroT>0?1.36:1)*(fuelOut?.42:1);
+  if(state==='fin')vt=vmax*.6;
+  if(pit&&!pit.done&&PL.z>=pit.z-30){if(pit.ph===0){pit.ph=1;msg('PIT STOP',1400);bot(pit.ok?'Ekip tam yerinde! Hızlı servis…':'Ekip nerede?! Yanlış yerde bekliyorlar…',1)}vt=0;if(PL.v<1.5){pit.t+=dt;if(pit.t>=pit.dur){pit.done=true;if(pit.ok){nitro=nitroMax;updN();bot('Pit tamam: **nitro full!**',1)}else bot('Sonunda… Çok zaman kaybettik!',1)}}}
+  if(tunnel&&!tunnel.done&&PL.z>=tunnel.z-28){if(tunnel.wait>0){if(tunnel.ph===0){tunnel.ph=1;msg('Tünel kapısı kapalı!',1500);bot('Erken geldik, kapının açılmasını bekliyoruz…',1)}vt=0;if(PL.v<1.5){tunnel.t+=dt;if(tunnel.t>=tunnel.wait){tunnel.done=true;msg('Kapı açıldı!',1000)}}}else{tunnel.done=true;msg('Kapı tam zamanında açıldı!',1300)}}
+  const a=vt>PL.v?acc:acc*2.4;PL.v+=clamp(vt-PL.v,-a*dt,a*dt);
+  const pz=PL.z;PL.z+=PL.v*dt;if(nitroT>0)nitroT-=dt;if(hitT>0)hitT-=dt;if(glitchT>0)glitchT-=dt;if(shake>0)shake-=dt;
+  if(fuel){const used=fuel.N*PL.z/L,left=Math.max(0,fuel.F-used);E('hFuelI').style.width=clamp(left/Math.max(fuel.F,fuel.N)*55,0,55)+'%';E('hFuelT').textContent=fmt(left)+' L';E('hFuel').classList.toggle('low',left<fuel.N*.15);
+   if(fuel.outAt&&!fuelOut&&PL.z>=fuel.outAt){fuelOut=true;msg('YAKIT BİTTİ!',1600);sfx('bad');bot('Yakıt bitti! Rezerv modundayız… Hesabı tekrar kontrol etmeliyiz.',1)}
+   else if(!lowSaid&&fuel.outAt&&PL.z>=fuel.outAt-500){lowSaid=true;bot('Yakıt azalıyor!',1)}}
+  if(state==='race'){
+   for(const g of gates){if(!g.shown&&t>1.1&&g.z-PL.z<860){g.shown=true;E('hQq').innerHTML=md(g.q.q);g.q.opts.forEach((o,i)=>E('q'+i).textContent=o);E('hQ').hidden=false;markQ();fuelPos();const gt=S.seen.gt||0;E('hQt').hidden=gt>=4;if(!gt)bot('Soru geldi! Doğru cevaba **dokun** ya da o renkteki şeride geç. Renkli kapılar engel değil, **içinden geç!**',1);sfx('gate')}if(!g.done&&PL.z>=g.z)judge(g)}
+   const front=PL.z+1.2,pf=pz+1.2;
+   for(const o of obs)if(!o.hit&&pf<o.z&&front>=o.z&&Math.abs(o.x-PL.x)<1.9){o.hit=true;PL.v*=hitKeep;hitT=.9;shake=.35;sfx('hit');if(!hitSaid){hitSaid=true;bot('Engele çarpınca yavaşlarız. **◀ ▶** ile boş şeride geç!',1)}else if(Math.random()<.5)bot(P(['Dikkat! Engel!','Ah, çarptık!','Şeritleri iyi seç!']))}
+   for(const k of coins)if(!k.got&&pf<k.z&&front>=k.z&&Math.abs(k.x-PL.x)<1.7){k.got=true;rc++;sfx('coin');E('hCoin').lastChild.textContent=rc}
+   if(!np.got&&pf<np.z&&front>=np.z&&Math.abs(np.x-PL.x)<1.9){np.got=true;nitro=Math.min(nitroMax,nitro+1);updN();sfx('star');bot('Nitro tüpü! **+1 nitro**')}}
+  // rakipler
+  RV.forEach((r,i)=>{let tv=state==='count'?0:r.vm*(1+.014*Math.sin(t*.7+i*2));
+   if(pit&&!r.pd&&r.z>=pit.z-30){tv=0;if(r.v<1.5){r.pit+=dt;if(r.pit>=1.6)r.pd=true}}
+   r.v+=clamp(tv-r.v,-acc*2.2*dt,acc*.92*dt);r.z+=r.v*dt;if(r.fin==null&&r.z>=L)r.fin=t;
+   r.nl-=dt;const blocked=x=>obs.some(o=>o.z-r.z>0&&o.z-r.z<55&&Math.abs(o.x-x)<2);
+   if(r.nl<=0||blocked(r.tx)){const opts=[-4,0,4].filter(x=>x!==r.tx&&!blocked(x)&&!(Math.abs(PL.x-x)<2&&Math.abs(PL.z-r.z)<10));if(opts.length)r.tx=P(opts);r.nl=R(3,7)}
+   r.x+=clamp(r.tx-r.x,-6*dt,6*dt);
+   if(Math.abs(r.x-PL.x)<2.2){const dz=r.z-PL.z;if(dz>0&&dz<3.4&&PL.v>r.v){if(PL.v-r.v>6){sfx('hit');hitT=.4}PL.v=r.v*.96}else if(dz<0&&dz>-3.4&&r.v>PL.v)r.v=PL.v*.96}});
+  // bitiş
+  if(state==='race'&&PL.z>=L){finT=t;state='fin';const place=1+RV.filter(r=>r.fin!=null&&r.fin<finT).length;msg(place===1?'BİRİNCİ!':'FİNİŞ!',1800);sfx(place===1?'win':'go');
+   setTimeout(()=>{state='done';exit();results({ch,practice,place,time:finT,gates:gatesOk,gateN,coins:rc,deb:[...deb,gatesOk===gateN?`Bütün kapılarda doğru cevap: **${gatesOk}/${gateN}**!`:`Kapılarda ${gatesOk}/${gateN} doğru cevap verdin.`]})},2000)}
+  // arayüz
+  const rank=state==='race'?1+RV.filter(r=>r.fin!=null||r.z>PL.z).length:null;if(rank)E('hPos').textContent=rank+'/4';
+  trkI.forEach((e,i)=>{const z=i<3?RV[i].z:PL.z;e.style.left=clamp(z/L*100,0,100)+'%'});
+  const kmh=Math.round(PL.v*3.6);E('hSpd').textContent=kmh;E('hNeedle').style.transform=`rotate(${135+clamp(kmh/320,0,1)*270+41.6}deg)`;
+  E('hDist').textContent=state==='race'?`Finişe ${Math.max(0,Math.round(L-PL.z))} m`:'';
+  const wd=PL.tl*4-PL.x;E('hWheel').src=IMG(Math.abs(wd)<.5?'ctl0':wd<0?'ctl1':'ctl2');
+  // konuşma
+  if(sayT>0){sayT-=dt;sayF+=dt;E('hSayI').src=IMG('r_h'+[0,1,2,1][Math.floor(sayF*8)%4]);if(sayT<=0)E('hSay').hidden=true}
+  else if(sayQ.length){const m=sayQ.shift();E('hSayT').innerHTML=md(m);E('hSay').hidden=false;sayT=2.6+m.length*.025;sayF=0}
+  engine(racing||state==='count',PL.v*3.6/3)}
+ /* çizim */
+ const bgDraw=(im,hz,al)=>{if(!im)return;const yh=H*(W<H?.4:.42),s=Math.max(W/im.width,yh/(im.height*hz)),w=im.width*s,h=im.height*s;ctx.globalAlpha=al;ctx.drawImage(im,(W-w)/2,yh-im.height*hz*s,w,h);ctx.globalAlpha=1};
+ function draw(){const port=W<H,yh=H*(port?.4:.42),gy=H-yh,sh=shake>0?(Math.random()-.5)*10*dpr*shake:0,cx=W/2+sh,PX=W*(port?.84:.62)/6*(nitroT>0?1.04:1),camZ=PL.z-CAMD,camX=port?PL.x*.5:0;
+  ctx.fillStyle='#12051f';ctx.fillRect(0,0,W,H);
+  bgDraw(I['bg_'+bgs[0]],HZ[bgs[0]],1);if(bgs[1]){const al=clamp((PL.z-L*.42)/(L*.12),0,1);if(al>0)bgDraw(I['bg_'+bgs[1]],HZ[bgs[1]],al)}
+  const g=ctx.createLinearGradient(0,yh,0,H);g.addColorStop(0,'rgba(34,8,60,.62)');g.addColorStop(1,'rgba(12,2,26,.94)');ctx.fillStyle=g;ctx.fillRect(0,yh,W,H-yh);
+  ctx.strokeStyle='rgba(255,47,208,.3)';ctx.lineWidth=dpr;ctx.beginPath();
+  for(let k=Math.ceil((camZ+ZN)/24)*24;k<camZ+500;k+=24){const y=yh+gy*ZN/(k-camZ);ctx.moveTo(0,y);ctx.lineTo(W,y)}
+  for(let wx=10;wx<=80;wx+=7){ctx.moveTo(cx,yh);ctx.lineTo(cx+(wx-camX)*PX,H);ctx.moveTo(cx,yh);ctx.lineTo(cx+(-wx-camX)*PX,H)}ctx.stroke();
+  const SEG=8,z0=Math.floor(camZ/SEG)*SEG;
+  for(let z=z0+SEG*80;z>=z0;z-=SEG){const d1=Math.max(z-camZ,ZN*.98),d2=z+SEG-camZ;if(d2<=ZN)continue;const s1=ZN/d1,s2=ZN/d2,y1=yh+gy*s1,y2=yh+gy*s2,idx=Math.round(z/SEG);
+   const q=(xa,xb,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(cx+(xa-camX)*PX*s1,y1+1);ctx.lineTo(cx+(xb-camX)*PX*s1,y1+1);ctx.lineTo(cx+(xb-camX)*PX*s2,y2);ctx.lineTo(cx+(xa-camX)*PX*s2,y2);ctx.fill()};
+   q(-6.6,6.6,idx%2?'#1e1036':'#190c2d');q(-6.7,-6.05,idx%2?'#ff2fd0':'#f6ecff');q(6.05,6.7,idx%2?'#ff2fd0':'#f6ecff');
+   if(idx%2===0){q(-2.1,-1.9,'#27e8ff');q(1.9,2.1,'#27e8ff')}
+   if(pit&&z<=pit.z&&z+SEG>pit.z){q(-6,6,'rgba(255,210,63,.55)')}
+   for(const gt of gates)if(!gt.done&&z>gt.z-150&&z<gt.z){q(-5.9,-2.15,'rgba(39,232,255,.2)');q(-1.85,1.85,'rgba(255,47,208,.2)');q(2.15,5.9,'rgba(255,210,63,.2)')}
+   if(z<=L&&z+SEG>L){for(let r=0;r<2;r++)for(let k=0;k<12;k++){const za=L+r*1.6-camZ,zb=za+1.6;if(za<ZN)continue;const a1=ZN/za,a2=ZN/zb,xa=-6+k;ctx.fillStyle=(k+r)%2?'#fff':'#12051f';ctx.beginPath();ctx.moveTo(cx+(xa-camX)*PX*a1,yh+gy*a1);ctx.lineTo(cx+(xa+1-camX)*PX*a1,yh+gy*a1);ctx.lineTo(cx+(xa+1-camX)*PX*a2,yh+gy*a2);ctx.lineTo(cx+(xa-camX)*PX*a2,yh+gy*a2);ctx.fill()}}}
+  ctx.lineCap='round';[[8*dpr,'rgba(255,47,208,.25)'],[2.5*dpr,'#ff7be6']].forEach(([w,c])=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();[-6.7,6.7].forEach(x=>{ctx.moveTo(cx+(x-camX)*PX*ZN/600,yh+gy*ZN/600);ctx.lineTo(cx+(x-camX)*PX,H)});ctx.stroke()});
+  const L2=[];const add=(z,f)=>{const d=z-camZ;if(d>ZN*.9&&d<620)L2.push([d,f])};
+  const spr=(im,x,d,w,lift=0,yo=0)=>{if(!im)return null;const s=ZN/d,pw=w*PX*s,ph=pw*im.height/im.width,sx=cx+(x-camX)*PX*s-pw/2,sy=yh+gy*s-ph-lift*PX*s+ph*yo;ctx.drawImage(im,sx,sy,pw,ph);return[sx,sy,pw,ph,s]};
+  deco.forEach(o=>add(o.z,d=>spr(I[o.t],o.x,d,o.w)));
+  obs.forEach(o=>{if(!o.hit||o.z>PL.z-2)add(o.z,d=>{ctx.globalAlpha=o.hit?.45:1;spr(I[o.t],o.x,d,OBW[o.t]);ctx.globalAlpha=1})});
+  const cf=I['anA'+(4+Math.floor(t*10)%4)];coins.forEach(k=>{if(!k.got)add(k.z,d=>spr(cf,k.x,d,1.1,.35))});
+  if(!np.got)add(np.z,d=>spr(I.rew3,np.x,d,1.5,.3));
+  gates.forEach(gt=>add(gt.z,d=>{['gate_c','gate_p','gate_y'].forEach((n,li)=>{const r=spr(I[n],(li-1)*4,d,4.2);if(r&&r[4]>.03){const[sx,sy,pw,ph]=r;let fs=ph*.14;ctx.font=`900 ${fs}px "Exo 2",sans-serif`;const tx=gt.q.opts[li],tw=ctx.measureText(tx).width;if(tw>pw*.78){fs*=pw*.78/tw;ctx.font=`900 ${fs}px "Exo 2",sans-serif`}ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=Math.max(2,fs*.18);ctx.strokeStyle='#12051f';ctx.strokeText(tx,sx+pw/2,sy+ph*.2);ctx.fillStyle='#fff';ctx.fillText(tx,sx+pw/2,sy+ph*.2)}})}));
+  add(L+2,d=>spr(I.obs6,0,d,15.5));
+  if(tunnel)add(tunnel.z,d=>{const r=spr(I.obs6,0,d,15.5);if(r&&!tunnel.done&&tunnel.wait>0){ctx.fillStyle='rgba(255,75,92,.28)';ctx.fillRect(r[0]+r[2]*.12,r[1]+r[3]*.25,r[2]*.76,r[3]*.72)}});
+  RV.forEach(r=>add(r.z,d=>{const q=spr(r.img,r.x,d,2.6);if(q&&d<42){ctx.font=`800 ${Math.max(10*dpr,q[3]*.17)}px "Exo 2",sans-serif`;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillStyle=r.k.hex;ctx.fillText(r.k.name,q[0]+q[2]/2,q[1]-2)}}));
+  add(PL.z,d=>{const tilt=clamp((PL.tl*4-PL.x)*.035,-.12,.12),im=hitT>0?I['car'+car.id+'_dmg']:nitroT>0?I['car'+car.id+'_nitro']:I['car'+car.id+'_rear'];if(!im)return;const s=ZN/d,pw=2.75*PX*s,ph=pw*im.height/im.width,x=cx+(PL.x-camX)*PX*s,y=yh+gy*s;ctx.save();ctx.translate(x,y);ctx.rotate(tilt);
+   ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(0,-ph*.02,pw*.52,ph*.09,0,0,7);ctx.fill();ctx.drawImage(im,-pw/2,-ph*(nitroT>0&&hitT<=0?.93:1),pw,ph);
+   if(hitT>0&&I.fx4){ctx.globalCompositeOperation='lighter';ctx.drawImage(I.fx4,-pw*.6,-ph*1.1,pw*.7,pw*.7*.8);ctx.globalCompositeOperation='source-over';const sm=I['anD'+(8+Math.floor((.9-hitT)*6)%4)];if(sm){ctx.globalAlpha=.8;ctx.drawImage(sm,-pw*.1,-ph*1.3,pw*.9,pw*.9*sm.height/sm.width);ctx.globalAlpha=1}}
+   ctx.restore()});
+  L2.sort((a,b)=>b[0]-a[0]).forEach(([d,f])=>f(d));
+  if(nitroT>0){ctx.globalCompositeOperation='lighter';const sl=I['anD'+(4+Math.floor(t*14)%4)];if(sl){const w=W*.42,h=w*sl.height/sl.width;ctx.globalAlpha=.85;ctx.drawImage(sl,-w*.1,H*.55,w,h);ctx.save();ctx.translate(W,H*.55);ctx.scale(-1,1);ctx.drawImage(sl,-w*.1,0,w,h);ctx.restore();ctx.globalAlpha=1}ctx.globalCompositeOperation='source-over'}
+  if(glitchT>0&&I.fx11){ctx.globalAlpha=Math.min(1,glitchT*1.6);for(let k=0;k<3;k++){const w=R(W*.2,W*.5);ctx.drawImage(I.fx11,R(0,W-w),R(0,H*.8),w,w*.5)}ctx.globalAlpha=1}
+  if(fuelOut&&state==='race'){ctx.fillStyle='rgba(255,75,92,.08)';ctx.fillRect(0,0,W,H)}}
+ function loop(now){if(paused)return;const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);if(state==='done')return;draw();raf=requestAnimationFrame(loop)}
+ raf=requestAnimationFrame(loop);
+ if(innerWidth<innerHeight&&!S.seen.rot){S.seen.rot=1;save();setTimeout(()=>toast('İpucu: Telefonu yan çevirirsen pist daha geniş görünür.'),400)}}
+
+/* ---------- başlat ---------- */
+const PRE=['bg_cover','r_d0','r_d2','r_d3','r_d4','r_d5','r_d6','r_d7','r_b0','r_b1','r_b2','r_b3','btn0','btn1','btn2','btn3','np0','pan4','btn5','btn11','r_emo0','r_emo2','r_emo4'];
+let booted=false;const boot=()=>{if(!booted){booted=true;title()}};
+Promise.all(PRE.map(loadImg)).then(boot);setTimeout(boot,6000);
+}
+
+</script>
+</body>
+</html>
