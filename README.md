@@ -144,7 +144,7 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | Kök Ormanı Kart Oyunu | `kok-ormani-kart-oyunu/` | a√b eşini bul (hafıza kartları) |
 | Dino Kök Macerası | `dino-kok-macerasi/` | Tam kareler ve karekök tahmini |
 | Kök Kaçış — Çöken Boyut | `kok-kacis/` | Kareköklü ifadelerde çarpma ve bölme |
-| Cebir Patlat! | `cebir-patlat/` | Cebirsel ifadeler: terim, katsayı, cebire çevirme (takım oyunu) |
+| Cebir Patlat! | `cebir-patlat/` | Cebirsel ifadeler ve özdeşlikler: terim, cebire çevirme, hata avı, çarpanlara ayırma (tek oyuncu veya 2–4 takım) |
 
 **Çalışma kağıtları**
 

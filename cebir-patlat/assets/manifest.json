@@ -1,0 +1,1992 @@
+{
+ "s_yukleme": {
+  "dosya": "s_yukleme.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 180004,
+  "kaynak": "9f8b5e38-image.png",
+  "amac": "Yükleme ekranı"
+ },
+ "s_menu": {
+  "dosya": "s_menu.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 130326,
+  "kaynak": "Baslangic.png",
+  "amac": "Ana menü sahnesi"
+ },
+ "s_bufe": {
+  "dosya": "s_bufe.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 49402,
+  "kaynak": "Bufe.png",
+  "amac": "Kurulum ekranlarının arka planı"
+ },
+ "s_oyuncu": {
+  "dosya": "s_oyuncu.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 134036,
+  "kaynak": "01_Oyuncu_Takim.png",
+  "amac": "Oyuncu ve takım seçimi sahnesi"
+ },
+ "s_nasil": {
+  "dosya": "s_nasil.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 136388,
+  "kaynak": "02_Nasil_Oynanir.png",
+  "amac": "Nasıl oynanır sahnesi"
+ },
+ "s_gecis": {
+  "dosya": "s_gecis.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 123340,
+  "kaynak": "03_Bolum_Gecisi.png",
+  "amac": "Bölüm geçiş sahnesi"
+ },
+ "s_lider": {
+  "dosya": "s_lider.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 125530,
+  "kaynak": "04_Liderlik.png",
+  "amac": "Liderlik tablosu sahnesi"
+ },
+ "s_durak": {
+  "dosya": "s_durak.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 129700,
+  "kaynak": "05_Duraklat.png",
+  "amac": "Duraklatma sahnesi"
+ },
+ "s_ayar": {
+  "dosya": "s_ayar.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 117324,
+  "kaynak": "06_Ayarlar.png",
+  "amac": "Ayarlar sahnesi"
+ },
+ "s_harita": {
+  "dosya": "s_harita.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 136824,
+  "kaynak": "9f6124bd-image.png",
+  "amac": "Bölüm seçim haritası"
+ },
+ "s_b1": {
+  "dosya": "s_b1.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 65396,
+  "kaynak": "7f18cc83-image.png",
+  "amac": "1. bölümün oyun arka planı"
+ },
+ "s_b2": {
+  "dosya": "s_b2.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 89980,
+  "kaynak": "5cbba512-image.png",
+  "amac": "2. bölümün oyun arka planı"
+ },
+ "s_b3": {
+  "dosya": "s_b3.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 64978,
+  "kaynak": "f9d1a30c-image.png",
+  "amac": "3. bölümün oyun arka planı"
+ },
+ "s_b4": {
+  "dosya": "s_b4.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 74496,
+  "kaynak": "70384b86-image.png",
+  "amac": "4. bölümün oyun arka planı"
+ },
+ "s_kurtar": {
+  "dosya": "s_kurtar.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 112266,
+  "kaynak": "461d0e2e-image.png",
+  "amac": "Yanmış mısırları kurtarma sahnesi"
+ },
+ "s_tekrar": {
+  "dosya": "s_tekrar.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 106316,
+  "kaynak": "45771e87-image.png",
+  "amac": "Tekrar deneme sahnesi"
+ },
+ "s_basari": {
+  "dosya": "s_basari.webp",
+  "en": 1600,
+  "boy": 900,
+  "saydam": false,
+  "bayt": 144146,
+  "kaynak": "521d1c62-image.png",
+  "amac": "Başarı sahnesi"
+ },
+ "ist1": {
+  "dosya": "ist1.webp",
+  "en": 316,
+  "boy": 359,
+  "saydam": true,
+  "bayt": 28002,
+  "kaynak": "9f6124bd-image.png (kesit)",
+  "amac": "Haritadaki 1. istasyon (dikey ekran)"
+ },
+ "ist2": {
+  "dosya": "ist2.webp",
+  "en": 331,
+  "boy": 366,
+  "saydam": true,
+  "bayt": 25908,
+  "kaynak": "9f6124bd-image.png (kesit)",
+  "amac": "Haritadaki 2. istasyon (dikey ekran)"
+ },
+ "ist3": {
+  "dosya": "ist3.webp",
+  "en": 309,
+  "boy": 357,
+  "saydam": true,
+  "bayt": 26938,
+  "kaynak": "9f6124bd-image.png (kesit)",
+  "amac": "Haritadaki 3. istasyon (dikey ekran)"
+ },
+ "ist4": {
+  "dosya": "ist4.webp",
+  "en": 323,
+  "boy": 415,
+  "saydam": true,
+  "bayt": 29838,
+  "kaynak": "9f6124bd-image.png (kesit)",
+  "amac": "Haritadaki 4. istasyon (dikey ekran)"
+ },
+ "t_logo": {
+  "dosya": "t_logo.webp",
+  "en": 900,
+  "boy": 173,
+  "saydam": true,
+  "bayt": 40042,
+  "kaynak": "Kilden_Cebir_Macerası (kesit)",
+  "amac": "CEBİR PATLAT! tabelası"
+ },
+ "t_harita": {
+  "dosya": "t_harita.webp",
+  "en": 760,
+  "boy": 175,
+  "saydam": true,
+  "bayt": 34816,
+  "kaynak": "9f6124bd-image.png (kesit)",
+  "amac": "BÖLÜM SEÇ tabelası"
+ },
+ "t_oyuncu": {
+  "dosya": "t_oyuncu.webp",
+  "en": 760,
+  "boy": 151,
+  "saydam": true,
+  "bayt": 29476,
+  "kaynak": "01_Oyuncu_Takim.png (kesit)",
+  "amac": "OYUNCU SEÇİMİ tabelası"
+ },
+ "t_nasil": {
+  "dosya": "t_nasil.webp",
+  "en": 760,
+  "boy": 132,
+  "saydam": true,
+  "bayt": 29360,
+  "kaynak": "02_Nasil_Oynanir.png (kesit)",
+  "amac": "NASIL OYNANIR? tabelası"
+ },
+ "t_gecis": {
+  "dosya": "t_gecis.webp",
+  "en": 760,
+  "boy": 139,
+  "saydam": true,
+  "bayt": 29382,
+  "kaynak": "03_Bolum_Gecisi.png (kesit)",
+  "amac": "SIRADAKİ BÖLÜM tabelası"
+ },
+ "t_lider": {
+  "dosya": "t_lider.webp",
+  "en": 760,
+  "boy": 129,
+  "saydam": true,
+  "bayt": 28212,
+  "kaynak": "04_Liderlik.png (kesit)",
+  "amac": "LİDERLİK TABLOSU tabelası"
+ },
+ "t_durak": {
+  "dosya": "t_durak.webp",
+  "en": 760,
+  "boy": 124,
+  "saydam": true,
+  "bayt": 27192,
+  "kaynak": "05_Duraklat.png (kesit)",
+  "amac": "OYUN DURAKLATILDI tabelası"
+ },
+ "t_ayar": {
+  "dosya": "t_ayar.webp",
+  "en": 700,
+  "boy": 161,
+  "saydam": true,
+  "bayt": 28476,
+  "kaynak": "06_Ayarlar.png (kesit)",
+  "amac": "AYARLAR tabelası"
+ },
+ "t_kurtar": {
+  "dosya": "t_kurtar.webp",
+  "en": 760,
+  "boy": 202,
+  "saydam": true,
+  "bayt": 28696,
+  "kaynak": "461d0e2e-image.png (kesit)",
+  "amac": "MISIRLARI KURTAR! tabelası"
+ },
+ "t_tekrar": {
+  "dosya": "t_tekrar.webp",
+  "en": 760,
+  "boy": 182,
+  "saydam": true,
+  "bayt": 25352,
+  "kaynak": "45771e87-image.png (kesit)",
+  "amac": "TEKRAR DENE! tabelası"
+ },
+ "t_basari": {
+  "dosya": "t_basari.webp",
+  "en": 760,
+  "boy": 167,
+  "saydam": true,
+  "bayt": 30020,
+  "kaynak": "521d1c62-image.png (kesit)",
+  "amac": "TEBRİKLER! tabelası"
+ },
+ "pitir_koltuk": {
+  "dosya": "pitir_koltuk.webp",
+  "en": 460,
+  "boy": 555,
+  "saydam": true,
+  "bayt": 47782,
+  "kaynak": "05_Duraklat.png (kesit)",
+  "amac": "Koltukta dinlenen Pıtır (duraklatma, dikey ekran)"
+ },
+ "nasil1": {
+  "dosya": "nasil1.webp",
+  "en": 184,
+  "boy": 172,
+  "saydam": true,
+  "bayt": 7556,
+  "kaynak": "02_Nasil_Oynanir.png (kesit)",
+  "amac": "Nasıl oynanır 1. adım simgesi"
+ },
+ "nasil2": {
+  "dosya": "nasil2.webp",
+  "en": 284,
+  "boy": 113,
+  "saydam": true,
+  "bayt": 7702,
+  "kaynak": "02_Nasil_Oynanir.png (kesit)",
+  "amac": "Nasıl oynanır 2. adım simgesi"
+ },
+ "nasil3": {
+  "dosya": "nasil3.webp",
+  "en": 290,
+  "boy": 154,
+  "saydam": true,
+  "bayt": 10990,
+  "kaynak": "02_Nasil_Oynanir.png (kesit)",
+  "amac": "Nasıl oynanır 3. adım simgesi"
+ },
+ "ayar_ses": {
+  "dosya": "ayar_ses.webp",
+  "en": 120,
+  "boy": 91,
+  "saydam": true,
+  "bayt": 2918,
+  "kaynak": "06_Ayarlar.png (kesit)",
+  "amac": "Ayar satırı simgesi"
+ },
+ "ayar_yildiz": {
+  "dosya": "ayar_yildiz.webp",
+  "en": 120,
+  "boy": 92,
+  "saydam": true,
+  "bayt": 2546,
+  "kaynak": "06_Ayarlar.png (kesit)",
+  "amac": "Ayar satırı simgesi"
+ },
+ "ayar_tam": {
+  "dosya": "ayar_tam.webp",
+  "en": 120,
+  "boy": 95,
+  "saydam": true,
+  "bayt": 3150,
+  "kaynak": "06_Ayarlar.png (kesit)",
+  "amac": "Ayar satırı simgesi"
+ },
+ "perde": {
+  "dosya": "perde.webp",
+  "en": 250,
+  "boy": 700,
+  "saydam": true,
+  "bayt": 15182,
+  "kaynak": "04_Liderlik.png (kesit)",
+  "amac": "Sol perde (sağ perde CSS ile yansıtılır)"
+ },
+ "tezgah": {
+  "dosya": "tezgah.webp",
+  "en": 1653,
+  "boy": 88,
+  "saydam": false,
+  "bayt": 14636,
+  "kaynak": "03_Bolum_Gecisi.png (kesit)",
+  "amac": "Alt tezgâh şeridi"
+ },
+ "kadife": {
+  "dosya": "kadife.webp",
+  "en": 480,
+  "boy": 257,
+  "saydam": false,
+  "bayt": 824,
+  "kaynak": "01_Oyuncu_Takim.png (kesit)",
+  "amac": "Koyu turkuaz kadife zemin dokusu"
+ },
+ "ampul_panel": {
+  "dosya": "ampul_panel.webp",
+  "en": 294,
+  "boy": 294,
+  "saydam": true,
+  "bayt": 9836,
+  "kaynak": "03_Bolum_Gecisi.png (kesit)",
+  "amac": "Ampullü pencere çerçevesi (9 parçalı)",
+  "dilim": [
+   81,
+   81,
+   81,
+   81
+  ]
+ },
+ "d_basla": {
+  "dosya": "d_basla.webp",
+  "en": 295,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 8232,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"basla\" düğmesi zemini (yazı kodla)"
+ },
+ "d_devam": {
+  "dosya": "d_devam.webp",
+  "en": 294,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 8274,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"devam\" düğmesi zemini (yazı kodla)"
+ },
+ "d_patlat": {
+  "dosya": "d_patlat.webp",
+  "en": 295,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 9304,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"patlat\" düğmesi zemini (yazı kodla)"
+ },
+ "d_tekrar": {
+  "dosya": "d_tekrar.webp",
+  "en": 305,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 8408,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"tekrar\" düğmesi zemini (yazı kodla)"
+ },
+ "d_menu": {
+  "dosya": "d_menu.webp",
+  "en": 306,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 9534,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"menu\" düğmesi zemini (yazı kodla)"
+ },
+ "d_ipucu": {
+  "dosya": "d_ipucu.webp",
+  "en": 303,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 8266,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"ipucu\" düğmesi zemini (yazı kodla)"
+ },
+ "d_temizle": {
+  "dosya": "d_temizle.webp",
+  "en": 309,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 8354,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"temizle\" düğmesi zemini (yazı kodla)"
+ },
+ "d_gerial": {
+  "dosya": "d_gerial.webp",
+  "en": 306,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 8478,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"gerial\" düğmesi zemini (yazı kodla)"
+ },
+ "d_ileri": {
+  "dosya": "d_ileri.webp",
+  "en": 307,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 8320,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"ileri\" düğmesi zemini (yazı kodla)"
+ },
+ "d_geri": {
+  "dosya": "d_geri.webp",
+  "en": 312,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 10374,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"geri\" düğmesi zemini (yazı kodla)"
+ },
+ "d_durak": {
+  "dosya": "d_durak.webp",
+  "en": 316,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 9334,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"durak\" düğmesi zemini (yazı kodla)"
+ },
+ "d_sesac": {
+  "dosya": "d_sesac.webp",
+  "en": 315,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 10340,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"sesac\" düğmesi zemini (yazı kodla)"
+ },
+ "d_seskapat": {
+  "dosya": "d_seskapat.webp",
+  "en": 306,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 9338,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"seskapat\" düğmesi zemini (yazı kodla)"
+ },
+ "d_ayar": {
+  "dosya": "d_ayar.webp",
+  "en": 305,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 9734,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"ayar\" düğmesi zemini (yazı kodla)"
+ },
+ "d_tam": {
+  "dosya": "d_tam.webp",
+  "en": 308,
+  "boy": 128,
+  "saydam": true,
+  "bayt": 11040,
+  "kaynak": "Renkli kil oyun düğmeleri atlası",
+  "amac": "\"tam\" düğmesi zemini (yazı kodla)"
+ },
+ "g_termo": {
+  "dosya": "g_termo.webp",
+  "en": 440,
+  "boy": 137,
+  "saydam": true,
+  "bayt": 7326,
+  "kaynak": "Gostergeler/01_Termometre.png",
+  "amac": "Durum göstergesi"
+ },
+ "g_misir": {
+  "dosya": "g_misir.webp",
+  "en": 440,
+  "boy": 138,
+  "saydam": true,
+  "bayt": 7672,
+  "kaynak": "Gostergeler/02_Misir.png",
+  "amac": "Durum göstergesi"
+ },
+ "g_puan": {
+  "dosya": "g_puan.webp",
+  "en": 440,
+  "boy": 122,
+  "saydam": true,
+  "bayt": 6680,
+  "kaynak": "Gostergeler/03_Puan.png",
+  "amac": "Durum göstergesi"
+ },
+ "g_seri": {
+  "dosya": "g_seri.webp",
+  "en": 440,
+  "boy": 114,
+  "saydam": true,
+  "bayt": 6690,
+  "kaynak": "Gostergeler/04_Seri.png",
+  "amac": "Durum göstergesi"
+ },
+ "g_ilerleme": {
+  "dosya": "g_ilerleme.webp",
+  "en": 440,
+  "boy": 115,
+  "saydam": true,
+  "bayt": 7546,
+  "kaynak": "Gostergeler/05_Ilerleme.png",
+  "amac": "Durum göstergesi"
+ },
+ "g_takim": {
+  "dosya": "g_takim.webp",
+  "en": 440,
+  "boy": 112,
+  "saydam": true,
+  "bayt": 8416,
+  "kaynak": "Gostergeler/06_Takim.png",
+  "amac": "Durum göstergesi"
+ },
+ "c_soru": {
+  "dosya": "c_soru.webp",
+  "en": 252,
+  "boy": 163,
+  "saydam": true,
+  "bayt": 5172,
+  "kaynak": "Paneller/01_Soru.png",
+  "amac": "\"soru\" panel çerçevesi (9 parçalı)",
+  "dilim": [
+   60,
+   66,
+   60,
+   66
+  ]
+ },
+ "sus_soru": {
+  "dosya": "sus_soru.webp",
+  "en": 200,
+  "boy": 110,
+  "saydam": true,
+  "bayt": 6736,
+  "kaynak": "Paneller/01_Soru.png",
+  "amac": "\"soru\" panelinin üst süsü",
+  "ust": 54
+ },
+ "c_cevap": {
+  "dosya": "c_cevap.webp",
+  "en": 252,
+  "boy": 163,
+  "saydam": true,
+  "bayt": 5474,
+  "kaynak": "Paneller/02_Cevap.png",
+  "amac": "\"cevap\" panel çerçevesi (9 parçalı)",
+  "dilim": [
+   60,
+   66,
+   60,
+   66
+  ]
+ },
+ "sus_cevap": {
+  "dosya": "sus_cevap.webp",
+  "en": 251,
+  "boy": 59,
+  "saydam": true,
+  "bayt": 5224,
+  "kaynak": "Paneller/02_Cevap.png",
+  "amac": "\"cevap\" panelinin üst süsü",
+  "ust": 27
+ },
+ "c_takim": {
+  "dosya": "c_takim.webp",
+  "en": 252,
+  "boy": 163,
+  "saydam": true,
+  "bayt": 5560,
+  "kaynak": "Paneller/03_Takim.png",
+  "amac": "\"takim\" panel çerçevesi (9 parçalı)",
+  "dilim": [
+   60,
+   66,
+   60,
+   66
+  ]
+ },
+ "sus_takim": {
+  "dosya": "sus_takim.webp",
+  "en": 265,
+  "boy": 107,
+  "saydam": true,
+  "bayt": 8260,
+  "kaynak": "Paneller/03_Takim.png",
+  "amac": "\"takim\" panelinin üst süsü",
+  "ust": 60
+ },
+ "c_bolum": {
+  "dosya": "c_bolum.webp",
+  "en": 252,
+  "boy": 163,
+  "saydam": true,
+  "bayt": 5310,
+  "kaynak": "Paneller/04_Bolum.png",
+  "amac": "\"bolum\" panel çerçevesi (9 parçalı)",
+  "dilim": [
+   60,
+   66,
+   60,
+   66
+  ]
+ },
+ "sus_bolum": {
+  "dosya": "sus_bolum.webp",
+  "en": 280,
+  "boy": 107,
+  "saydam": true,
+  "bayt": 8054,
+  "kaynak": "Paneller/04_Bolum.png",
+  "amac": "\"bolum\" panelinin üst süsü",
+  "ust": 54
+ },
+ "c_sure": {
+  "dosya": "c_sure.webp",
+  "en": 252,
+  "boy": 163,
+  "saydam": true,
+  "bayt": 5170,
+  "kaynak": "Paneller/05_Sure.png",
+  "amac": "\"sure\" panel çerçevesi (9 parçalı)",
+  "dilim": [
+   60,
+   66,
+   60,
+   66
+  ]
+ },
+ "sus_sure": {
+  "dosya": "sus_sure.webp",
+  "en": 205,
+  "boy": 116,
+  "saydam": true,
+  "bayt": 7004,
+  "kaynak": "Paneller/05_Sure.png",
+  "amac": "\"sure\" panelinin üst süsü",
+  "ust": 58
+ },
+ "c_ipucu": {
+  "dosya": "c_ipucu.webp",
+  "en": 252,
+  "boy": 163,
+  "saydam": true,
+  "bayt": 5150,
+  "kaynak": "Paneller/07_Ipucu.png",
+  "amac": "\"ipucu\" panel çerçevesi (9 parçalı)",
+  "dilim": [
+   60,
+   66,
+   60,
+   66
+  ]
+ },
+ "sus_ipucu": {
+  "dosya": "sus_ipucu.webp",
+  "en": 200,
+  "boy": 123,
+  "saydam": true,
+  "bayt": 6718,
+  "kaynak": "Paneller/07_Ipucu.png",
+  "amac": "\"ipucu\" panelinin üst süsü",
+  "ust": 59
+ },
+ "c_dogru": {
+  "dosya": "c_dogru.webp",
+  "en": 252,
+  "boy": 163,
+  "saydam": true,
+  "bayt": 5140,
+  "kaynak": "Paneller/08_Dogru.png",
+  "amac": "\"dogru\" panel çerçevesi (9 parçalı)",
+  "dilim": [
+   60,
+   66,
+   60,
+   66
+  ]
+ },
+ "sus_dogru": {
+  "dosya": "sus_dogru.webp",
+  "en": 197,
+  "boy": 112,
+  "saydam": true,
+  "bayt": 6466,
+  "kaynak": "Paneller/08_Dogru.png",
+  "amac": "\"dogru\" panelinin üst süsü",
+  "ust": 50
+ },
+ "c_yanlis": {
+  "dosya": "c_yanlis.webp",
+  "en": 252,
+  "boy": 163,
+  "saydam": true,
+  "bayt": 5624,
+  "kaynak": "Paneller/09_Yanlis.png",
+  "amac": "\"yanlis\" panel çerçevesi (9 parçalı)",
+  "dilim": [
+   60,
+   66,
+   60,
+   66
+  ]
+ },
+ "sus_yanlis": {
+  "dosya": "sus_yanlis.webp",
+  "en": 217,
+  "boy": 120,
+  "saydam": true,
+  "bayt": 7212,
+  "kaynak": "Paneller/09_Yanlis.png",
+  "amac": "\"yanlis\" panelinin üst süsü",
+  "ust": 57
+ },
+ "c_lider": {
+  "dosya": "c_lider.webp",
+  "en": 252,
+  "boy": 163,
+  "saydam": true,
+  "bayt": 4876,
+  "kaynak": "Paneller/10_Liderlik.png",
+  "amac": "\"lider\" panel çerçevesi (9 parçalı)",
+  "dilim": [
+   60,
+   66,
+   60,
+   66
+  ]
+ },
+ "sus_lider": {
+  "dosya": "sus_lider.webp",
+  "en": 347,
+  "boy": 110,
+  "saydam": true,
+  "bayt": 7634,
+  "kaynak": "Paneller/10_Liderlik.png",
+  "amac": "\"lider\" panelinin üst süsü",
+  "ust": 47
+ },
+ "c_dusunce": {
+  "dosya": "c_dusunce.webp",
+  "en": 252,
+  "boy": 163,
+  "saydam": true,
+  "bayt": 5290,
+  "kaynak": "Paneller/12_Dusunce.png",
+  "amac": "\"dusunce\" panel çerçevesi (9 parçalı)",
+  "dilim": [
+   60,
+   66,
+   60,
+   66
+  ]
+ },
+ "sus_dusunce": {
+  "dosya": "sus_dusunce.webp",
+  "en": 216,
+  "boy": 126,
+  "saydam": true,
+  "bayt": 7468,
+  "kaynak": "Paneller/12_Dusunce.png",
+  "amac": "\"dusunce\" panelinin üst süsü",
+  "ust": 50
+ },
+ "c_konusma_sol": {
+  "dosya": "c_konusma_sol.webp",
+  "en": 380,
+  "boy": 254,
+  "saydam": true,
+  "bayt": 9276,
+  "kaynak": "Paneller/06_Konusma_Sol.png",
+  "amac": "Konuşma balonu"
+ },
+ "c_konusma_sag": {
+  "dosya": "c_konusma_sag.webp",
+  "en": 380,
+  "boy": 263,
+  "saydam": true,
+  "bayt": 9434,
+  "kaynak": "Paneller/11_Konusma_Sag.png",
+  "amac": "Konuşma balonu"
+ },
+ "tas_beyaz": {
+  "dosya": "tas_beyaz.webp",
+  "en": 190,
+  "boy": 189,
+  "saydam": true,
+  "bayt": 2546,
+  "kaynak": "Cebir_Parcalari/Bos/Beyaz.png",
+  "amac": "İşlem tanesi ve seçenek zemini (sayı/harf kodla)",
+  "dilim": [
+   56,
+   56,
+   56,
+   56
+  ]
+ },
+ "tas_kirmizi": {
+  "dosya": "tas_kirmizi.webp",
+  "en": 190,
+  "boy": 187,
+  "saydam": true,
+  "bayt": 3324,
+  "kaynak": "Cebir_Parcalari/Bos/Kirmizi.png",
+  "amac": "İşlem tanesi ve seçenek zemini (sayı/harf kodla)",
+  "dilim": [
+   56,
+   56,
+   56,
+   56
+  ]
+ },
+ "tas_lavanta": {
+  "dosya": "tas_lavanta.webp",
+  "en": 190,
+  "boy": 189,
+  "saydam": true,
+  "bayt": 3172,
+  "kaynak": "Cebir_Parcalari/Bos/Lavanta.png",
+  "amac": "İşlem tanesi ve seçenek zemini (sayı/harf kodla)",
+  "dilim": [
+   56,
+   56,
+   56,
+   56
+  ]
+ },
+ "tas_mor": {
+  "dosya": "tas_mor.webp",
+  "en": 190,
+  "boy": 187,
+  "saydam": true,
+  "bayt": 3250,
+  "kaynak": "Cebir_Parcalari/Bos/Mor.png",
+  "amac": "İşlem tanesi ve seçenek zemini (sayı/harf kodla)",
+  "dilim": [
+   56,
+   56,
+   56,
+   56
+  ]
+ },
+ "tas_pembe": {
+  "dosya": "tas_pembe.webp",
+  "en": 190,
+  "boy": 189,
+  "saydam": true,
+  "bayt": 3150,
+  "kaynak": "Cebir_Parcalari/Bos/Pembe.png",
+  "amac": "İşlem tanesi ve seçenek zemini (sayı/harf kodla)",
+  "dilim": [
+   56,
+   56,
+   56,
+   56
+  ]
+ },
+ "tas_sari": {
+  "dosya": "tas_sari.webp",
+  "en": 190,
+  "boy": 187,
+  "saydam": true,
+  "bayt": 3260,
+  "kaynak": "Cebir_Parcalari/Bos/Sari.png",
+  "amac": "İşlem tanesi ve seçenek zemini (sayı/harf kodla)",
+  "dilim": [
+   56,
+   56,
+   56,
+   56
+  ]
+ },
+ "tas_turkuaz": {
+  "dosya": "tas_turkuaz.webp",
+  "en": 190,
+  "boy": 188,
+  "saydam": true,
+  "bayt": 3276,
+  "kaynak": "Cebir_Parcalari/Bos/Turkuaz.png",
+  "amac": "İşlem tanesi ve seçenek zemini (sayı/harf kodla)",
+  "dilim": [
+   56,
+   56,
+   56,
+   56
+  ]
+ },
+ "tas_turuncu": {
+  "dosya": "tas_turuncu.webp",
+  "en": 190,
+  "boy": 189,
+  "saydam": true,
+  "bayt": 3236,
+  "kaynak": "Cebir_Parcalari/Bos/Turuncu.png",
+  "amac": "İşlem tanesi ve seçenek zemini (sayı/harf kodla)",
+  "dilim": [
+   56,
+   56,
+   56,
+   56
+  ]
+ },
+ "tas_yesil": {
+  "dosya": "tas_yesil.webp",
+  "en": 190,
+  "boy": 187,
+  "saydam": true,
+  "bayt": 3170,
+  "kaynak": "Cebir_Parcalari/Bos/Yesil.png",
+  "amac": "İşlem tanesi ve seçenek zemini (sayı/harf kodla)",
+  "dilim": [
+   56,
+   56,
+   56,
+   56
+  ]
+ },
+ "m_altin": {
+  "dosya": "m_altin.webp",
+  "en": 460,
+  "boy": 344,
+  "saydam": true,
+  "bayt": 22450,
+  "kaynak": "Soru_Misirlari/Altin.png",
+  "amac": "Üzerine ifade yazılan mısır tanesi"
+ },
+ "m_dogru": {
+  "dosya": "m_dogru.webp",
+  "en": 460,
+  "boy": 344,
+  "saydam": true,
+  "bayt": 17396,
+  "kaynak": "Soru_Misirlari/Dogru.png",
+  "amac": "Üzerine ifade yazılan mısır tanesi"
+ },
+ "m_normal": {
+  "dosya": "m_normal.webp",
+  "en": 460,
+  "boy": 344,
+  "saydam": true,
+  "bayt": 15462,
+  "kaynak": "Soru_Misirlari/Normal.png",
+  "amac": "Üzerine ifade yazılan mısır tanesi"
+ },
+ "m_secili": {
+  "dosya": "m_secili.webp",
+  "en": 460,
+  "boy": 344,
+  "saydam": true,
+  "bayt": 22356,
+  "kaynak": "Soru_Misirlari/Secili.png",
+  "amac": "Üzerine ifade yazılan mısır tanesi"
+ },
+ "m_yanlis": {
+  "dosya": "m_yanlis.webp",
+  "en": 460,
+  "boy": 344,
+  "saydam": true,
+  "bayt": 17800,
+  "kaynak": "Soru_Misirlari/Yanlis.png",
+  "amac": "Üzerine ifade yazılan mısır tanesi"
+ },
+ "m_zor": {
+  "dosya": "m_zor.webp",
+  "en": 460,
+  "boy": 344,
+  "saydam": true,
+  "bayt": 17314,
+  "kaynak": "Soru_Misirlari/Zor.png",
+  "amac": "Üzerine ifade yazılan mısır tanesi"
+ },
+ "t_normal": {
+  "dosya": "t_normal.webp",
+  "en": 230,
+  "boy": 273,
+  "saydam": true,
+  "bayt": 11424,
+  "kaynak": "Taneler/01_Normal.png",
+  "amac": "Mısır tanesi karakteri"
+ },
+ "t_patlamis": {
+  "dosya": "t_patlamis.webp",
+  "en": 230,
+  "boy": 215,
+  "saydam": true,
+  "bayt": 10896,
+  "kaynak": "Taneler/02_Patlamis.png",
+  "amac": "Mısır tanesi karakteri"
+ },
+ "t_kizaran": {
+  "dosya": "t_kizaran.webp",
+  "en": 230,
+  "boy": 240,
+  "saydam": true,
+  "bayt": 14718,
+  "kaynak": "Taneler/03_Kizaran.png",
+  "amac": "Mısır tanesi karakteri"
+ },
+ "t_yanmis": {
+  "dosya": "t_yanmis.webp",
+  "en": 230,
+  "boy": 215,
+  "saydam": true,
+  "bayt": 14264,
+  "kaynak": "Taneler/04_Yanmis.png",
+  "amac": "Mısır tanesi karakteri"
+ },
+ "t_altin": {
+  "dosya": "t_altin.webp",
+  "en": 230,
+  "boy": 236,
+  "saydam": true,
+  "bayt": 15066,
+  "kaynak": "Taneler/05_Altin.png",
+  "amac": "Mısır tanesi karakteri"
+ },
+ "t_bonus": {
+  "dosya": "t_bonus.webp",
+  "en": 230,
+  "boy": 225,
+  "saydam": true,
+  "bayt": 11470,
+  "kaynak": "Taneler/06_Bonus.png",
+  "amac": "Mısır tanesi karakteri"
+ },
+ "t_donmus": {
+  "dosya": "t_donmus.webp",
+  "en": 230,
+  "boy": 222,
+  "saydam": true,
+  "bayt": 15416,
+  "kaynak": "Taneler/07_Donmus.png",
+  "amac": "Mısır tanesi karakteri"
+ },
+ "t_hiz": {
+  "dosya": "t_hiz.webp",
+  "en": 230,
+  "boy": 198,
+  "saydam": true,
+  "bayt": 10212,
+  "kaynak": "Taneler/08_Hiz.png",
+  "amac": "Mısır tanesi karakteri"
+ },
+ "t_gizemli": {
+  "dosya": "t_gizemli.webp",
+  "en": 230,
+  "boy": 224,
+  "saydam": true,
+  "bayt": 12078,
+  "kaynak": "Taneler/09_Gizemli.png",
+  "amac": "Mısır tanesi karakteri"
+ },
+ "t_kral": {
+  "dosya": "t_kral.webp",
+  "en": 230,
+  "boy": 242,
+  "saydam": true,
+  "bayt": 13834,
+  "kaynak": "Taneler/10_Kral.png",
+  "amac": "Mısır tanesi karakteri"
+ },
+ "kova_kirmizi_arka": {
+  "dosya": "kova_kirmizi_arka.webp",
+  "en": 330,
+  "boy": 398,
+  "saydam": true,
+  "bayt": 4580,
+  "kaynak": "Oyuncu_Kovalari/Kitirlar_Arka.png",
+  "amac": "Takım kovası katmanı; mısırlar araya dolar"
+ },
+ "kova_kirmizi_on": {
+  "dosya": "kova_kirmizi_on.webp",
+  "en": 330,
+  "boy": 398,
+  "saydam": true,
+  "bayt": 14548,
+  "kaynak": "Oyuncu_Kovalari/Kitirlar_On.png",
+  "amac": "Takım kovası katmanı; mısırlar araya dolar"
+ },
+ "kova_turkuaz_arka": {
+  "dosya": "kova_turkuaz_arka.webp",
+  "en": 330,
+  "boy": 398,
+  "saydam": true,
+  "bayt": 4562,
+  "kaynak": "Oyuncu_Kovalari/Pofuduklar_Arka.png",
+  "amac": "Takım kovası katmanı; mısırlar araya dolar"
+ },
+ "kova_turkuaz_on": {
+  "dosya": "kova_turkuaz_on.webp",
+  "en": 330,
+  "boy": 398,
+  "saydam": true,
+  "bayt": 16308,
+  "kaynak": "Oyuncu_Kovalari/Pofuduklar_On.png",
+  "amac": "Takım kovası katmanı; mısırlar araya dolar"
+ },
+ "kova_mor_arka": {
+  "dosya": "kova_mor_arka.webp",
+  "en": 330,
+  "boy": 398,
+  "saydam": true,
+  "bayt": 4530,
+  "kaynak": "Oyuncu_Kovalari/Citirlar_Arka.png",
+  "amac": "Takım kovası katmanı; mısırlar araya dolar"
+ },
+ "kova_mor_on": {
+  "dosya": "kova_mor_on.webp",
+  "en": 330,
+  "boy": 398,
+  "saydam": true,
+  "bayt": 15858,
+  "kaynak": "Oyuncu_Kovalari/Citirlar_On.png",
+  "amac": "Takım kovası katmanı; mısırlar araya dolar"
+ },
+ "kova_yesil_arka": {
+  "dosya": "kova_yesil_arka.webp",
+  "en": 330,
+  "boy": 398,
+  "saydam": true,
+  "bayt": 4518,
+  "kaynak": "Oyuncu_Kovalari/Patlaklar_Arka.png",
+  "amac": "Takım kovası katmanı; mısırlar araya dolar"
+ },
+ "kova_yesil_on": {
+  "dosya": "kova_yesil_on.webp",
+  "en": 330,
+  "boy": 398,
+  "saydam": true,
+  "bayt": 14302,
+  "kaynak": "Oyuncu_Kovalari/Patlaklar_On.png",
+  "amac": "Takım kovası katmanı; mısırlar araya dolar"
+ },
+ "mk_govde": {
+  "dosya": "mk_govde.webp",
+  "en": 488,
+  "boy": 665,
+  "saydam": true,
+  "bayt": 47008,
+  "kaynak": "Katmanlar/01_Govde.png",
+  "amac": "Mısır makinesi katmanı",
+  "yer": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ]
+ },
+ "mk_kazan": {
+  "dosya": "mk_kazan.webp",
+  "en": 195,
+  "boy": 118,
+  "saydam": true,
+  "bayt": 7480,
+  "kaynak": "Katmanlar/02_Kazan.png",
+  "amac": "Mısır makinesi katmanı",
+  "yer": [
+   0.3005,
+   0.1709,
+   0.4002,
+   0.1785
+  ]
+ },
+ "mk_cam": {
+  "dosya": "mk_cam.webp",
+  "en": 340,
+  "boy": 215,
+  "saydam": true,
+  "bayt": 5682,
+  "kaynak": "Katmanlar/03_Cam.png",
+  "amac": "Mısır makinesi katmanı",
+  "yer": [
+   0.1514,
+   0.2146,
+   0.6972,
+   0.3241
+  ]
+ },
+ "mk_cikis": {
+  "dosya": "mk_cikis.webp",
+  "en": 138,
+  "boy": 105,
+  "saydam": true,
+  "bayt": 3284,
+  "kaynak": "Katmanlar/04_Cikis.png",
+  "amac": "Mısır makinesi katmanı",
+  "yer": [
+   0.3578,
+   0.7601,
+   0.2821,
+   0.1582
+  ]
+ },
+ "mk_kapak": {
+  "dosya": "mk_kapak.webp",
+  "en": 117,
+  "boy": 45,
+  "saydam": true,
+  "bayt": 1988,
+  "kaynak": "Katmanlar/05_Kapak.png",
+  "amac": "Mısır makinesi katmanı",
+  "yer": [
+   0.3796,
+   0.7904,
+   0.2397,
+   0.0682
+  ]
+ },
+ "mk_dugmeler": {
+  "dosya": "mk_dugmeler.webp",
+  "en": 272,
+  "boy": 99,
+  "saydam": true,
+  "bayt": 3502,
+  "kaynak": "Katmanlar/06_Dugmeler.png",
+  "amac": "Mısır makinesi katmanı",
+  "yer": [
+   0.2259,
+   0.702,
+   0.5573,
+   0.1481
+  ]
+ },
+ "mk_isiklar": {
+  "dosya": "mk_isiklar.webp",
+  "en": 314,
+  "boy": 29,
+  "saydam": true,
+  "bayt": 1528,
+  "kaynak": "Katmanlar/07_Isiklar.png",
+  "amac": "Mısır makinesi katmanı",
+  "yer": [
+   0.18,
+   0.1726,
+   0.6422,
+   0.0429
+  ]
+ },
+ "hz_taneler": {
+  "dosya": "hz_taneler.webp",
+  "en": 287,
+  "boy": 222,
+  "saydam": true,
+  "bayt": 7156,
+  "kaynak": "Hazne/02_Taneler.png",
+  "amac": "Makine haznesindeki mısır yığını",
+  "yer": [
+   0.2064,
+   0.2104,
+   0.5872,
+   0.3333
+  ]
+ },
+ "hz_isinma": {
+  "dosya": "hz_isinma.webp",
+  "en": 287,
+  "boy": 222,
+  "saydam": true,
+  "bayt": 12182,
+  "kaynak": "Hazne/03_Isinma.png",
+  "amac": "Makine haznesindeki mısır yığını",
+  "yer": [
+   0.2064,
+   0.2104,
+   0.5872,
+   0.3333
+  ]
+ },
+ "hz_titresim": {
+  "dosya": "hz_titresim.webp",
+  "en": 287,
+  "boy": 222,
+  "saydam": true,
+  "bayt": 11872,
+  "kaynak": "Hazne/04_Titresim.png",
+  "amac": "Makine haznesindeki mısır yığını",
+  "yer": [
+   0.2064,
+   0.2104,
+   0.5872,
+   0.3333
+  ]
+ },
+ "hz_ilk_patlama": {
+  "dosya": "hz_ilk_patlama.webp",
+  "en": 287,
+  "boy": 222,
+  "saydam": true,
+  "bayt": 9832,
+  "kaynak": "Hazne/05_Ilk_Patlama.png",
+  "amac": "Makine haznesindeki mısır yığını",
+  "yer": [
+   0.2064,
+   0.2104,
+   0.5872,
+   0.3333
+  ]
+ },
+ "hz_tam_kapasite": {
+  "dosya": "hz_tam_kapasite.webp",
+  "en": 287,
+  "boy": 222,
+  "saydam": true,
+  "bayt": 19146,
+  "kaynak": "Hazne/06_Tam_Kapasite.png",
+  "amac": "Makine haznesindeki mısır yığını",
+  "yer": [
+   0.2064,
+   0.2104,
+   0.5872,
+   0.3333
+  ]
+ },
+ "hz_dolu": {
+  "dosya": "hz_dolu.webp",
+  "en": 287,
+  "boy": 222,
+  "saydam": true,
+  "bayt": 11750,
+  "kaynak": "Hazne/07_Dolu.png",
+  "amac": "Makine haznesindeki mısır yığını",
+  "yer": [
+   0.2064,
+   0.2104,
+   0.5872,
+   0.3333
+  ]
+ },
+ "hz_asiri_isi": {
+  "dosya": "hz_asiri_isi.webp",
+  "en": 287,
+  "boy": 222,
+  "saydam": true,
+  "bayt": 16450,
+  "kaynak": "Hazne/08_Asiri_Isi.png",
+  "amac": "Makine haznesindeki mısır yığını",
+  "yer": [
+   0.2064,
+   0.2104,
+   0.5872,
+   0.3333
+  ]
+ },
+ "hz_duman": {
+  "dosya": "hz_duman.webp",
+  "en": 287,
+  "boy": 222,
+  "saydam": true,
+  "bayt": 16086,
+  "kaynak": "Hazne/09_Duman.png",
+  "amac": "Makine haznesindeki mısır yığını",
+  "yer": [
+   0.2064,
+   0.2104,
+   0.5872,
+   0.3333
+  ]
+ },
+ "hz_altin": {
+  "dosya": "hz_altin.webp",
+  "en": 287,
+  "boy": 222,
+  "saydam": true,
+  "bayt": 17100,
+  "kaynak": "Hazne/10_Altin.png",
+  "amac": "Makine haznesindeki mısır yığını",
+  "yer": [
+   0.2064,
+   0.2104,
+   0.5872,
+   0.3333
+  ]
+ },
+ "p_karsilama": {
+  "dosya": "p_karsilama.webp",
+  "en": 446,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 29508,
+  "kaynak": "Pitir/01_Karsilama.png",
+  "amac": "Pıtır pozu"
+ },
+ "p_bekleme": {
+  "dosya": "p_bekleme.webp",
+  "en": 378,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 28162,
+  "kaynak": "Pitir/02_Bekleme.png",
+  "amac": "Pıtır pozu"
+ },
+ "p_konusma": {
+  "dosya": "p_konusma.webp",
+  "en": 449,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 30574,
+  "kaynak": "Pitir/03_Konusma.png",
+  "amac": "Pıtır pozu"
+ },
+ "p_dusunme": {
+  "dosya": "p_dusunme.webp",
+  "en": 402,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 27088,
+  "kaynak": "Pitir/04_Dusunme.png",
+  "amac": "Pıtır pozu"
+ },
+ "p_soru": {
+  "dosya": "p_soru.webp",
+  "en": 440,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 26910,
+  "kaynak": "Pitir/05_Soru.png",
+  "amac": "Pıtır pozu"
+ },
+ "p_saskin": {
+  "dosya": "p_saskin.webp",
+  "en": 345,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 27026,
+  "kaynak": "Pitir/06_Saskin.png",
+  "amac": "Pıtır pozu"
+ },
+ "p_kutlama": {
+  "dosya": "p_kutlama.webp",
+  "en": 385,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 26668,
+  "kaynak": "Pitir/07_Kutlama.png",
+  "amac": "Pıtır pozu"
+ },
+ "p_uzgun": {
+  "dosya": "p_uzgun.webp",
+  "en": 325,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 25684,
+  "kaynak": "Pitir/08_Uzgun.png",
+  "amac": "Pıtır pozu"
+ },
+ "p_ipucu": {
+  "dosya": "p_ipucu.webp",
+  "en": 361,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 26666,
+  "kaynak": "Pitir/09_Ipucu.png",
+  "amac": "Pıtır pozu"
+ },
+ "p_isaret": {
+  "dosya": "p_isaret.webp",
+  "en": 463,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 27270,
+  "kaynak": "Pitir/10_Isaret.png",
+  "amac": "Pıtır pozu"
+ },
+ "p_makine": {
+  "dosya": "p_makine.webp",
+  "en": 407,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 28818,
+  "kaynak": "Pitir/11_Makine.png",
+  "amac": "Pıtır pozu"
+ },
+ "p_dans": {
+  "dosya": "p_dans.webp",
+  "en": 445,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 27796,
+  "kaynak": "Pitir/12_Dans.png",
+  "amac": "Pıtır pozu"
+ },
+ "o_altin_misir_kupasi": {
+  "dosya": "o_altin_misir_kupasi.webp",
+  "en": 320,
+  "boy": 347,
+  "saydam": true,
+  "bayt": 22000,
+  "kaynak": "Oduller/Altin_Misir_Kupasi.png",
+  "amac": "Rozet ve ödül"
+ },
+ "o_cebir_ustasi": {
+  "dosya": "o_cebir_ustasi.webp",
+  "en": 320,
+  "boy": 433,
+  "saydam": true,
+  "bayt": 25294,
+  "kaynak": "Oduller/Cebir_Ustasi.png",
+  "amac": "Rozet ve ödül"
+ },
+ "o_gizemli_odul_kutusu": {
+  "dosya": "o_gizemli_odul_kutusu.webp",
+  "en": 320,
+  "boy": 336,
+  "saydam": true,
+  "bayt": 19546,
+  "kaynak": "Oduller/Gizemli_Odul_Kutusu.png",
+  "amac": "Rozet ve ödül"
+ },
+ "o_hata_dedektifi": {
+  "dosya": "o_hata_dedektifi.webp",
+  "en": 320,
+  "boy": 325,
+  "saydam": true,
+  "bayt": 23424,
+  "kaynak": "Oduller/Hata_Dedektifi.png",
+  "amac": "Rozet ve ödül"
+ },
+ "o_hizli_patlatan": {
+  "dosya": "o_hizli_patlatan.webp",
+  "en": 320,
+  "boy": 299,
+  "saydam": true,
+  "bayt": 18508,
+  "kaynak": "Oduller/Hizli_Patlatan.png",
+  "amac": "Rozet ve ödül"
+ },
+ "o_katsayi_kasifi": {
+  "dosya": "o_katsayi_kasifi.webp",
+  "en": 320,
+  "boy": 372,
+  "saydam": true,
+  "bayt": 23546,
+  "kaynak": "Oduller/Katsayi_Kasifi.png",
+  "amac": "Rozet ve ödül"
+ },
+ "o_kesintisiz_5_dogru": {
+  "dosya": "o_kesintisiz_5_dogru.webp",
+  "en": 320,
+  "boy": 349,
+  "saydam": true,
+  "bayt": 19392,
+  "kaynak": "Oduller/Kesintisiz_5_Dogru.png",
+  "amac": "Rozet ve ödül"
+ },
+ "o_kusursuz_tur": {
+  "dosya": "o_kusursuz_tur.webp",
+  "en": 320,
+  "boy": 368,
+  "saydam": true,
+  "bayt": 22568,
+  "kaynak": "Oduller/Kusursuz_Tur.png",
+  "amac": "Rozet ve ödül"
+ },
+ "o_patlamis_misir_krali": {
+  "dosya": "o_patlamis_misir_krali.webp",
+  "en": 320,
+  "boy": 336,
+  "saydam": true,
+  "bayt": 26572,
+  "kaynak": "Oduller/Patlamis_Misir_Krali.png",
+  "amac": "Rozet ve ödül"
+ },
+ "o_sinema_muduru": {
+  "dosya": "o_sinema_muduru.webp",
+  "en": 320,
+  "boy": 324,
+  "saydam": true,
+  "bayt": 19970,
+  "kaynak": "Oduller/Sinema_Muduru.png",
+  "amac": "Rozet ve ödül"
+ },
+ "kilit": {
+  "dosya": "kilit.webp",
+  "en": 170,
+  "boy": 223,
+  "saydam": true,
+  "bayt": 9200,
+  "kaynak": "07_Kilitli.png",
+  "amac": "Kilitli bölüm simgesi"
+ },
+ "onay": {
+  "dosya": "onay.webp",
+  "en": 170,
+  "boy": 174,
+  "saydam": true,
+  "bayt": 6482,
+  "kaynak": "08_Tamamlandi.png",
+  "amac": "Tamamlanan bölüm simgesi"
+ },
+ "sayi3": {
+  "dosya": "sayi3.webp",
+  "en": 313,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 22790,
+  "kaynak": "09_Sayi_3.png",
+  "amac": "Geri sayım: 3"
+ },
+ "sayi2": {
+  "dosya": "sayi2.webp",
+  "en": 320,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 22026,
+  "kaynak": "10_Sayi_2.png",
+  "amac": "Geri sayım: 2"
+ },
+ "sayi1": {
+  "dosya": "sayi1.webp",
+  "en": 268,
+  "boy": 460,
+  "saydam": true,
+  "bayt": 16242,
+  "kaynak": "11_Sayi_1.png",
+  "amac": "Geri sayım: 1"
+ },
+ "a_misirin_patlamasi": {
+  "dosya": "a_misirin_patlamasi.webp",
+  "en": 2560,
+  "boy": 320,
+  "saydam": true,
+  "bayt": 61266,
+  "kaynak": "Animasyonlar/01_Misirin_patlamasi.png",
+  "amac": "Kare kare animasyon: Mısırın patlaması",
+  "kare": 8,
+  "boyut": 320,
+  "fps": 10
+ },
+ "a_misirin_ziplamasi": {
+  "dosya": "a_misirin_ziplamasi.webp",
+  "en": 1920,
+  "boy": 320,
+  "saydam": true,
+  "bayt": 47646,
+  "kaynak": "Animasyonlar/02_Misirin_ziplamasi.png",
+  "amac": "Kare kare animasyon: Mısırın zıplaması",
+  "kare": 6,
+  "boyut": 320,
+  "fps": 10
+ },
+ "a_misirin_yanmasi": {
+  "dosya": "a_misirin_yanmasi.webp",
+  "en": 2560,
+  "boy": 320,
+  "saydam": true,
+  "bayt": 89694,
+  "kaynak": "Animasyonlar/03_Misirin_yanmasi.png",
+  "amac": "Kare kare animasyon: Mısırın yanması",
+  "kare": 8,
+  "boyut": 320,
+  "fps": 10
+ },
+ "a_pitir_goz_kirpma": {
+  "dosya": "a_pitir_goz_kirpma.webp",
+  "en": 1280,
+  "boy": 320,
+  "saydam": true,
+  "bayt": 52648,
+  "kaynak": "Animasyonlar/04_Pitir_goz_kirpma.png",
+  "amac": "Kare kare animasyon: Pıtır göz kırpma",
+  "kare": 4,
+  "boyut": 320,
+  "fps": 10
+ },
+ "a_pitir_konusma": {
+  "dosya": "a_pitir_konusma.webp",
+  "en": 1920,
+  "boy": 320,
+  "saydam": true,
+  "bayt": 80220,
+  "kaynak": "Animasyonlar/05_Pitir_konusma.png",
+  "amac": "Kare kare animasyon: Pıtır konuşma",
+  "kare": 6,
+  "boyut": 320,
+  "fps": 10
+ },
+ "a_pitir_sevinme": {
+  "dosya": "a_pitir_sevinme.webp",
+  "en": 2560,
+  "boy": 320,
+  "saydam": true,
+  "bayt": 131214,
+  "kaynak": "Animasyonlar/06_Pitir_sevinme.png",
+  "amac": "Kare kare animasyon: Pıtır sevinme",
+  "kare": 8,
+  "boyut": 320,
+  "fps": 10
+ },
+ "a_pitir_uzulme": {
+  "dosya": "a_pitir_uzulme.webp",
+  "en": 1920,
+  "boy": 320,
+  "saydam": true,
+  "bayt": 77744,
+  "kaynak": "Animasyonlar/07_Pitir_uzulme.png",
+  "amac": "Kare kare animasyon: Pıtır üzülme",
+  "kare": 6,
+  "boyut": 320,
+  "fps": 10
+ },
+ "a_pitir_zafer_dansi": {
+  "dosya": "a_pitir_zafer_dansi.webp",
+  "en": 3840,
+  "boy": 320,
+  "saydam": true,
+  "bayt": 156450,
+  "kaynak": "Animasyonlar/08_Pitir_zafer_dansi.png",
+  "amac": "Kare kare animasyon: Pıtır zafer dansı",
+  "kare": 12,
+  "boyut": 320,
+  "fps": 10
+ },
+ "a_makine_titreme": {
+  "dosya": "a_makine_titreme.webp",
+  "en": 1920,
+  "boy": 320,
+  "saydam": true,
+  "bayt": 103418,
+  "kaynak": "Animasyonlar/09_Makine_titreme.png",
+  "amac": "Kare kare animasyon: Makine titreme",
+  "kare": 6,
+  "boyut": 320,
+  "fps": 10
+ },
+ "a_kova_sevinme": {
+  "dosya": "a_kova_sevinme.webp",
+  "en": 1920,
+  "boy": 320,
+  "saydam": true,
+  "bayt": 58064,
+  "kaynak": "Animasyonlar/10_Kova_sevinme.png",
+  "amac": "Kare kare animasyon: Kova sevinme",
+  "kare": 6,
+  "boyut": 320,
+  "fps": 10
+ },
+ "a_altin_misir_patlamasi": {
+  "dosya": "a_altin_misir_patlamasi.webp",
+  "en": 3840,
+  "boy": 320,
+  "saydam": true,
+  "bayt": 153070,
+  "kaynak": "Animasyonlar/11_Altin_misir_patlamasi.png",
+  "amac": "Kare kare animasyon: Altın mısır patlaması",
+  "kare": 12,
+  "boyut": 320,
+  "fps": 10
+ },
+ "a_buton_ezilme": {
+  "dosya": "a_buton_ezilme.webp",
+  "en": 960,
+  "boy": 320,
+  "saydam": true,
+  "bayt": 17988,
+  "kaynak": "Animasyonlar/12_Buton_ezilme.png",
+  "amac": "Kare kare animasyon: Buton ezilme",
+  "kare": 3,
+  "boyut": 320,
+  "fps": 10
+ },
+ "a_misir_patlama_efekti": {
+  "dosya": "a_misir_patlama_efekti.webp",
+  "en": 1248,
+  "boy": 208,
+  "saydam": true,
+  "bayt": 26872,
+  "kaynak": "Efektler/13_Misir_patlama_efekti.png",
+  "amac": "Kare kare animasyon: Mısır patlama efekti",
+  "kare": 6,
+  "boyut": 208,
+  "fps": 10
+ },
+ "a_beyaz_buhar": {
+  "dosya": "a_beyaz_buhar.webp",
+  "en": 1248,
+  "boy": 208,
+  "saydam": true,
+  "bayt": 23194,
+  "kaynak": "Efektler/14_Beyaz_buhar.png",
+  "amac": "Kare kare animasyon: Beyaz buhar",
+  "kare": 6,
+  "boyut": 208,
+  "fps": 10
+ },
+ "a_siyah_duman": {
+  "dosya": "a_siyah_duman.webp",
+  "en": 1248,
+  "boy": 208,
+  "saydam": true,
+  "bayt": 22358,
+  "kaynak": "Efektler/15_Siyah_duman.png",
+  "amac": "Kare kare animasyon: Siyah duman",
+  "kare": 6,
+  "boyut": 208,
+  "fps": 10
+ },
+ "a_tereyagi_sicramasi": {
+  "dosya": "a_tereyagi_sicramasi.webp",
+  "en": 1248,
+  "boy": 208,
+  "saydam": true,
+  "bayt": 23602,
+  "kaynak": "Efektler/16_Tereyagi_sicramasi.png",
+  "amac": "Kare kare animasyon: Tereyağı sıçraması",
+  "kare": 6,
+  "boyut": 208,
+  "fps": 10
+ },
+ "a_yildiz_patlamasi": {
+  "dosya": "a_yildiz_patlamasi.webp",
+  "en": 1248,
+  "boy": 208,
+  "saydam": true,
+  "bayt": 25692,
+  "kaynak": "Efektler/17_Yildiz_patlamasi.png",
+  "amac": "Kare kare animasyon: Yıldız patlaması",
+  "kare": 6,
+  "boyut": 208,
+  "fps": 10
+ },
+ "a_konfeti": {
+  "dosya": "a_konfeti.webp",
+  "en": 1248,
+  "boy": 208,
+  "saydam": true,
+  "bayt": 32608,
+  "kaynak": "Efektler/18_Konfeti.png",
+  "amac": "Kare kare animasyon: Konfeti",
+  "kare": 6,
+  "boyut": 208,
+  "fps": 10
+ },
+ "a_altin_pariltilar": {
+  "dosya": "a_altin_pariltilar.webp",
+  "en": 1248,
+  "boy": 208,
+  "saydam": true,
+  "bayt": 19776,
+  "kaynak": "Efektler/19_Altin_pariltilar.png",
+  "amac": "Kare kare animasyon: Altın parıltılar",
+  "kare": 6,
+  "boyut": 208,
+  "fps": 10
+ },
+ "a_hamur_parcaciklari": {
+  "dosya": "a_hamur_parcaciklari.webp",
+  "en": 1248,
+  "boy": 208,
+  "saydam": true,
+  "bayt": 20702,
+  "kaynak": "Efektler/20_Hamur_parcaciklari.png",
+  "amac": "Kare kare animasyon: Hamur parçacıkları",
+  "kare": 6,
+  "boyut": 208,
+  "fps": 10
+ },
+ "a_dogru_cevap": {
+  "dosya": "a_dogru_cevap.webp",
+  "en": 1248,
+  "boy": 208,
+  "saydam": true,
+  "bayt": 21928,
+  "kaynak": "Efektler/21_Dogru_cevap.png",
+  "amac": "Kare kare animasyon: Doğru cevap",
+  "kare": 6,
+  "boyut": 208,
+  "fps": 10
+ },
+ "a_yanlis_cevap": {
+  "dosya": "a_yanlis_cevap.webp",
+  "en": 1248,
+  "boy": 208,
+  "saydam": true,
+  "bayt": 26020,
+  "kaynak": "Efektler/22_Yanlis_cevap.png",
+  "amac": "Kare kare animasyon: Yanlış cevap",
+  "kare": 6,
+  "boyut": 208,
+  "fps": 10
+ },
+ "a_isinma_dalgalari": {
+  "dosya": "a_isinma_dalgalari.webp",
+  "en": 1248,
+  "boy": 208,
+  "saydam": true,
+  "bayt": 19598,
+  "kaynak": "Efektler/23_Isinma_dalgalari.png",
+  "amac": "Kare kare animasyon: Isınma dalgaları",
+  "kare": 6,
+  "boyut": 208,
+  "fps": 10
+ },
+ "a_hiz_cizgileri": {
+  "dosya": "a_hiz_cizgileri.webp",
+  "en": 1248,
+  "boy": 208,
+  "saydam": true,
+  "bayt": 15336,
+  "kaynak": "Efektler/24_Hiz_cizgileri.png",
+  "amac": "Kare kare animasyon: Hız çizgileri",
+  "kare": 6,
+  "boyut": 208,
+  "fps": 10
+ },
+ "simge": {
+  "dosya": "simge.webp",
+  "en": 192,
+  "boy": 192,
+  "saydam": true,
+  "bayt": 17156,
+  "kaynak": "simge.png",
+  "amac": "Her ekranın sol üst köşesindeki marka simgesi"
+ },
+ "logo": {
+  "dosya": "logo.webp",
+  "en": 760,
+  "boy": 211,
+  "saydam": true,
+  "bayt": 36522,
+  "kaynak": "logo.png",
+  "amac": "Sonuç ekranındaki marka logosu"
+ }
+}
