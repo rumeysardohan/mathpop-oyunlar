@@ -113,6 +113,7 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | Blok Görünüm Avı | `blok-gorunum-avi/` | Yapıların görünümleri (blok temalı) |
 | Rasyonel Uzaylılar | `rasyonel-uzaylilar/` | Rasyonel sayılarla dört işlem |
 | Sayı Galaksisi | `sayi-galaksisi/` | Tam sayılar ve rasyonel sayılar, 17 görevli etkinlik kitabı |
+| RATIO DRIFT | `ratio-drift/` | Oran ve orantı: yarış, simülasyon ve strateji (6 bölüm) |
 
 **Çalışma kağıtları**
 
@@ -168,7 +169,7 @@ mathpop-oyunlar/
 ├── kesir-duellosu/
 │   ├── index.html
 │   └── simge.png
-├── … (113 klasör)
+├── … (114 klasör)
 ├── assets/
 │   ├── simge.png            ← logo (sol üst köşe)
 │   ├── deniz-arka-plan.jpg
