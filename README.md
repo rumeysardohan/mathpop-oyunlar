@@ -145,6 +145,7 @@ Telefonda, bilgisayarda ve akıllı tahtada çalışır. Kurulum gerekmez.
 | Dino Kök Macerası | `dino-kok-macerasi/` | Tam kareler ve karekök tahmini |
 | Kök Kaçış — Çöken Boyut | `kok-kacis/` | Kareköklü ifadelerde çarpma ve bölme |
 | Cebir Patlat! | `cebir-patlat/` | Cebirsel ifadeler ve özdeşlikler: terim, cebire çevirme, hata avı, çarpanlara ayırma (tek oyuncu veya 2–4 takım) |
+| Denklem Geçidi | `denklem-gecidi/` | Birinci dereceden bir bilinmeyenli denklemler: 10 dünyalı platform macerası, sınıf turnuvası (2–4 takım), antrenman |
 
 **Çalışma kağıtları**
 
@@ -168,7 +169,7 @@ mathpop-oyunlar/
 ├── kesir-duellosu/
 │   ├── index.html
 │   └── simge.png
-├── … (113 klasör)
+├── … (116 klasör)
 ├── assets/
 │   ├── simge.png            ← logo (sol üst köşe)
 │   ├── deniz-arka-plan.jpg
@@ -218,7 +219,7 @@ Bir oyunu değiştirdiğinde, depoda ilgili klasöre gir → **Add file → Uplo
 
 - Çalışma kağıtlarında **Yazdır** butonu A4 çıktı verir. Cevap anahtarı yalnızca "Cevap anahtarını göster" ile açıldığında yazdırılır.
 
-- Sesler tarayıcıda üretilir, ayrı ses dosyası yoktur. İlk dokunuştan sonra çalar.
+- Çoğu oyunda sesler tarayıcıda üretilir. Denklem Geçidi'nin müzik ve ses dosyaları `denklem-gecidi/a/` klasöründedir. Sesler ilk dokunuştan sonra çalar.
 - Seviye ve ses tercihi her cihazda ayrı hatırlanır.
 - Yazı tipleri (Baloo 2, Nunito) Google Fonts'tan yüklenir; internet yoksa sistem yazı tipi kullanılır.
 - Görseller ve logo @mathpopwithru'ya aittir.
